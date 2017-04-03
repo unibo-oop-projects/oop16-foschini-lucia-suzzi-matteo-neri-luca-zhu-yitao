@@ -145,7 +145,7 @@ public class TEST3 extends JFrame{
         		
         	}
         };
-        timer=new Timer(2000,progressBarListener);
+        timer=new Timer(1000,progressBarListener);
        
         
         
