@@ -33,7 +33,7 @@ import javax.swing.Timer;
 
 
 
-public class TEST3 extends JFrame{
+public class FixedGameLevel extends JFrame{
 	private static final long serialVersionUID = 1L;
 	int nArrivati=0;
 	int nMosse=0;
@@ -76,7 +76,7 @@ public class TEST3 extends JFrame{
     JPanel south;
     JPanel labelPanel;
     
-	public TEST3( int lines,  int columns, int levelNumber){
+	public FixedGameLevel( int lines,  int columns, int levelNumber){
 		
 		this.righe=lines;
 		this.colonne=columns;
@@ -316,7 +316,7 @@ public class TEST3 extends JFrame{
  	boolean correctT=true;
  	boolean switched=false;
  	if(sol2.size()!=0){
- 		//saveUserSolution();
+ 		saveUserSolution();
  		while(correctT){
  			entered=0;
  			//for(Map.Entry<Pair<Pair<String,Integer>, Pair<Integer,Integer>>,Pair<Integer,Integer>> s1 : readedSolution.entrySet()){

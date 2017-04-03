@@ -8,7 +8,8 @@ public class Main {
 		//new TEST2(3,3,System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
 		//new TEST2(3, 3,1);
 		//new TEST3(3,3,1);
-		new TEST3(3,3,1);
+		//new FixedGameLevel(3,3,1);
+		new LogInWindow();
 	}
 
 }
