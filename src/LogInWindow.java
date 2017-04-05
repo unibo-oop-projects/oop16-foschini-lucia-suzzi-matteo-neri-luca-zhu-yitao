@@ -58,7 +58,7 @@ public class LogInWindow extends JFrame {
 		
 		JPanel loginPanel = new JPanel(new GridBagLayout());
 		JPanel mainPanel = new JPanel(new BorderLayout());
-		
+		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         GridBagConstraints cs = new GridBagConstraints();
         
         //niubPlumberLogo.setIcon(null);//settare il logo del progetto
