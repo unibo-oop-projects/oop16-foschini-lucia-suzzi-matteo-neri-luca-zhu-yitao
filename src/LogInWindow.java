@@ -59,6 +59,7 @@ public class LogInWindow extends JFrame {
 		JPanel loginPanel = new JPanel(new GridBagLayout());
 		JPanel mainPanel = new JPanel(new BorderLayout());
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+		
         GridBagConstraints cs = new GridBagConstraints();
         
         //niubPlumberLogo.setIcon(null);//settare il logo del progetto
@@ -72,22 +73,23 @@ public class LogInWindow extends JFrame {
         loginPanel.add(lbUsername, cs);
  
         tfUsername = new JTextField(20);
-        cs.gridx = 1;
-        cs.gridy = 0;
-        cs.gridwidth = 2;
+        cs.gridx = 0;
+        cs.gridy = 1;
+        cs.gridwidth = 1;
+        
         loginPanel.add(tfUsername, cs);
  
         lbPassword = new JLabel("Password: ");
-        cs.gridx = 0;
-        cs.gridy = 1;
+        cs.gridx = 3;
+        cs.gridy = 0;
         cs.gridwidth = 1;
         loginPanel.add(lbPassword, cs);
  
         tfPassword = new JPasswordField(20);
         
-        cs.gridx = 1;
+        cs.gridx = 3;
         cs.gridy = 1;
-        cs.gridwidth = 2;
+        cs.gridwidth = 1;
         loginPanel.add(tfPassword, cs);
         loginPanel.setBorder(new LineBorder(Color.GRAY));
  
@@ -113,7 +115,7 @@ public class LogInWindow extends JFrame {
 				
 				// TODO Auto-generated method stub
 				
-				if(checkInput(inputName,inputPw)){
+				if(checkInput(new PlayerImpl(inputName, inputPw, 0))){
 					readPlayerData(inputName, inputPw,false);
 				}	
 				
@@ -125,7 +127,7 @@ public class LogInWindow extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				String inputName=tfUsername.getText(),inputPw=getPassword(tfPassword.getPassword());
 				// TODO Auto-generated method stub
-				if(registerPlayerData(inputName, inputPw, 0)){
+				if(registerPlayerData(new PlayerImpl(inputName, inputPw, 1))){
 					displayMessage("Utente " + inputName + " registrato con successo");
 				}
 					
@@ -147,23 +149,25 @@ public class LogInWindow extends JFrame {
 	void displayMessage(final String message){
 		JOptionPane.showMessageDialog(this, message);
 	}
-	boolean notifyAction(boolean status, boolean alreadyRegistered,final String usr, final String pw,final int reachedLevel){
+	//boolean notifyAction(boolean status, boolean alreadyRegistered,final String usr, final String pw,final int reachedLevel){
+	boolean notifyAction(boolean status, boolean alreadyRegistered,final PlayerImpl player){
 		if(status && !alreadyRegistered){
 			//JOptionPane.showMessageDialog(this, "Accesso effettuato con successo...Benvenuto: " + usr);
-			displayMessage("Accesso effettuato con successo...Benvenuto: " + usr);
+			displayMessage("Accesso effettuato con successo...Benvenuto: " + player.getName());
 			clearInputFields();
-			new GameWindow(usr,pw,reachedLevel);
+			//new GameWindow(usr,pw,reachedLevel);
+			new GameWindow(player);
 			
 			this.dispose();
 			return true;
 		}else if(status && alreadyRegistered){
 			//JOptionPane.showMessageDialog(this, "username: " + usr + " già presente");
-			displayMessage("username: " + usr + " già presente");
+			displayMessage("username: " + player.getName() + " già presente");
 			clearInputFields();
 			return false;
 		}else if(!status && !alreadyRegistered){
 			//JOptionPane.showMessageDialog(this, "username: " + usr+ " non presente, REGISTRATI");
-			displayMessage("username: " + usr+ " non presente, REGISTRATI");
+			displayMessage("username: " + player.getName()+ " non presente, REGISTRATI");
 			return false;
 			
 		}else{
@@ -171,8 +175,8 @@ public class LogInWindow extends JFrame {
 		}
 		
 	}
-	boolean checkInput(final String name, final String password){
-		if(name.length() == 0 || password.length() == 0){
+	boolean checkInput(final PlayerImpl user){
+		if(user.getName().length() == 0 || user.getPass().length() == 0){
 			JOptionPane.showMessageDialog(this, "username o password mancanti");
 			clearInputFields();
 			return false;
@@ -187,7 +191,7 @@ public class LogInWindow extends JFrame {
 		boolean playerFound = false;
 		try( 	FileReader fr = new FileReader(f);
 				BufferedReader bfr = new BufferedReader(fr)){
-				while((readedString=bfr.readLine())!=null && !playerFound){
+				while((readedString=bfr.readLine())!=null && !playerFound && readedString.length()!=0){
 					line=readedString.split(" ");
 					
 					name=line[0];
@@ -213,16 +217,16 @@ public class LogInWindow extends JFrame {
 		}
 		
 			
-			boolean ret= notifyAction(playerFound,isChecking,matchName,matchPw,reachedLevel);
+			boolean ret= notifyAction(playerFound,isChecking,new PlayerImpl(matchName, matchPw, reachedLevel));
 			return ret;
 	}
-	boolean registerPlayerData(final String name, final String pass, final int level){
-		if(readPlayerData(name, pass, true)){
+	boolean registerPlayerData(final PlayerImpl registerPlayer){
+		if(readPlayerData(registerPlayer.getName(), registerPlayer.getPass(), true)){
 		//todo se c'è già un utente con lo stesso username
 		try( 	FileWriter fr = new FileWriter(f,true);
 				BufferedWriter bfw = new BufferedWriter(fr)){
 			//bfw.newLine();
-			bfw.write(name+" "+pass+" "+level);
+			bfw.write(registerPlayer.getName()+" "+registerPlayer.getPass()+" "+registerPlayer.getLevel());
 			bfw.newLine();
 			
 			clearInputFields();

@@ -1,12 +1,211 @@
 package src;
 
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import javax.swing.JButton;
+import java.util.Map;
 
 public class GameWindow extends JFrame {
-	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	JPanel levelsPanel;
+	Map<JButton,Integer> levelMap = new HashMap<>();
+	Map<JButton,Integer>  customLevelMap = new HashMap<>();
+	private File solutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
+	private File customSolutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "customSolutions.txt");
+	private PlayerImpl p1;
+	private List<Integer> fixedLevelNumbers = new ArrayList<>();
+	private List<Integer> customLevelNumbers = new ArrayList<>();
+	private int customCounter=0;
+	private int maxFixedLevelCont = 0;
+	private int maxCustomLevelCont = 0;
+	JPanel customP;
+	JPanel customLevelPanel;
 	///passaggio di username, password e relativo livello raggiunto dall'utente
-	public GameWindow(final String playerUsrID, final String playerPass, final int playerLevel){
-		this.setVisible(true);
+	public GameWindow(final PlayerImpl player){
+		p1=player;
+		this.setSize(700, 700);
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		JPanel mainPanel = new JPanel(new BorderLayout());
+		JPanel userPanel = new JPanel(new FlowLayout());
+		 customP = new JPanel(new FlowLayout());
+		JPanel centralPanel = new JPanel(new BorderLayout());
+		levelsPanel = new JPanel(new FlowLayout());
+		 customLevelPanel = new JPanel(new FlowLayout());
+		JLabel usernameLbl = new JLabel("User: " +player.getName());
+		JLabel userBestScore = new JLabel("     Best score: 0");
+		JButton tutorial = new JButton("How to play");
+		JButton createCustom = new JButton("Create custom level");
+		 customP.add(createCustom);
+		this.getContentPane().add(mainPanel);
+		createLevelsButton(levelsPanel,levelMap,fixedLevelNumbers,solutionsFile,false);
+		
+		//checkPassedLevel(player);
+		//mainPanel.add(levelsPanel,BorderLayout.CENTER);
+		centralPanel.add(levelsPanel,BorderLayout.NORTH);
+		centralPanel.add(customLevelPanel,BorderLayout.SOUTH);
+		userPanel.add(usernameLbl);
+		userPanel.add(userBestScore);
+		userPanel.add(tutorial);
+		mainPanel.add(userPanel,BorderLayout.NORTH);
+		mainPanel.add(centralPanel,BorderLayout.CENTER);
+		mainPanel.add(customP,BorderLayout.SOUTH);
+		createCustom.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				BlockWindow();
+				StartCustomLevel();
+				
+			}
+		});
+		this.getContentPane().add(mainPanel);
+		//this.setVisible(true);
+		EnableWindow();
 	}
+	private void createLevelsButton(JPanel inputPanel,Map<JButton,Integer> inputMap,List<Integer> inputLevelList,File inputFile,boolean isCustom){
+		int i = 1;
+		if(!isCustom){
+			fixedLevelNumbers=readLevels(inputFile);
+			inputLevelList=fixedLevelNumbers;
+			
+		}else{
+			customLevelNumbers=readLevels(inputFile);
+			inputLevelList=readLevels(inputFile);
+			customCounter = inputLevelList.size();
+		}	
+		/*if(inputPanel.getComponentCount() == inputLevelList.size()&& isCustom){
+				
+				System.out.println("ciao");
+			
+				//inputLevelList=readLevels(inputFile);
+				
+		}else{*/
+				JButton bt;
+				for(;i<=inputLevelList.size();i++){
+					if(!inputMap.containsValue(i)){
+						bt=new JButton(""+i);
+						/*Pair<Integer,Integer> structure = new Pair<Integer, Integer>(r, c);
+						Pair<JButton,Integer> buttonLevel = new Pair<JButton, Integer>(bt, i);*/
+						inputMap.put(bt, i);
+						inputPanel.add(bt);
+						
+						
+						ActionListener al = (e)->{
+							BlockWindow();
+							 final JButton bt1 = (JButton)e.getSource();
+							 
+								StartGameLevel(Integer.parseInt(bt1.getText()),isCustom);
+						};
+						bt.addActionListener(al);
+					}
+					
+					
+				}
+			//}
+			
+			
+		
+		
+	}
+	void checkPassedLevel(final PlayerImpl pl){
+		//for(Map.Entry<Pair<JButton,Integer>, Pair<Integer,Integer>> entry : levelMap.entrySet()){
+		for(Map.Entry<JButton,Integer> entry : levelMap.entrySet()){
+			if(entry.getValue() > pl.getLevel()){
+				entry.getKey().setEnabled(false);
+			}else{
+				entry.getKey().setEnabled(true);
+			}
+			
+		}
+	}
+	void BlockWindow(){
+		this.setEnabled(false);
+	}
+	void EnableWindow(){
+		this.setEnabled(true);
+		this.setVisible(true);
+		//UpdateWithCustomLelvels();
+		readLevels(customSolutionsFile);
+		createLevelsButton(customLevelPanel, customLevelMap,customLevelNumbers,customSolutionsFile,true);
+		checkPassedLevel(p1);
+		SwingUtilities.updateComponentTreeUI(this);
+			
+		
+	}
+	void StartGameLevel(final int lvl,final boolean custom){
+		new StaticGameLevel(p1, this,lvl,custom);
+	}
+	void StartCustomLevel(){
+		customCounter++;
+		new CustomGameLevelCreator(this,customCounter);
+	}
+	/*void UpdateWithCustomLelvels(){
+		readLevels(customSolutionsFile);
+		createLevelsButton(customLevelPanel, customLevelMap,customLevelNumbers);
+	}*/
+	
+	List<Integer> readLevels(final File inputFile){
+		List<Integer> tempL = new ArrayList<>();
+		String readedString="";
+		int levelNumber = 0;
+		String readedLine[];
+		try( 	FileReader fr = new FileReader(inputFile);
+				BufferedReader bfw = new BufferedReader(fr)){
+			
+			while((readedString=bfw.readLine())!=null && readedString.length()>=1){
+				readedLine=readedString.split(" ");
+				if(readedLine.length<4){
+						
+						levelNumber = Integer.parseInt(readedLine[0]);
+						//levelNumber=Integer.parseInt(readedString);
+						tempL.add(levelNumber);
+					
+				}
+			}
+				
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return tempL;
+		
+	}
+	File getCustomFile(){
+		return this.customSolutionsFile;
+	}
+	File getFixedFile(){
+		return this.solutionsFile;
+	}
+	int getMaxLevel(boolean custom){
+		if(!custom){
+			return this.fixedLevelNumbers.size();
+		}else{
+			return this.customLevelNumbers.size();
+		}
+		
+	}
+	
 
 }
