@@ -78,7 +78,7 @@ public class CustomGameLevelCreator extends GameLevel{
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				customMap=new HashMap<>();
-				resetMap();
+				//resetMap();
 				righe = Integer.parseInt(txtRows.getText());
 				colonne = Integer.parseInt(txtColumns.getText());
 				// TODO Auto-generated method stub
@@ -285,7 +285,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		gamePanel.setVisible(true);
 		//center.add(gamePanel,BorderLayout.CENTER);
 		 mainP.add(gamePanel,BorderLayout.CENTER);
-		 ActionListener al = (e)->{
+		/* ActionListener al = (e)->{
 	        	
 	            final JButton bt = (JButton)e.getSource();
 	           
@@ -309,10 +309,11 @@ public class CustomGameLevelCreator extends GameLevel{
 	    				    	super.test.put(bt,next);
 	    				    	
 	    				    	super.sol2.put(new Pair<JButton,Tube2>(bt,next), p2);
+	    	
+	    				    }else{
+	    				    	super.test.put(bt,next);
 	    				    	
-	    				    	
-	    				    	
-	    				    	
+	    				    	super.sol2.put(new Pair<JButton,Tube2>(bt,next), p2);
 	    				    }
 	    				    
 	    				  } catch (Exception ex) {
@@ -320,7 +321,7 @@ public class CustomGameLevelCreator extends GameLevel{
 	    				  }
 	            	
 				
-	        };
+	        };*/
 		for ( x=0;x<=lines;x++){
     		
         	for (  y=0;y<columns;y++){
@@ -344,7 +345,7 @@ public class CustomGameLevelCreator extends GameLevel{
             				 
             				
             				 
-            				 jb.addActionListener(al);
+            				 jb.addActionListener(super.basicButtonListener());
             				 
             				
             				 c.fill = GridBagConstraints.HORIZONTAL;
@@ -502,7 +503,7 @@ public class CustomGameLevelCreator extends GameLevel{
 	ActionListener resetPipeGrid(){
 		ActionListener a = e->{
 			resetGrid();
-			resetMap();
+			
 			
 		};
 		return a;
@@ -537,9 +538,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		}
 		 
 	}
-	void resetMap(){
-		super.sol2 = new HashMap<>();
-	}
+	
 	
 	
 

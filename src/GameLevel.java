@@ -9,6 +9,7 @@ import java.awt.event.ActionListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -27,6 +28,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
+import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 
@@ -37,9 +39,11 @@ public class GameLevel extends JFrame{
 	private static final long serialVersionUID = 1L;
 	private boolean isACustomLevel = false;
 	int nArrivati=0;
-	int nMosse=0;
+	int nMosse=0,contDefaultTube=0;
 	int entered=0;
 	int currentLevel;
+	int currentLevelScore=0;
+	int currentLvlMinScore=0;
 	boolean disabled=false;
 	Timer timer;
 	int righe,colonne;
@@ -56,13 +60,14 @@ public class GameLevel extends JFrame{
 	
 	
 	List<Tube2> allTubes = new ArrayList<>();
+	List<JButton> pressedButtons = new ArrayList<>();
 	boolean wrongTube = false;
 	ImageIcon VE,VF,OE,OF;
 	ImageIcon LE,RE,DE,UE,LF,UF,RF,DF;
 	ImageIcon START,FINISH,VALVE;
 	File logInFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	//File solutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
-	
+	File scoreFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "LevelsScore.txt");
 	Tube2 t0,t1,t2,t3,t4,t5,t6;
 
 	int x;
@@ -119,45 +124,8 @@ public class GameLevel extends JFrame{
 		
 		
         
-      /*  try {
-		    LE = new ImageIcon("tubi/LE.png");
-		    RE = new ImageIcon("tubi/RE.png");
-		    UE = new ImageIcon("tubi/UE.png");
-		    DE = new ImageIcon("tubi/SE.png");
-		    LF = new ImageIcon("tubi/LF.png");
-		    UF = new ImageIcon("tubi/UF.png");
-		    RF = new ImageIcon("tubi/RF.png");
-		    DF = new ImageIcon("tubi/DF.png");
-		    START	 = new ImageIcon("tubi/Beginning.png");
-		    FINISH = new ImageIcon("tubi/FINISH.png");
-		    VALVE = new ImageIcon("tubi/VALVE.png");
-		     t1 = new Tube2(LE,LF, 0,"CL",2,-1);
-		     t2 = new Tube2(UE,UF, 1,"CU",1,2);
-		     t3 = new Tube2(RE,RF, 2,"CR",-2,1);
-		     t4 = new Tube2(DE,DF, 3,"CD",-1,-2);
-		    
-		    
-		     t1.addTubes(t2);
-		     t2.addTubes(t3);
-		     t3.addTubes(t4);
-		     t4.addTubes(t1);
-		    VE = new ImageIcon("tubi/VE.png");
-		    VF = new ImageIcon("tubi/VF.png");
-		    OE = new ImageIcon("tubi/OE.png");
-		    OF = new ImageIcon("tubi/OF.png");
-		     t5 = new Tube2(VE,VF, 0,"SV",1,-1);
-		     t6 = new Tube2(OE,OF, 1,"SO",2,-2);
-		   
-		     t5.addTubes(t6);
-		     t6.addTubes(t5);
-		     //t4.addTubes(t5);
-		    allTubes.addAll(Arrays.asList(t1,t2,t3,t4,t5,t6));
-		    
-		  } catch (Exception ex) {
-		    System.out.println(ex);
-		  }*/
-        
-         progressBarListener = (pb)->{
+      
+        progressBarListener = (pb)->{
         	if(progress.getValue()<100){
         		progress.setValue(progress.getValue()+5);
         	}else{
@@ -169,46 +137,7 @@ public class GameLevel extends JFrame{
        
         
         
-       /* ActionListener al = (e)->{
-        	nMosse++;
-        	lblContMosse.setText(" "+nMosse);
-            final JButton bt = (JButton)e.getSource();
-           
-            Tube2 t = test.get(bt);
-            Tube2 next = t.getNextTube();
-            
-            
-           
-           
-            //Pair<Integer,Integer> p = test2.get(bt);
-            Pair<Integer,Integer> p2 = sol2.get(new Pair<JButton,Tube2>(bt,t));
-            	
-			
-            		try {
-    				   
-    				    bt.setIcon(t.getNextImg(0));
-    				    if(test.containsKey(bt)){
-    				    	test.remove(bt,t);
-    				        sol2.remove(new Pair<JButton,Tube2>(bt,t), p2);
-    				    	
-    				    	test.put(bt,next);
-    				    	//next.switchIO();
-    				    	sol2.put(new Pair<JButton,Tube2>(bt,next), p2);
-    				    	
-    				    	//System.out.print(sol2.size());
-    				    	
-    				    	
-    				    }
-    				    
-    				  } catch (Exception ex) {
-    				    System.out.println(ex);
-    				  }
-            	
-			
-        };*/
-        
-        		
- //readSolutions();
+ 
  timer.start();
  JButton jb = new JButton();
  JButton btn1 = new JButton(); 	
@@ -241,7 +170,8 @@ public class GameLevel extends JFrame{
 		String readed,name,newString="";
 		String newL = new String(""+pl.getLevel()); 
 		String[] line;
-		
+		/*currentLevelScore = nMosse*(100-progress.getValue());
+		pl.updateScore(currentLevelScore);*/
 		File temp = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "tempLogin.txt");
 		
 		try( 	FileWriter fr = new FileWriter(temp);
@@ -254,11 +184,16 @@ public class GameLevel extends JFrame{
             	
             	line = readed.split(" ");
             	name=line[0];
-            	int index = readed.lastIndexOf(line[2]);
+            	int oldScore = Integer.parseInt(line[3]);
+            	int index = readed.indexOf(line[2]);
             	if(name.equals(pl.getName())){
-            		//newString=readed.replace(line[2], newL);
-            		newString = readed.substring(0, index) + newL;
-            		         
+            		
+            		if(currentLevelScore>oldScore){
+            			newString = readed.substring(0, index) + newL +" "+ currentLevelScore;
+            		}else{
+            			//newString=readed.replace(line[2], newL);
+            			newString = readed.substring(0, index) + newL +" "+ oldScore;
+            		}
             		
             		bfw.write(newString);
             		bfw.newLine();
@@ -280,11 +215,157 @@ public class GameLevel extends JFrame{
 		 temp.renameTo(logInFile);
 		
 	}
+	public int readTopTenScores(final int levelNumber,final File f){
+		int counter=0;
+		int minScore=0;
+		int tempScore;
+		String readedString;
+		String[] line;
+		boolean readCompleted=false;
+		try( 	FileReader fr = new FileReader(f);
+				BufferedReader bfw = new BufferedReader(fr)){
+			
+				while(!readCompleted&&(readedString=bfw.readLine())!=null){
+					
+					
+					if(readedString.length()==1 && Integer.parseInt(readedString)==levelNumber)
+					{
+						while((readedString=bfw.readLine()) != null&& readedString.length()!=1){
+							line=readedString.split(" ");
+							tempScore=Integer.parseInt(line[1]);
+							if(minScore==0){
+								minScore=tempScore;
+							}
+							else if(tempScore<minScore){
+								minScore=tempScore;
+							}
+							
+							counter++;
+							
+								
+								
+							
+						}
+						readCompleted=true;
+					}
+					
+					
+					
+				}
+			
+			
+			
+		
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		this.currentLvlMinScore=minScore;
+		return counter;
+	}
+	
+	//TODO leggere il num di record x livello, se < 10 fai append del nuovo score, altrimenti cerca il minimo.
+	public void saveLevelsScores(){
+		int numberOfPlayer = readTopTenScores(this.currentLevel, scoreFile);
+		String readed,newString="";
+		 		String[] line;
+		boolean insertedScore=false;
+		File temp = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "tmpScore.txt");
+		
+		try( 	FileWriter fr = new FileWriter(temp);
+				BufferedWriter bfw = new BufferedWriter(fr)){
+			
+			FileReader read = new FileReader(scoreFile);
+           BufferedReader br = new BufferedReader(read);
+           //readed=br.readLine();
+           int level = 0;
+           
+           while((readed=br.readLine())!=null){
+           	
+           	if(readed.length()==1){
+           		bfw.write(readed);
+           		bfw.newLine();
+           		level = Integer.parseInt(readed);
+           		readed=br.readLine();
+           		/*newString = readed;*/
+           	}
+           	if(level==this.currentLevel){
+           		//readed=br.readLine();
+           		line = readed.split(" ");
+               	
+               	
+               	
+               		
+               		if(numberOfPlayer<2&&!insertedScore){
+               			newString = pl.getName() + " " + currentLevelScore;
+               			bfw.write(newString);
+                   		bfw.newLine();
+                   		bfw.write(readed);
+                   		bfw.newLine();
+               			insertedScore=true;
+               			
+               		}else if(numberOfPlayer>=2){
+               			//cerca il punteggio minimo e sostituisci
+               			if(Integer.parseInt(line[1])==this.currentLvlMinScore && this.currentLevelScore>currentLvlMinScore){
+               				newString = pl.getName() + " " + currentLevelScore;
+                   			bfw.write(newString);
+                       		bfw.newLine();
+                       		//readed=br.readLine();
+                   			insertedScore=true;
+               			}else{
+               				bfw.write(readed);
+                       		bfw.newLine();
+               			}
+               		}else{
+               			bfw.write(readed);
+                   		bfw.newLine();
+               		}
+               		
+               		/*bfw.write(readed);
+               		bfw.newLine();*/
+               		
+               	
+               		
+               	
+           	}else{
+           		
+           			bfw.write(readed);
+           			bfw.newLine();
+           		
+           	
+           	}
+           }
+           	
+           if(numberOfPlayer==0){
+        	   
+        	   bfw.write(""+currentLevel);
+          		bfw.newLine();
+          		bfw.write(pl.getName()+ " " + this.currentLevelScore);
+          		bfw.newLine();
+           }
+           br.close();
+           scoreFile.delete();
+          
+          
+			
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		
+		 
+		}
+		temp.renameTo(scoreFile);
+		
+	}
 	public  void readSolutions(final File f){
 		
 		String style,readedString;
 		int cont=0;
-		int dir,x,y,levelNumber=0;
+		int dir,x,y;
 		String[] line;
 		boolean foundLevel=false;
 		try( 	FileReader fr = new FileReader(f);
@@ -298,19 +379,12 @@ public class GameLevel extends JFrame{
 				line=readedString.split(" ");
 				
 				if(line.length<4 && Integer.parseInt(line[0])==this.curr){
-					levelNumber=Integer.parseInt(line[0]);
+					
 					righe=Integer.parseInt(line[1]);
 					colonne=Integer.parseInt(line[2]);
 					
 					foundLevel=true;
-				}/*else{
-					readedString=bfw.readLine();
-					line = readedString.split(" ");
-					if(readedString.length()<4){
-						levelNumber=Integer.parseInt(readedString);
-						
-					}
-				}*/
+				}
 				
 			}
 			
@@ -425,7 +499,7 @@ public class GameLevel extends JFrame{
         				 
         			 }
         			  
-        			  ActionListener al = (e)->{
+        			 /* ActionListener al = (e)->{
         		        	nMosse++;
         		        	lblContMosse.setText(" "+nMosse);
         		            final JButton bt = (JButton)e.getSource();
@@ -461,13 +535,62 @@ public class GameLevel extends JFrame{
         		    				  }
         		            	
         					
-        		        };
-        			 jb.addActionListener(al);
+        		        };*/
+        			 jb.addActionListener(basicButtonListener());
         			panel.add(jb);
         	}}
     	}
 	
-	
+	ActionListener basicButtonListener(){
+		
+		ActionListener al = (e)->{
+			if(!isACustomLevel){
+				
+				nMosse++;
+				
+		    	lblContMosse.setText(" "+nMosse);
+		    	
+			}
+            final JButton bt = (JButton)e.getSource();
+           
+            Tube2 t = test.get(bt);
+            Tube2 next = t.getNextTube();
+            
+            if(!pressedButtons.contains(bt)){
+            	pressedButtons.add(bt);
+            	contDefaultTube++;
+            	
+            }
+           
+           
+            //Pair<Integer,Integer> p = test2.get(bt);
+            Pair<Integer,Integer> p2 = sol2.get(new Pair<JButton,Tube2>(bt,t));
+            	
+			
+            		try {
+    				   
+    				    bt.setIcon(t.getNextImg(0));
+    				    if(test.containsKey(bt)){
+    				    	test.remove(bt,t);
+    				        sol2.remove(new Pair<JButton,Tube2>(bt,t), p2);
+    				    	
+    				    	test.put(bt,next);
+    				    	//next.switchIO();
+    				    	sol2.put(new Pair<JButton,Tube2>(bt,next), p2);
+    				    	
+    				    	//System.out.print(sol2.size());
+    				    	
+    				    	
+    				    }
+    				    
+    				  } catch (Exception ex) {
+    				    System.out.println(ex);
+    				  }
+            	
+			
+        };
+        return al;
+	}
 	
 	public Tube2 getTube(String tubeType){
 		Tube2 tube=null;
@@ -581,14 +704,21 @@ public class GameLevel extends JFrame{
 		 							}
 				     			
 				     				if((nextLine==righe && nextColumn==colonne-1)){
-				     					accessNextLevel("Level Completed", "Congratulazioni hai vinto, puoi passare oltre");
+				     					while(contDefaultTube<testRead.size()){
+				     						contDefaultTube++;
+				     						nMosse++;
+				     					}
+				     					currentLevelScore = (30-nMosse)*(100-progress.getValue());
+				     					pl.updateScore(currentLevelScore);
+				     					
+				     					accessNextLevel("Level Completed", "Congratulazioni hai vinto, puoi passare oltre......Punteggio: " + this.currentLevelScore);
 				     					
 				     				correctT=false;
 				     				
 				     				
 				     			}
-				     			
-				     			if((((nextColumn==colonne || nextColumn<0 || nextLine==righe||nextLine<0)||entered==colonne*righe-2) && !t.getKey().getY().isPressed()) || error /*|| entered==sol2.size()*/ ){
+				     			// or error invece che and
+				     			if((((nextColumn==colonne || nextColumn<0 || nextLine==righe||nextLine<0)/*||entered==colonne*righe-2*/) &&correctT/*&& !t.getKey().getY().isPressed()*/) || error /*|| entered==sol2.size()*/ ){
 				     				
 				     	        	 
 				     	        	 
@@ -644,7 +774,7 @@ public class GameLevel extends JFrame{
 		}
 		case 1:{
 			timer.stop();
-			saveUserSolution();
+			//saveUserSolution();
 			gm.EnableWindow();
 			this.dispose();
 			
@@ -655,9 +785,13 @@ public class GameLevel extends JFrame{
 		}
 	}
 	private void accessNextLevel(String title,String message){
-		if(curr==gm.getMaxLevel(this.isACustomLevel)|| isACustomLevel){
+		currentLevel=this.curr;
+		if(curr==gm.getMaxLevel(this.isACustomLevel)/*|| isACustomLevel*/){
 		JOptionPane.showMessageDialog(this, "Hai raggiunto il massimo dei livelli, torna al menù");
 			//checkIncreaseLevel(pl);
+		saveUserSolution();
+		
+		saveLevelsScores();
 		this.dispose();
 			//saveUserSolution();
 			gm.EnableWindow();
@@ -673,16 +807,23 @@ public class GameLevel extends JFrame{
 				//this.pl.setLevel(pl.getLevel()+1);
 				//new TEST2(4, 4,System.getProperty("user.dir") + System.getProperty("file.separator") + "p2.txt");
 				//new TEST2(righe+1, colonne+1,currentLevel+1);
+				
 				checkIncreaseLevel(pl);
 				saveUserSolution();
+				
+				saveLevelsScores();
 				
 				//new StaticGameLevel(righe+1, colonne+1, this.pl, this.gm,curr);
 				new StaticGameLevel(this.pl, this.gm,curr,isACustomLevel);
 				break;
 			}
 			case 1:{
+				
 				checkIncreaseLevel(pl);
+				
 				saveUserSolution();
+				saveLevelsScores();
+				
 				gm.EnableWindow();
 				//this.pl.setLevel(this.pl.getLevel()+1);
 				this.dispose();

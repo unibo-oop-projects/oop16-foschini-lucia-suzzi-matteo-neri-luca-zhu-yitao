@@ -4,11 +4,13 @@ public class PlayerImpl implements Player {
 	private String name;
 	private String pass;
 	private int level;
+	private int bestScore=0;
 	
-	public PlayerImpl(final String user, final String pw, final int lvl){
+	public PlayerImpl(final String user, final String pw, final int lvl,final int score){
 		this.name=user;
 		this.pass=pw;
 		this.level=lvl;
+		this.bestScore=score;
 	}
 	@Override
 	public String getName() {
@@ -29,6 +31,14 @@ public class PlayerImpl implements Player {
 	}
 	public void setLevel(int newLevel){
 		this.level=newLevel;
+	}
+	public int getBestScore(){
+		return this.bestScore;
+	}
+	public void updateScore(final int value){
+		if(this.bestScore<value){
+			this.bestScore = value;
+		}
 	}
 
 }

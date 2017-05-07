@@ -1,6 +1,7 @@
 package src;
 
 import java.awt.GridLayout;
+import java.awt.event.ActionListener;
 import java.util.Arrays;
 
 import javax.swing.JPanel;
@@ -24,5 +25,11 @@ JPanel gameGrid = new JPanel();
 		t6.addTubes(t5);
 		super.allTubes.addAll(Arrays.asList(t5,t6));
 	}
+	/*@Override
+	ActionListener basicButtonListener(){
+		super.nMosse++;
+    	super.lblContMosse.setText(" "+nMosse);
+    	return super.basicButtonListener();
+	}*/
 
 }

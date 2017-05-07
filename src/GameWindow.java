@@ -34,10 +34,11 @@ public class GameWindow extends JFrame {
 	private List<Integer> fixedLevelNumbers = new ArrayList<>();
 	private List<Integer> customLevelNumbers = new ArrayList<>();
 	private int customCounter=0;
-	private int maxFixedLevelCont = 0;
-	private int maxCustomLevelCont = 0;
+	
 	JPanel customP;
 	JPanel customLevelPanel;
+	JLabel userBestScore;
+	private JButton logOut;
 	///passaggio di username, password e relativo livello raggiunto dall'utente
 	public GameWindow(final PlayerImpl player){
 		p1=player;
@@ -50,9 +51,10 @@ public class GameWindow extends JFrame {
 		levelsPanel = new JPanel(new FlowLayout());
 		 customLevelPanel = new JPanel(new FlowLayout());
 		JLabel usernameLbl = new JLabel("User: " +player.getName());
-		JLabel userBestScore = new JLabel("     Best score: 0");
+		 userBestScore = new JLabel("     Best score:  "+p1.getBestScore());
 		JButton tutorial = new JButton("How to play");
 		JButton createCustom = new JButton("Create custom level");
+		logOut = new JButton("logout");
 		 customP.add(createCustom);
 		this.getContentPane().add(mainPanel);
 		createLevelsButton(levelsPanel,levelMap,fixedLevelNumbers,solutionsFile,false);
@@ -64,6 +66,7 @@ public class GameWindow extends JFrame {
 		userPanel.add(usernameLbl);
 		userPanel.add(userBestScore);
 		userPanel.add(tutorial);
+		userPanel.add(logOut);
 		mainPanel.add(userPanel,BorderLayout.NORTH);
 		mainPanel.add(centralPanel,BorderLayout.CENTER);
 		mainPanel.add(customP,BorderLayout.SOUTH);
@@ -75,6 +78,23 @@ public class GameWindow extends JFrame {
 				BlockWindow();
 				StartCustomLevel();
 				
+			}
+		});
+		logOut.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				closeWindow();
+				
+			}
+		});
+		tutorial.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				tutorialWindow();
 			}
 		});
 		this.getContentPane().add(mainPanel);
@@ -92,19 +112,12 @@ public class GameWindow extends JFrame {
 			inputLevelList=readLevels(inputFile);
 			customCounter = inputLevelList.size();
 		}	
-		/*if(inputPanel.getComponentCount() == inputLevelList.size()&& isCustom){
-				
-				System.out.println("ciao");
-			
-				//inputLevelList=readLevels(inputFile);
-				
-		}else{*/
+		
 				JButton bt;
 				for(;i<=inputLevelList.size();i++){
 					if(!inputMap.containsValue(i)){
 						bt=new JButton(""+i);
-						/*Pair<Integer,Integer> structure = new Pair<Integer, Integer>(r, c);
-						Pair<JButton,Integer> buttonLevel = new Pair<JButton, Integer>(bt, i);*/
+						
 						inputMap.put(bt, i);
 						inputPanel.add(bt);
 						
@@ -120,7 +133,7 @@ public class GameWindow extends JFrame {
 					
 					
 				}
-			//}
+			
 			
 			
 		
@@ -151,12 +164,20 @@ public class GameWindow extends JFrame {
 			
 		
 	}
+	void closeWindow(){
+		this.dispose();
+		new LogInWindow();
+	}
 	void StartGameLevel(final int lvl,final boolean custom){
 		new StaticGameLevel(p1, this,lvl,custom);
 	}
 	void StartCustomLevel(){
 		customCounter++;
 		new CustomGameLevelCreator(this,customCounter);
+	}
+	void tutorialWindow(){
+		this.setEnabled(false);
+		new TutorialWindow(this);
 	}
 	/*void UpdateWithCustomLelvels(){
 		readLevels(customSolutionsFile);
@@ -168,6 +189,7 @@ public class GameWindow extends JFrame {
 		String readedString="";
 		int levelNumber = 0;
 		String readedLine[];
+		userBestScore.setText("     Best score:  "+p1.getBestScore());
 		try( 	FileReader fr = new FileReader(inputFile);
 				BufferedReader bfw = new BufferedReader(fr)){
 			
@@ -180,6 +202,7 @@ public class GameWindow extends JFrame {
 						tempL.add(levelNumber);
 					
 				}
+				
 			}
 				
 		} catch (FileNotFoundException e) {

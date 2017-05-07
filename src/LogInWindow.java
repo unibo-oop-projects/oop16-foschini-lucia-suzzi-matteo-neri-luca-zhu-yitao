@@ -17,6 +17,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Map;
 
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -31,11 +32,12 @@ public class LogInWindow extends JFrame {
 	File f = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	private JTextField tfUsername;
     private JPasswordField tfPassword;
-    private JLabel niubPlumberLogo;
+    private JLabel niubPlumberLogo = new JLabel();
     private JLabel lbUsername;
     private JLabel lbPassword;
     private JButton btnLogin;
     private JButton btnRegister;
+    private int playerScore=0;
     
     
 	
@@ -59,12 +61,11 @@ public class LogInWindow extends JFrame {
 		JPanel loginPanel = new JPanel(new GridBagLayout());
 		JPanel mainPanel = new JPanel(new BorderLayout());
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-		
+		niubPlumberLogo.setIcon(new ImageIcon("tubi/Cattura.png"));
         GridBagConstraints cs = new GridBagConstraints();
-        
+        mainPanel.add(niubPlumberLogo,BorderLayout.NORTH);
         //niubPlumberLogo.setIcon(null);//settare il logo del progetto
  
-        cs.fill = GridBagConstraints.HORIZONTAL;
         
         lbUsername = new JLabel("Username: ");
         cs.gridx = 0;
@@ -73,22 +74,22 @@ public class LogInWindow extends JFrame {
         loginPanel.add(lbUsername, cs);
  
         tfUsername = new JTextField(20);
-        cs.gridx = 0;
-        cs.gridy = 1;
+        cs.gridx = 1;
+        cs.gridy = 0;
         cs.gridwidth = 1;
         
         loginPanel.add(tfUsername, cs);
  
         lbPassword = new JLabel("Password: ");
-        cs.gridx = 3;
-        cs.gridy = 0;
+        cs.gridx = 0;
+        cs.gridy = 2;
         cs.gridwidth = 1;
         loginPanel.add(lbPassword, cs);
  
         tfPassword = new JPasswordField(20);
         
-        cs.gridx = 3;
-        cs.gridy = 1;
+        cs.gridx = 1;
+        cs.gridy = 2;
         cs.gridwidth = 1;
         loginPanel.add(tfPassword, cs);
         loginPanel.setBorder(new LineBorder(Color.GRAY));
@@ -98,7 +99,7 @@ public class LogInWindow extends JFrame {
         JPanel bp = new JPanel();
         bp.add(btnLogin);
         bp.add(btnRegister);
- 
+        this.getContentPane().add(niubPlumberLogo,BorderLayout.NORTH);
         getContentPane().add(loginPanel, BorderLayout.CENTER);
         getContentPane().add(bp, BorderLayout.PAGE_END);
  
@@ -115,7 +116,7 @@ public class LogInWindow extends JFrame {
 				
 				// TODO Auto-generated method stub
 				
-				if(checkInput(new PlayerImpl(inputName, inputPw, 0))){
+				if(checkInput(new PlayerImpl(inputName, inputPw, 0,playerScore))){
 					readPlayerData(inputName, inputPw,false);
 				}	
 				
@@ -127,7 +128,7 @@ public class LogInWindow extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				String inputName=tfUsername.getText(),inputPw=getPassword(tfPassword.getPassword());
 				// TODO Auto-generated method stub
-				if(registerPlayerData(new PlayerImpl(inputName, inputPw, 1))){
+				if(registerPlayerData(new PlayerImpl(inputName, inputPw, 1,playerScore))){
 					displayMessage("Utente " + inputName + " registrato con successo");
 				}
 					
@@ -188,6 +189,7 @@ public class LogInWindow extends JFrame {
 		String name="", pw="",readedString="";
 		String[] line;
 		int reachedLevel = 0;
+		
 		boolean playerFound = false;
 		try( 	FileReader fr = new FileReader(f);
 				BufferedReader bfr = new BufferedReader(fr)){
@@ -199,6 +201,7 @@ public class LogInWindow extends JFrame {
 					pw = line[1];
 					
 					reachedLevel = Integer.parseInt(line[2]);
+					playerScore = Integer.parseInt(line[3]);
 					if(name.equals(matchName)&& pw.equals(matchPw)){
 						playerFound=true;
 					}
@@ -217,7 +220,7 @@ public class LogInWindow extends JFrame {
 		}
 		
 			
-			boolean ret= notifyAction(playerFound,isChecking,new PlayerImpl(matchName, matchPw, reachedLevel));
+			boolean ret= notifyAction(playerFound,isChecking,new PlayerImpl(matchName, matchPw, reachedLevel,playerScore));
 			return ret;
 	}
 	boolean registerPlayerData(final PlayerImpl registerPlayer){
@@ -226,7 +229,7 @@ public class LogInWindow extends JFrame {
 		try( 	FileWriter fr = new FileWriter(f,true);
 				BufferedWriter bfw = new BufferedWriter(fr)){
 			//bfw.newLine();
-			bfw.write(registerPlayer.getName()+" "+registerPlayer.getPass()+" "+registerPlayer.getLevel());
+			bfw.write(registerPlayer.getName()+" "+registerPlayer.getPass()+" "+registerPlayer.getLevel()+ " " + 0);
 			bfw.newLine();
 			
 			clearInputFields();
