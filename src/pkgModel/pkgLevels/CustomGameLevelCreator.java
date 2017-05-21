@@ -1,4 +1,7 @@
-package src;
+package src.pkgModel.pkgLevels;
+import src.pkgController.PlumberControllerImpl;
+import src.pkgModel.pkgPlayer.*;
+import src.pkgView.*;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -35,7 +38,7 @@ public class CustomGameLevelCreator extends GameLevel{
 	
 	File customSolutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "customSolutions.txt");
 	
-	Map<Pair<JButton,Tube2>, Pair<Integer,Integer>> customMap = new HashMap<>();
+	Map<Pair<JButton,Pipe>, Pair<Integer,Integer>> customMap = new HashMap<>();
 	int x=0,y=0,contatore=0,righe=0,colonne=0;
 	JLabel lblRows,lblColumns;
 	JTextField txtRows,txtColumns;
@@ -85,6 +88,7 @@ public class CustomGameLevelCreator extends GameLevel{
 				txtRows.setText("Insert rows");
 				txtColumns.setText("Insert columns");
 				createLayout(righe, colonne);
+				
 				testRun.setEnabled(true);
 				deleteRun.setEnabled(true);
 				//mainP.add(gamePanel,BorderLayout.CENTER);
@@ -98,130 +102,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		 save.addActionListener(a);
 		
 		 testRun.addActionListener(solutionListener());
-		 /*ActionListener al = e->{
-			 int nextLine = 1;
-		    	int nextColumn = 0;
-		    	
-		    	//int lastInput=0;
-		    	int lastOutput=-1;
-		    	//int entered=0;
-		    	boolean correctT=true;
-		    	boolean switched=false;
-		    	if(super.sol2.size()!=0){
-		    		
-		    		while(correctT){
-		    			entered=0;
-		    			
-		    		for(Map.Entry<Pair<JButton,Tube2>, Pair<Integer,Integer>> t : super.sol2.entrySet()){
-		    			if(correctT ){
-		        			if(t.getValue().getX()==nextLine && t.getValue().getY()==nextColumn ){
-		        				entered++;
-		        					int tubeX = t.getValue().getX();
-		        					int tubeY = t.getValue().getY();
-		        					Tube2 pipe = t.getKey().getY();
-		        					JButton bt = t.getKey().getX();
-		        					Pair<Integer,Integer> coordPair = new Pair<>(tubeX, tubeY);
-		        					Pair<JButton,Tube2> tubeSpec = new Pair<>(bt, pipe);
-		        					customMap.put(tubeSpec, coordPair);
-		        					if(lastOutput+t.getKey().getY().getInput()==0 || lastOutput+t.getKey().getY().getOutput()==0){
-		        						if(lastOutput+t.getKey().getY().getOutput()==0){
-		        							t.getKey().getY().switchIO();
-		        							switched=true;
-		        						}
-		        					t.getKey().getX().setIcon(t.getKey().getY().getFullTube());
-		        					//lastInput=t.getKey().getY().getInput();
-		        					lastOutput=t.getKey().getY().getOutput();
-		        					
-		        					
-		        					switch(t.getKey().getY().getOutput()){
-		        						case 1:{
-		        							
-		        							nextLine--;
-		        							
-		        							break;
-		        						}
-		        						case -1:{
-		        							
-		        							nextLine++;
-		        							break;
-		        						}
-		        						case 2:{
-		        							if(switched&& t.getKey().getY().getDir()==2){
-		        								
-			        							
-		        								nextColumn++;
-		        							}else{
-		        								
-			        							nextColumn--;
-		        							}
-		        							
-		        							
-		        								
-		        							
-		        							break;
-		        						}
-		        						case -2:{
-		        							
-		        							nextColumn++;
-		        							break;
-		        						}
-		        						
-		        					}
-		        					switched=false;
-		        					
-		        				}else{
-			        				JOptionPane.showMessageDialog(this, "Hai creato una inondazione");
-			        				/*nextLine = 1;
-			        	        	 nextColumn = 0;
-			        	        	 
-			        	        	 lastInput=-1;
-			        	        	 entered=0;
-			        				resetGrid();
-			        				correctT=false;
-			        			}
-		        					
-		        			}
-		        			
-		        				if(nextLine==righe+1 && nextColumn==colonne-1){
-		        				JOptionPane.showMessageDialog(this, "Il livello funziona");
-		        				/*nextLine = 1;
-		        	        	 nextColumn = 0;
-		        	        	 
-		        	        	 lastInput=-1;
-		        	        	 entered=0;
-		        				save.setEnabled(true);
-		        				correctT=false;
-		        				
-		        			}
-		        			
-		        			if(((nextColumn==colonne || nextColumn<0 || nextLine>=righe+1||nextLine<1)&&correctT)/*)||entered==colonne*righe-2)*/ /*&& !t.getKey().getY().isPressed() ){
-		        				JOptionPane.showMessageDialog(this, "Hai creato una inondazione");
-		        				/*nextLine = 1;
-		        	        	 nextColumn = 0;
-		        	        	 
-		        	        	 lastInput=0;
-		        	        	 entered=0;
-		        				resetGrid();
-		        				correctT=false;
-		        			}
-		    			}
-		    		
-		    			
-		    		
-		    		}
-		    		}
-		    		
-		    		nextLine = 1;
-	        	 nextColumn = 0;
-	        	 
-	        	 //lastInput=0;
-	        	 entered=0;
-				correctT=false;
-		    			
-		    		}
-		    		correctT=true; 
-		 };
-		 testRun.addActionListener(al);*/
+		
 		 this.add(mainP);
 		 this.getContentPane().add(mainP);
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -232,9 +113,9 @@ public class CustomGameLevelCreator extends GameLevel{
 	@Override
 	public void loadImages(){
 		super.loadImages();
-		Tube2 t5 = super.getTube("SV");
-		Tube2 t6 = super.getTube("SO");
-		Tube2 t1 = super.getTube("CL");
+		Pipe t5 = super.getTube("SV");
+		Pipe t6 = super.getTube("SO");
+		Pipe t1 = super.getTube("CL");
 		super.t4.addTubes(t5);
 		t5.addTubes(t6);
 		t6.addTubes(t1);
@@ -283,45 +164,9 @@ public class CustomGameLevelCreator extends GameLevel{
 		 c.gridy = lines+1;
 		 gamePanel.add(btn1, c);
 		gamePanel.setVisible(true);
-		//center.add(gamePanel,BorderLayout.CENTER);
+		
 		 mainP.add(gamePanel,BorderLayout.CENTER);
-		/* ActionListener al = (e)->{
-	        	
-	            final JButton bt = (JButton)e.getSource();
-	           
-	            Tube2 t = super.test.get(bt);
-	            Tube2 next = t.getNextTube();
-	            
-	            
-	           
-	           
-	            
-	            Pair<Integer,Integer> p2 = super.sol2.get(new Pair<JButton,Tube2>(bt,t));
-	            	
-				
-	            		try {
-	    				   
-	    				    bt.setIcon(t.getNextImg(0));
-	    				    if(super.test.containsKey(bt)){
-	    				    	super.test.remove(bt,t);
-	    				        super.sol2.remove(new Pair<JButton,Tube2>(bt,t), p2);
-	    				    	
-	    				    	super.test.put(bt,next);
-	    				    	
-	    				    	super.sol2.put(new Pair<JButton,Tube2>(bt,next), p2);
-	    	
-	    				    }else{
-	    				    	super.test.put(bt,next);
-	    				    	
-	    				    	super.sol2.put(new Pair<JButton,Tube2>(bt,next), p2);
-	    				    }
-	    				    
-	    				  } catch (Exception ex) {
-	    				    System.out.println(ex);
-	    				  }
-	            	
-				
-	        };*/
+	
 		for ( x=0;x<=lines;x++){
     		
         	for (  y=0;y<columns;y++){
@@ -339,13 +184,13 @@ public class CustomGameLevelCreator extends GameLevel{
         				
         					 int j= r.nextInt(6);
         					 jb.setIcon(super.allTubes.get(j).getImg());
-        					 super.test.put(jb, super.allTubes.get(j));
+        					 PlumberControllerImpl.getControllerInstance().pl.test.put(jb, super.allTubes.get(j));
             				 
-            				 super.sol2.put(new Pair<JButton,Tube2>(jb,super.allTubes.get(j)), new Pair<Integer,Integer>(x, y));
+        					 PlumberControllerImpl.getControllerInstance().pl.sol2.put(new Pair<JButton,Pipe>(jb,super.allTubes.get(j)), new Pair<Integer,Integer>(x, y));
             				 
             				
             				 
-            				 jb.addActionListener(super.basicButtonListener());
+            				 jb.addActionListener(PlumberControllerImpl.getControllerInstance().pl.basicButtonListener());
             				 
             				
             				 c.fill = GridBagConstraints.HORIZONTAL;
@@ -373,17 +218,17 @@ public class CustomGameLevelCreator extends GameLevel{
 			 int nextLine = 1;
 		    	int nextColumn = 0;
 		    	
-		    	//int lastInput=0;
+		    	
 		    	int lastOutput=-1;
-		    	//int entered=0;
+		    	
 		    	boolean correctT=true;
 		    	boolean switched=false;
-		    	if(super.sol2.size()!=0){
+		    	if(PlumberControllerImpl.getControllerInstance().pl.sol2.size()!=0){
 		    		
 		    		while(correctT){
 		    			entered=0;
 		    			
-		    		for(Map.Entry<Pair<JButton,Tube2>, Pair<Integer,Integer>> t : super.sol2.entrySet()){
+		    		for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t : PlumberControllerImpl.getControllerInstance().pl.sol2.entrySet()){
 		    			if(correctT ){
 		        			if(t.getValue().getX()==nextLine && t.getValue().getY()==nextColumn ){
 		        				entered++;
@@ -394,10 +239,10 @@ public class CustomGameLevelCreator extends GameLevel{
 		        					}else if(tubeY>0){
 		        						tubeY--;
 		        					}
-		        					Tube2 pipe = t.getKey().getY();
+		        					Pipe pipe = t.getKey().getY();
 		        					JButton bt = t.getKey().getX();
 		        					Pair<Integer,Integer> coordPair = new Pair<>(tubeX, tubeY);
-		        					Pair<JButton,Tube2> tubeSpec = new Pair<>(bt, pipe);
+		        					Pair<JButton,Pipe> tubeSpec = new Pair<>(bt, pipe);
 		        					customMap.put(tubeSpec, coordPair);
 		        					if(lastOutput+t.getKey().getY().getInput()==0 || lastOutput+t.getKey().getY().getOutput()==0){
 		        						if(lastOutput+t.getKey().getY().getOutput()==0){
@@ -405,7 +250,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		        							switched=true;
 		        						}
 		        					t.getKey().getX().setIcon(t.getKey().getY().getFullTube());
-		        					//lastInput=t.getKey().getY().getInput();
+		        					
 		        					lastOutput=t.getKey().getY().getOutput();
 		        					
 		        					
@@ -447,11 +292,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		        					
 		        				}else{
 			        				JOptionPane.showMessageDialog(this, "Hai creato una inondazione");
-			        				/*nextLine = 1;
-			        	        	 nextColumn = 0;
-			        	        	 
-			        	        	 lastInput=-1;
-			        	        	 entered=0;*/
+			        				
 			        				resetGrid();
 			        				correctT=false;
 			        			}
@@ -460,11 +301,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		        			
 		        				if(nextLine==righe+1 && nextColumn==colonne-1){
 		        				JOptionPane.showMessageDialog(this, "Il livello funziona");
-		        				/*nextLine = 1;
-		        	        	 nextColumn = 0;
-		        	        	 
-		        	        	 lastInput=-1;
-		        	        	 entered=0;*/
+		        				
 		        				save.setEnabled(true);
 		        				correctT=false;
 		        				
@@ -472,11 +309,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		        			
 		        			if(((nextColumn==colonne || nextColumn<0 || nextLine>=righe+1||nextLine<1)&&correctT)/*)||entered==colonne*righe-2)*/ /*&& !t.getKey().getY().isPressed() */){
 		        				JOptionPane.showMessageDialog(this, "Hai creato una inondazione");
-		        				/*nextLine = 1;
-		        	        	 nextColumn = 0;
-		        	        	 
-		        	        	 lastInput=0;
-		        	        	 entered=0;*/
+		        				
 		        				resetGrid();
 		        				correctT=false;
 		        			}
@@ -490,7 +323,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		    		nextLine = 1;
 	        	 nextColumn = 0;
 	        	 
-	        	 //lastInput=0;
+	        	 
 	        	 entered=0;
 				correctT=false;
 		    			
@@ -510,7 +343,7 @@ public class CustomGameLevelCreator extends GameLevel{
 	}
 	void resetGrid(){
 		customMap= new HashMap<>();
-		for(Map.Entry<Pair<JButton,Tube2>, Pair<Integer,Integer>> t : sol2.entrySet()){
+		for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t : PlumberControllerImpl.getControllerInstance().pl.sol2.entrySet()){
 		      
     		t.getKey().getX().setIcon(t.getKey().getY().getImg());
     		
@@ -522,7 +355,7 @@ public class CustomGameLevelCreator extends GameLevel{
 			
 			bfw.write(counter +" "+ righe + " " + colonne);
 			bfw.newLine();
-			for(Map.Entry<Pair<JButton,Tube2>, Pair<Integer,Integer>> temp : customMap.entrySet()){
+			for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> temp : customMap.entrySet()){
 				bfw.write(temp.getKey().getY().getDir()+ " "+ temp.getKey().getY().getType()+ " " + temp.getValue().getX()+" " + temp.getValue().getY()+ " ");
 				bfw.newLine();
 			}

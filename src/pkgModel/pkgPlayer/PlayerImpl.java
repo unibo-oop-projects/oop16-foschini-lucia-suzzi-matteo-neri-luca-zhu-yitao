@@ -1,4 +1,4 @@
-package src;
+package src.pkgModel.pkgPlayer;
 
 public class PlayerImpl implements Player {
 	private String name;

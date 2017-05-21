@@ -1,4 +1,4 @@
-package src;
+package src.pkgModel.pkgPlayer;
 
 public interface Player {
 	public String getName();

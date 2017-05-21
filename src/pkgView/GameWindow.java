@@ -1,4 +1,7 @@
-package src;
+package src.pkgView;
+import src.pkgModel.pkgPlayer.*;
+import src.pkgController.PlumberControllerImpl;
+import src.pkgModel.pkgLevels.*;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -19,6 +22,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.JButton;
 import java.util.Map;
+import src.pkgController.*;
 
 public class GameWindow extends JFrame {
 	/**
@@ -39,9 +43,11 @@ public class GameWindow extends JFrame {
 	JPanel customLevelPanel;
 	JLabel userBestScore;
 	private JButton logOut;
+	
 	///passaggio di username, password e relativo livello raggiunto dall'utente
 	public GameWindow(final PlayerImpl player){
 		p1=player;
+		
 		this.setSize(700, 700);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		JPanel mainPanel = new JPanel(new BorderLayout());
@@ -153,7 +159,7 @@ public class GameWindow extends JFrame {
 	void BlockWindow(){
 		this.setEnabled(false);
 	}
-	void EnableWindow(){
+	public void EnableWindow(){
 		this.setEnabled(true);
 		this.setVisible(true);
 		//UpdateWithCustomLelvels();
@@ -164,18 +170,18 @@ public class GameWindow extends JFrame {
 			
 		
 	}
-	void closeWindow(){
+	public void closeWindow(){
 		this.dispose();
 		new LogInWindow();
 	}
-	void StartGameLevel(final int lvl,final boolean custom){
-		new StaticGameLevel(p1, this,lvl,custom);
+	public void StartGameLevel(final int lvl,final boolean custom){
+		new StandardGameLevel(p1, this,lvl,custom);
 	}
-	void StartCustomLevel(){
+	public void StartCustomLevel(){
 		customCounter++;
 		new CustomGameLevelCreator(this,customCounter);
 	}
-	void tutorialWindow(){
+	public void tutorialWindow(){
 		this.setEnabled(false);
 		new TutorialWindow(this);
 	}
@@ -184,7 +190,7 @@ public class GameWindow extends JFrame {
 		createLevelsButton(customLevelPanel, customLevelMap,customLevelNumbers);
 	}*/
 	
-	List<Integer> readLevels(final File inputFile){
+	public List<Integer> readLevels(final File inputFile){
 		List<Integer> tempL = new ArrayList<>();
 		String readedString="";
 		int levelNumber = 0;
@@ -215,13 +221,13 @@ public class GameWindow extends JFrame {
 		return tempL;
 		
 	}
-	File getCustomFile(){
+	public File getCustomFile(){
 		return this.customSolutionsFile;
 	}
-	File getFixedFile(){
+	public File getFixedFile(){
 		return this.solutionsFile;
 	}
-	int getMaxLevel(boolean custom){
+	public int getMaxLevel(boolean custom){
 		if(!custom){
 			return this.fixedLevelNumbers.size();
 		}else{

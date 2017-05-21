@@ -1,4 +1,5 @@
-package src;
+package src.pkgView;
+import src.pkgController.*;
 public class Main {
 
 	public static void main(String[] args) {
@@ -9,7 +10,8 @@ public class Main {
 		//new TEST2(3, 3,1);
 		//new TEST3(3,3,1);
 		//new FixedGameLevel(3,3,1);
-		new LogInWindow();
+		//new LogInWindow();
+		PlumberController c = PlumberControllerImpl.getControllerInstance();
 	}
 
 }

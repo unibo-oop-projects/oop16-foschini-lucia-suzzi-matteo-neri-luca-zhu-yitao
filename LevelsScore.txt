@@ -1,14 +1,54 @@
 1
-marco 1520
-luca 1680
+michael 1425
+luca 1275
+marco 1261
+antonio 1105
+luca 1190
+zhu 1050
+tento 1415
+luca 1520
+bea 1140
+luca 681
 2
-marco 1840
+marco 800
+luca 888
+michael 1760
+michael 1600
+luca 1700
+luca 1700
+luca 1955
+luca 2100
 marco 1955
 3
+luca 1360
+luca 1360
 marco 1470
 marco 1680
-4
-marco 605
-marco 715
 5
+luca 2295
 marco 2080
+C1
+michael 2465
+michael 2465
+michael 2465
+michael 1595
+marco 2320
+luca 2175
+C2
+marco 2380
+luca 2380
+C3
+luca 600
+marco 1155
+C5
+luca 1430
+michael 1265
+C4
+luca 2340
+luca 1920
+luca 2000
+4
+luca 770
+0
+luca 2833
+luca 1083

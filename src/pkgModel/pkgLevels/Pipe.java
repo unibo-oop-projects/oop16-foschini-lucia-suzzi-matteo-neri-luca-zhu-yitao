@@ -1,7 +1,7 @@
-package src;
+package src.pkgModel.pkgLevels;
 import javax.swing.ImageIcon;
 
-public class Tube2 {
+public class Pipe {
 	private ImageIcon style;
 	private ImageIcon full;
 	private String type;
@@ -9,9 +9,9 @@ public class Tube2 {
 	private int input;
 	private int output;
 	private boolean pressed=false;
-	private Tube2 nextTube;
+	private Pipe nextTube;
 	
-	public Tube2( final ImageIcon img, final ImageIcon fullT, final int dir, final String type, final int i, final int o){
+	public Pipe( final ImageIcon img, final ImageIcon fullT, final int dir, final String type, final int i, final int o){
 		this.style = img;
 		this.direction = dir;
 		this.type=type;
@@ -40,13 +40,13 @@ public class Tube2 {
 	public String getType(){
 		return this.type;
 	}
-	public Tube2 getNextTube(){
+	public Pipe getNextTube(){
 		
 		/*this.pressed=false;
 		nextTube.pressed=true;*/
 		return nextTube;
 	}
-	public void addTubes(Tube2 t){
+	public void addTubes(Pipe t){
 		
 		this.nextTube=t;
 		

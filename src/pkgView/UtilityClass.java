@@ -1,17 +1,13 @@
-package src;
+package src.pkgView;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
 
 import javax.swing.JButton;
@@ -21,34 +17,43 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-public class TutorialWindow extends JFrame{
+public class UtilityClass extends JFrame {
 	
-	String readString="<html>";
-	public TutorialWindow(final GameWindow gm){
+	protected String readString="<html>";
+	
+	protected JLabel utilityLabel;
+	JScrollPane scrollPane;
+	
+	public UtilityClass(Object o, final String buttonMessage){
 		this.setSize(800, 600);
-		JLabel txtTutorial = new JLabel();
+		 utilityLabel = new JLabel();
+		 utilityLabel.setVerticalAlignment(JLabel.TOP);
+		 
 		JPanel southPanel = new JPanel(new FlowLayout());
-		JButton btnClose = new JButton("OK, I got it :)");
+		JButton btnClose = new JButton(buttonMessage);
 		southPanel.add(btnClose);
-		readGameRules();
-		txtTutorial.setText(readString);
-		JScrollPane scrollPane = new JScrollPane(txtTutorial); 
+		//readGameRules();
+		
+		scrollPane = new JScrollPane(utilityLabel); 
+		
 		
 		scrollPane.setVerticalScrollBarPolicy(
                 JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-		scrollPane.setPreferredSize(new Dimension(250, 250));
-		ActionListener al = e-> {
-			this.dispose();
-			gm.setEnabled(true);
-			gm.setVisible(true);
+		
+		/*ActionListener al = e-> {
 			
-		};
-		btnClose.addActionListener(al);
+			
+		};*/
+		btnClose.addActionListener(buttonListener());
 		this.getContentPane().add(scrollPane,BorderLayout.CENTER);
 		this.getContentPane().add(southPanel,BorderLayout.SOUTH);
 		this.setVisible(true);
 	}
-	void readGameRules(){
+	
+	ActionListener buttonListener(){
+		return e-> {};
+	}
+	/*void readGameRules(){
 		File gameplay = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "gameplayInfo.txt");
 		String readed="";
 		try( 	FileReader read = new FileReader(gameplay);
@@ -71,6 +76,6 @@ public class TutorialWindow extends JFrame{
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-	}
+	}*/
 
 }
