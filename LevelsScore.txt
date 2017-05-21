@@ -25,6 +25,7 @@ luca 1360
 marco 1470
 marco 1680
 5
+luca 875
 luca 2295
 marco 2080
 C1
@@ -48,7 +49,11 @@ luca 2340
 luca 1920
 luca 2000
 4
+luca 1333
 luca 770
-0
+C6
+luca 2250
 luca 2833
-luca 1083
+luca 1416
+luca 3000
+luca 2125

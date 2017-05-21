@@ -3,7 +3,10 @@ import src.pkgController.PlumberControllerImpl;
 import src.pkgModel.pkgPlayer.*;
 import src.pkgView.*;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
@@ -97,10 +100,11 @@ public class GameLevel extends JFrame{
 		 righe = PlumberControllerImpl.getControllerInstance().pl.righe;
 			colonne = PlumberControllerImpl.getControllerInstance().pl.colonne;
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setSize(righe*120, colonne*120);
+        adaptWindowSize(righe, colonne);
+		//this.setSize(righe*67, colonne*64);
         mainPanel = new JPanel(new BorderLayout());
-        gameGrid = new JPanel(new GridLayout(righe,colonne));
-        
+       // gameGrid = new JPanel(new GridLayout(righe,colonne));
+        gameGrid = new JPanel(new GridBagLayout());
         north = new JPanel(new BorderLayout());
         south = new JPanel(new BorderLayout());
         labelPanel = new JPanel(new FlowLayout());
@@ -112,7 +116,7 @@ public class GameLevel extends JFrame{
        
         //readSolutions(solutionsFile, this.curr);
         
-        PlumberControllerImpl.getControllerInstance().pl.createLevelDesign(righe, colonne, gameGrid);
+        
         
 		
 		
@@ -132,6 +136,7 @@ public class GameLevel extends JFrame{
         
  
  timer.start();
+ GridBagConstraints c = new GridBagConstraints();
  JButton jb = new JButton();
  JButton btn1 = new JButton(); 	
  
@@ -139,15 +144,38 @@ public class GameLevel extends JFrame{
  
  
  btn1.setIcon(FINISH);
+ 
+ c.fill = GridBagConstraints.HORIZONTAL;
+ jb.setPreferredSize(new Dimension(67, 64));
+ //c.insets = new Insets(4, 4, 4, 8);
+ c.weightx=0;
+ c.gridheight=1;
+ c.gridwidth=1;
+ 
+ c.gridx = 0;
+ c.gridy = 0;
+gameGrid.add(jb,c);
+c.fill = GridBagConstraints.REMAINDER;
+ btn1.setPreferredSize(new Dimension(67, 64));
+ //c.insets = new Insets(4, 4, 4, 8);
+ c.weightx=0;
+ c.gridheight=1;
+ c.gridwidth=1;
+ 
+ c.gridx = colonne-1;
+ c.gridy = righe+1;
+ gameGrid.add(btn1, c);
+ 
+ 
  jb.addActionListener(PlumberControllerImpl.getControllerInstance().pl.solutionListener());
  labelPanel.add(lblMosse);
  labelPanel.add(lblContMosse);
  
  labelPanel.add(progress);
- north.add(jb,BorderLayout.WEST);
+ //north.add(jb,BorderLayout.WEST);
  north.add(labelPanel,BorderLayout.CENTER);
- south.add(btn1,BorderLayout.EAST);
-
+// south.add(btn1,BorderLayout.EAST);
+ PlumberControllerImpl.getControllerInstance().pl.createLevelDesign(righe, colonne, gameGrid);
  mainPanel.add(north,BorderLayout.NORTH); 
  mainPanel.add(gameGrid,BorderLayout.CENTER);
  mainPanel.add(south,BorderLayout.SOUTH);
@@ -159,6 +187,14 @@ public class GameLevel extends JFrame{
         this.setVisible(true);
     
 	}
+    
+    void adaptWindowSize(final int l, final int c){
+    	if(l>c){
+    		this.setSize(l*150, l*150);
+    	}else{
+    		this.setSize(600, 600);
+    	}
+    }
     public void loadImages() {
 		 try { /*
 			    PlumberControllerImpl.getControllerInstance().pl.LE = new ImageIcon("tubi/LE.png");

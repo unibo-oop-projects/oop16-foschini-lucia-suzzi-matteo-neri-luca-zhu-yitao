@@ -59,6 +59,7 @@ public class TutorialWindow extends UtilityClass{
 				}
 	}
 	@Override
+	protected
 	ActionListener buttonListener(){
 		return e-> {
 			this.dispose();

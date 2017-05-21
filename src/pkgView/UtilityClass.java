@@ -50,7 +50,7 @@ public class UtilityClass extends JFrame {
 		this.setVisible(true);
 	}
 	
-	ActionListener buttonListener(){
+	protected ActionListener buttonListener(){
 		return e-> {};
 	}
 	/*void readGameRules(){

@@ -4,13 +4,18 @@ import src.pkgModel.pkgPlayer.*;
 import src.pkgView.*;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -24,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -32,6 +38,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+
+import com.sun.prism.Graphics;
+
+
 
 public class CustomGameLevelCreator extends GameLevel{
 	
@@ -122,7 +132,11 @@ public class CustomGameLevelCreator extends GameLevel{
 		super.allTubes.addAll(Arrays.asList(t5,t6));
 	}
 
-	
+	private static Icon resizeIcon(ImageIcon icon, int resizedWidth, int resizedHeight) {
+	    Image img = icon.getImage();  
+	    Image resizedImage = img.getScaledInstance(resizedWidth, resizedHeight,  java.awt.Image.SCALE_SMOOTH);  
+	    return new ImageIcon(resizedImage);
+	}
 	private void createLayout(final int lines, final int columns){
 		
 		
@@ -130,11 +144,11 @@ public class CustomGameLevelCreator extends GameLevel{
 		JButton jb1 = new JButton();
 		 JButton btn1 = new JButton(); 	
 		 
-		 jb1.setIcon(START);
+		 //jb1.setIcon(START);
+		 jb1.setIcon(resizeIcon(START,67, 64));
 		 
-		 
-		 btn1.setIcon(FINISH);
-		 
+		 //btn1.setIcon(FINISH);
+		 btn1.setIcon(resizeIcon(FINISH,67, 64));
 		 
 		
 		GridBagConstraints c = new GridBagConstraints();
@@ -150,13 +164,19 @@ public class CustomGameLevelCreator extends GameLevel{
 		
 		gamePanel = new JPanel(new GridBagLayout());
 		c.fill = GridBagConstraints.HORIZONTAL;
+		 jb1.setPreferredSize(new Dimension(67, 64));
+		 //c.insets = new Insets(4, 4, 4, 8);
+		 c.weightx=0;
 		 c.gridheight=1;
 		 c.gridwidth=1;
 		 
 		 c.gridx = 0;
 		 c.gridy = 0;
 		gamePanel.add(jb1,c);
-		c.fill = GridBagConstraints.HORIZONTAL;
+		c.fill = GridBagConstraints.REMAINDER;
+		 btn1.setPreferredSize(new Dimension(67, 64));
+		 //c.insets = new Insets(4, 4, 4, 8);
+		 c.weightx=0;
 		 c.gridheight=1;
 		 c.gridwidth=1;
 		 
@@ -172,8 +192,9 @@ public class CustomGameLevelCreator extends GameLevel{
         	for (  y=0;y<columns;y++){
         			Random r = new Random();
         			 jb=new JButton();
-        			 jb.setMaximumSize(new Dimension(67, 64));
-        		     
+        			// jb.setSize(new Dimension(67, 64));
+        			 
+        			  
         			 if(x==0&&y==0){
       					
       					
@@ -181,9 +202,23 @@ public class CustomGameLevelCreator extends GameLevel{
       				
       					 
       				 }
-        				
+        					
         					 int j= r.nextInt(6);
-        					 jb.setIcon(super.allTubes.get(j).getImg());
+        					//jb.setIcon(super.allTubes.get(j).getImg());
+        					
+        					 int offsetl = jb.getInsets().left;
+        					 
+        					 jb.setOpaque(true);
+        					 //jb.setBackground(Color.WHITE);
+        					 jb.setBorderPainted(false);
+        					 jb.setContentAreaFilled(false);
+        					 jb.setBorder(null);
+        					 //jb.setMargin(new Insets(0, 0, 0, 0));
+        					 ImageIcon imgi = super.allTubes.get(j).getImg();
+        					 
+        					 //jb.setIcon(resizeIcon(super.allTubes.get(j).getImg(),jb.getWidth(), jb.getHeight()));
+        					
+        					 //jb.setBounds(jb.getX(), jb.getY(), imgi.getIconWidth(), imgi.getIconHeight());
         					 PlumberControllerImpl.getControllerInstance().pl.test.put(jb, super.allTubes.get(j));
             				 
         					 PlumberControllerImpl.getControllerInstance().pl.sol2.put(new Pair<JButton,Pipe>(jb,super.allTubes.get(j)), new Pair<Integer,Integer>(x, y));
@@ -191,19 +226,21 @@ public class CustomGameLevelCreator extends GameLevel{
             				
             				 
             				 jb.addActionListener(PlumberControllerImpl.getControllerInstance().pl.basicButtonListener());
+            				 jb.setPreferredSize(new Dimension(67, 64));
+            				 //c.insets = new Insets(4, 4, 4, 8);
+            				 c.weightx=0;
             				 
-            				
-            				 c.fill = GridBagConstraints.HORIZONTAL;
+            				 c.fill = GridBagConstraints.REMAINDER;
             				 c.gridheight=1;
             				 c.gridwidth=1;
             				 
-            				 
+            				 //c.fill=GridBagConstraints.HORIZONTAL;
             				
             				 c.gridx = y;
             				 c.gridy = x;
                  			gamePanel.add(jb,c);
             				 
-            				
+                 			jb.setIcon(super.allTubes.get(j).getImg());
                  			SwingUtilities.updateComponentTreeUI(this);
                  			
         				 

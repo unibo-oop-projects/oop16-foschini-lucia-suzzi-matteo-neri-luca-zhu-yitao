@@ -1,5 +1,8 @@
 package src.pkgModel.pkgLevels;
 
+import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -53,13 +56,11 @@ public class PlumberModelImpl implements PlumberModel {
 	List<Pipe> allTubes = new ArrayList<>();
 	List<JButton> pressedButtons = new ArrayList<>();
 	boolean wrongTube = false;
-	ImageIcon VE,VF,OE,OF;
-	ImageIcon LE,RE,DE,UE,LF,UF,RF,DF;
-	ImageIcon START,FINISH,VALVE;
+	
 	File logInFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	//File solutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
 	File scoreFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "LevelsScore.txt");
-	Pipe t0,t1,t2,t3,t4,t5,t6;
+	
 
 	int x;
 	int y;
@@ -129,7 +130,7 @@ public class PlumberModelImpl implements PlumberModel {
 		 scoreSaved=true;
 
 	}
-
+/*
 	@Override
 	public void loadImages() {
 		 try {
@@ -170,7 +171,7 @@ public class PlumberModelImpl implements PlumberModel {
 			    System.out.println(ex);
 			  }
 
-	}
+	}*/
 
 	@Override
 	public boolean isALvlNumber(String s) {
@@ -190,7 +191,7 @@ public class PlumberModelImpl implements PlumberModel {
 		String readedString;
 		String[] line;
 		boolean readCompleted=false;
-		if(isACustomLevel){
+		if(gameLev.isACustomLevel){
 			levelNumber = "C"+levelNumber;
 		}
 		try( 	FileReader fr = new FileReader(f);
@@ -254,7 +255,7 @@ public class PlumberModelImpl implements PlumberModel {
 					try( 	FileWriter fr = new FileWriter(scoreFile,true);
 							BufferedWriter bfw = new BufferedWriter(fr)){
 								
-						if(isACustomLevel){
+						if(gameLev.isACustomLevel){
 							bfw.write("C"+this.currentLevel);
 							
 						}else{
@@ -280,27 +281,27 @@ public class PlumberModelImpl implements PlumberModel {
 					FileReader read = new FileReader(scoreFile);
 		           BufferedReader br = new BufferedReader(read);
 		           
-		           /////int level = 0;
+		           
 		           String level = "",adaptedLevel="";
-		           if(isACustomLevel){
+		           if(gameLev.isACustomLevel){
 		        	   adaptedLevel = "C"+this.currentLevel;
 		           }else{
 		        	   adaptedLevel=""+this.currentLevel;
 		           }
 		           while((readed=br.readLine())!=null){
 		           	
-		           	//if(readed.length()<3){
+		           	
 		        	   if(isALvlNumber(readed)){
 		           		bfw.write(readed);
 		           		bfw.newLine();
-		           		//////level = Integer.parseInt(readed);
+		           		
 		           		level=readed;
 		           		readed=br.readLine();
 		           		
 		           	}
-		           	//if(level==this.currentLevel){
+		           	
 		           	if(level.equals(adaptedLevel)){
-		           		//readed=br.readLine();
+		           		;
 		           		line = readed.split(" ");
 		               	
 		               	
@@ -424,10 +425,14 @@ public class PlumberModelImpl implements PlumberModel {
 	@Override
 	public void createLevelDesign(int lines, int columns, JPanel panel) {
 		// TODO Auto-generated method stub
+		GridLayout gl = new GridLayout(lines,columns);
+		GridBagConstraints gb = new GridBagConstraints();
+		
 		JButton jb;
 		for ( x=0;x<lines;x++){
     		
         	for (  y=0;y<columns;y++){
+        		gb.gridwidth = GridBagConstraints.HORIZONTAL;
         			Random r = new Random();
         			 jb=new JButton();
         			  if(readedSolution.containsValue(new Pair<Integer,Integer>(x,y))){
@@ -449,7 +454,8 @@ public class PlumberModelImpl implements PlumberModel {
             				// jb.addActionListener(al);
         				 }
         			 }else{ 
-        				 jb.setSize(67, 64);
+        				 //jb.setPreferredSize(new Dimension(67, 64));
+        				 //jb.setMaximumSize(new Dimension(67, 64));
         				 int i = r.nextInt(6);
         			
         				 jb.setIcon(gameLev.allTubes.get(i).getImg());
@@ -464,44 +470,27 @@ public class PlumberModelImpl implements PlumberModel {
         			  
         			 
         			 jb.addActionListener(basicButtonListener());
-        			panel.add(jb);
+        			 jb.setPreferredSize(new Dimension(67, 64));
+    				 //c.insets = new Insets(4, 4, 4, 8);
+    				 gb.weightx=0;
+    				 
+    				 gb.fill = GridBagConstraints.REMAINDER;
+    				 gb.gridheight=1;
+    				 gb.gridwidth=1;
+    				 
+    				 //c.fill=GridBagConstraints.HORIZONTAL;
+    				
+    				 gb.gridx = y;
+    				 gb.gridy = x+1;
+         			//gamePanel.add(jb,c);
+        			panel.add(jb,gb);
+        			//p.add(jb);
+        			//panel = p;
         	}}
 
 	}
 
-	@Override
-	public Pipe getTube(String tubeType) {
-		// TODO Auto-generated method stub
-		Pipe tube=null;
-		switch(tubeType){
-			case "CL":{
-				tube = t1;
-				break;
-			}
-			case "CU":{
-				tube = t2;
-				break;
-			}
-			case "CR":{
-				tube = t3;
-				break;
-			}
-			case "CD":{
-				tube = t4;
-				break;
-			}
-			case "SV":{
-				tube = t5;
-				break;
-			}
-			case "SO":{
-				tube = t6;
-				break;
-			}
-		}
-		return tube;
-	}
-
+	
 	@Override
 	public ActionListener solutionListener() {
 		// TODO Auto-generated method stub
@@ -651,7 +640,8 @@ public class PlumberModelImpl implements PlumberModel {
 				nMosse++;
 				
 		    	//lblContMosse.setText(" "+nMosse);
-				if(!gameLev.isACustomLevel)
+				//if(!gameLev.isACustomLevel)
+				if(!(gameLev instanceof CustomGameLevelCreator))
 				gameLev.update(""+nMosse);
 		    	
 			//}
@@ -712,21 +702,42 @@ public class PlumberModelImpl implements PlumberModel {
 	@Override
 	public void accessNextLevel(String title, String message) {
 		if(this.curr==gameLev.gm.getMaxLevel(gameLev.isACustomLevel)/*|| isACustomLevel*/){
-			JOptionPane.showMessageDialog(gameLev, "Hai raggiunto il massimo dei livelli, torna al menù");
-			
-				//checkIncreaseLevel(pl);
+			//JOptionPane.showMessageDialog(gameLev, "Hai raggiunto il massimo dei livelli, torna al menù");
 			if(!scoreSaved){
+				currentLevel=this.curr;
 				saveUserInfo();
 				
 				saveLevelsScores();
 			}
-			
-			gameLev.dispose();
-				//saveUserSolution();
-				gameLev.gm.EnableWindow();
-			}/*else if(isACustomLevel){
+			joptionResult=JOptionPane.showOptionDialog(gameLev, "Hai raggiunto il massimo dei livelli, torna al menù", title, JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, new Object[]{"Quit to menu","Show Level Stats"}, null);
+				//checkIncreaseLevel(pl);
+			switch(joptionResult){
+			case 0:{
 				
-			}*/else{
+				gameLev.gm.EnableWindow();
+				
+				gameLev.dispose();
+				
+				break;
+			}
+			case 1:{
+				
+				
+				gameLev.setEnabled(false);
+				
+				new LevelStats(this, this.currentLevel, gameLev.isACustomLevel,message,title);
+				
+				
+			}
+			
+			
+			}
+
+			
+			
+			
+				
+			}else{
 				if(!scoreSaved){
 					currentLevel=this.curr;
 					checkIncreaseLevel(pl);
@@ -761,7 +772,7 @@ public class PlumberModelImpl implements PlumberModel {
 					
 					gameLev.setEnabled(false);
 					
-					new LevelStats(this, this.currentLevel, isACustomLevel,message,title);
+					new LevelStats(this, this.currentLevel, gameLev.isACustomLevel,message,title);
 				}
 				
 				}

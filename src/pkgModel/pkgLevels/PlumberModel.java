@@ -9,13 +9,13 @@ import src.pkgModel.pkgPlayer.PlayerImpl;
 
 public interface PlumberModel {
 	public void saveUserInfo();
-	public void loadImages();
+	//public void loadImages();
 	public boolean isALvlNumber(final String s);
 	public int readTopTenScores( String levelNumber,final File f);
 	public void saveLevelsScores();
 	public  void readSolutions(final File f);
 	public  void createLevelDesign(final int lines, final int columns, final JPanel panel);
-	public Pipe getTube(String tubeType);
+	//public Pipe getTube(String tubeType);
 	public ActionListener solutionListener();
 	public ActionListener basicButtonListener();
 	public void inizializeCountersStatistics();

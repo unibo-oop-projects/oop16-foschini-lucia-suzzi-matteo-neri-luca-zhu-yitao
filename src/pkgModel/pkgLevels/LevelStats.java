@@ -84,12 +84,16 @@ public class LevelStats extends UtilityClass {
 					e.printStackTrace();
 				}
 	}
+	@Override
+	protected
 	ActionListener buttonListener(){
 		return e-> {
 			this.dispose();
-			gl.setEnabled(true);
-			gl.setVisible(true);
-			PlumberControllerImpl.getControllerInstance().pl.accessNextLevel(message	,title);
+			/*gl.setEnabled(true);
+			gl.setVisible(true);*/
+			PlumberControllerImpl.getControllerInstance().pl.gameLev.setEnabled(true);
+			PlumberControllerImpl.getControllerInstance().pl.gameLev.setVisible(true);
+			PlumberControllerImpl.getControllerInstance().pl.accessNextLevel(title,message);
 			
 		};
 	}
