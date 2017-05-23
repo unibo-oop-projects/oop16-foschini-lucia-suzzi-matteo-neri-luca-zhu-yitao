@@ -86,6 +86,7 @@ public class GameWindow extends JFrame {
 				
 			}
 		});
+		
 		logOut.addActionListener(new ActionListener() {
 			
 			@Override

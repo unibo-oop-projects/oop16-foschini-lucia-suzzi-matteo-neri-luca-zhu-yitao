@@ -22,10 +22,11 @@ public final class PlumberControllerImpl implements PlumberController {
 	private int playerScore = 0;
 	public PlumberModelImpl pl ;//= new Pl;
 	File f = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
+	
 	private  PlumberControllerImpl() {
-		// TODO Auto-generated constructor stub
 		lw = new LogInWindow();
 	}
+	
 	public static PlumberControllerImpl getControllerInstance(){
 			return PlumberControllerImpl.SINGLETON;
 	}
@@ -35,7 +36,7 @@ public final class PlumberControllerImpl implements PlumberController {
 	boolean notifyAction(boolean status, boolean alreadyRegistered,final PlayerImpl player){
 		if(status && !alreadyRegistered){
 			//JOptionPane.showMessageDialog(this, "Accesso effettuato con successo...Benvenuto: " + usr);
-			lw.displayMessage("Accesso effettuato con successo...Benvenuto: " + player.getName());
+			lw.displayMessage("Accesso effettuato con successo.\n"+"           Benvenuto: " + player.getName());
 			lw.clearInputFields();
 			//new GameWindow(usr,pw,reachedLevel);
 			new GameWindow(player);
@@ -44,7 +45,7 @@ public final class PlumberControllerImpl implements PlumberController {
 			return true;
 		}else if(status && alreadyRegistered){
 			
-			lw.displayMessage("username: " + player.getName() + " già presente");
+			lw.displayMessage("username: " + player.getName() + " giï¿½ presente");
 			lw.clearInputFields();
 			return false;
 		}else if(!status && !alreadyRegistered){
@@ -109,7 +110,7 @@ public final class PlumberControllerImpl implements PlumberController {
 	@Override
 	public boolean registerPlayerData(PlayerImpl registerPlayer) {
 		if(readPlayerData(registerPlayer.getName(), registerPlayer.getPass(), true,f)){
-			//todo se c'è già un utente con lo stesso username
+			//todo se c'ï¿½ giï¿½ un utente con lo stesso username
 			try( 	FileWriter fr = new FileWriter(f,true);
 					BufferedWriter bfw = new BufferedWriter(fr)){
 				//bfw.newLine();

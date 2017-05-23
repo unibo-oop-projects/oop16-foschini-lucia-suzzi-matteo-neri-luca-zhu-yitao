@@ -11,6 +11,8 @@ import java.awt.GridBagLayout;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -29,6 +31,7 @@ import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
 
 public class LogInWindow extends JFrame {
+	
 	File f = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	private JTextField tfUsername;
     private JPasswordField tfPassword;
@@ -93,6 +96,27 @@ public class LogInWindow extends JFrame {
         setResizable(false);
         
 		this.setVisible(true);
+		
+		
+		tfPassword.addKeyListener(new KeyListener(){
+
+			@Override
+			public void keyPressed(KeyEvent arg0) {
+				if(arg0.getKeyCode()==KeyEvent.VK_ENTER){
+					btnLogin.doClick();
+				}
+			}
+
+			@Override
+			public void keyReleased(KeyEvent e) {
+			}
+
+			@Override
+			public void keyTyped(KeyEvent e) {
+			}
+
+		});
+		
 		btnLogin.addActionListener(new ActionListener() {
 			
 			@Override
@@ -100,14 +124,14 @@ public class LogInWindow extends JFrame {
 				
 				String inputName=tfUsername.getText(),inputPw=getPassword(tfPassword.getPassword());
 				
-				
-				
 				if(PlumberControllerImpl.getControllerInstance().checkInput(new PlayerImpl(inputName, inputPw, 1,playerScore)))
 					
 					PlumberControllerImpl.getControllerInstance().readPlayerData(inputName, inputPw, false, f);
 				
 			}
 		});
+		
+		
 		btnRegister.addActionListener(new ActionListener() {
 			
 			@Override
