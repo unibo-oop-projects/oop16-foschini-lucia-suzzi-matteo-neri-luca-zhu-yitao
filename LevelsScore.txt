@@ -8,10 +8,11 @@ zhu 1050
 tento 1415
 luca 1520
 bea 1140
-luca 681
+luca 1000
 2
-marco 800
-luca 888
+luca 1214
+luca 1285
+luca 1214
 michael 1760
 michael 1600
 luca 1700
@@ -20,11 +21,15 @@ luca 1955
 luca 2100
 marco 1955
 3
+luca 681
+luca 850
+luca 800
 luca 1360
 luca 1360
 marco 1470
 marco 1680
 5
+luca 3000
 luca 875
 luca 2295
 marco 2080
@@ -49,6 +54,14 @@ luca 2340
 luca 1920
 luca 2000
 4
+luca 323
+luca 361
+luca 361
+luca 315
+luca 361
+luca 361
+luca 315
+luca 400
 luca 1333
 luca 770
 C6

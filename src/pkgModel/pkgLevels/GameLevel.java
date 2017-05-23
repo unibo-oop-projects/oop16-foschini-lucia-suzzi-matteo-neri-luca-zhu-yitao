@@ -29,6 +29,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
+import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 
@@ -57,7 +58,13 @@ public class GameLevel extends JFrame{
 	
 	ImageIcon VE,VF,OE,OF;
 	ImageIcon LE,RE,DE,UE,LF,UF,RF,DF;
-	ImageIcon START,FINISH,VALVE;
+	ImageIcon START,FINISH,EMPTY;
+	ImageIcon DW_D1, DW_D2, DW_D3, DW_R1,DW_R2,DW_R3;
+	ImageIcon LE_D1, LE_D2, LE_D3, LE_L1,LE_L2,LE_L3;
+	ImageIcon RI_R1, RI_R2, RI_R3, RI_T1,RI_T2,RI_T3;
+	ImageIcon UP_L1, UP_L2, UP_L3, UP_T1,UP_T2,UP_T3;
+	ImageIcon HO_L1, HO_L2, HO_L3, HO_R1,HO_R2,HO_R3;
+	ImageIcon VE_T1, VE_T2, VE_T3, VE_D1,VE_D2,VE_D3;
 	File logInFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	//File solutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
 	File scoreFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "LevelsScore.txt");
@@ -169,12 +176,9 @@ c.fill = GridBagConstraints.REMAINDER;
  
  jb.addActionListener(PlumberControllerImpl.getControllerInstance().pl.solutionListener());
  labelPanel.add(lblMosse);
- labelPanel.add(lblContMosse);
- 
+ labelPanel.add(lblContMosse); 
  labelPanel.add(progress);
- //north.add(jb,BorderLayout.WEST);
  north.add(labelPanel,BorderLayout.CENTER);
-// south.add(btn1,BorderLayout.EAST);
  PlumberControllerImpl.getControllerInstance().pl.createLevelDesign(righe, colonne, gameGrid);
  mainPanel.add(north,BorderLayout.NORTH); 
  mainPanel.add(gameGrid,BorderLayout.CENTER);
@@ -196,35 +200,8 @@ c.fill = GridBagConstraints.REMAINDER;
     	}
     }
     public void loadImages() {
-		 try { /*
-			    PlumberControllerImpl.getControllerInstance().pl.LE = new ImageIcon("tubi/LE.png");
-			    PlumberControllerImpl.getControllerInstance().pl.RE = new ImageIcon("tubi/RE.png");
-			    PlumberControllerImpl.getControllerInstance().pl.UE = new ImageIcon("tubi/UE.png");
-			    PlumberControllerImpl.getControllerInstance().pl.DE = new ImageIcon("tubi/SE.png");
-			    PlumberControllerImpl.getControllerInstance().pl. LF = new ImageIcon("tubi/LF.png");
-			    PlumberControllerImpl.getControllerInstance().pl.UF = new ImageIcon("tubi/UF.png");
-			    PlumberControllerImpl.getControllerInstance().pl.RF = new ImageIcon("tubi/RF.png");
-			    PlumberControllerImpl.getControllerInstance().pl.DF = new ImageIcon("tubi/DF.png");
-			    PlumberControllerImpl.getControllerInstance().pl. START	 = new ImageIcon("tubi/Beginning.png");
-			    PlumberControllerImpl.getControllerInstance().pl.FINISH = new ImageIcon("tubi/FINISH.png");
-			    PlumberControllerImpl.getControllerInstance().pl.VALVE = new ImageIcon("tubi/VALVE.png");
-			    PlumberControllerImpl.getControllerInstance().pl.t1 = new Pipe(LE,LF, 0,"CL",2,-1);
-			    PlumberControllerImpl.getControllerInstance().pl. t2 = new Pipe(UE,UF, 1,"CU",1,2);
-			    PlumberControllerImpl.getControllerInstance().pl.t3 = new Pipe(RE,RF, 2,"CR",-2,1);
-			    PlumberControllerImpl.getControllerInstance().pl. t4 = new Pipe(DE,DF, 3,"CD",-1,-2);
-			    
-			    
-			    PlumberControllerImpl.getControllerInstance().pl.t1.addTubes(t2);
-			    PlumberControllerImpl.getControllerInstance().pl.t2.addTubes(t3);
-			    PlumberControllerImpl.getControllerInstance().pl.t3.addTubes(t4);
-			    // t4.addTubes(t1);
-			    PlumberControllerImpl.getControllerInstance().pl.VE = new ImageIcon("tubi/VE.png");
-			    PlumberControllerImpl.getControllerInstance().pl.VF = new ImageIcon("tubi/VF.png");
-			    PlumberControllerImpl.getControllerInstance().pl.OE = new ImageIcon("tubi/OE.png");
-			    PlumberControllerImpl.getControllerInstance().pl.OF = new ImageIcon("tubi/OF.png");
-			    PlumberControllerImpl.getControllerInstance().pl.t5 = new Pipe(VE,VF, 0,"SV",1,-1);
-			    PlumberControllerImpl.getControllerInstance().pl.t6 = new Pipe(OE,OF, 1,"SO",2,-2);*/
-			 LE = new ImageIcon("tubi/LE.png");
+		 try { 
+			    LE = new ImageIcon("tubi/LE.png");
 			    RE = new ImageIcon("tubi/RE.png");
 			    UE = new ImageIcon("tubi/UE.png");
 			    DE = new ImageIcon("tubi/SE.png");
@@ -232,13 +209,64 @@ c.fill = GridBagConstraints.REMAINDER;
 			    UF = new ImageIcon("tubi/UF.png");
 			    RF = new ImageIcon("tubi/RF.png");
 			    DF = new ImageIcon("tubi/DF.png");
+			    DW_D1 = new ImageIcon("tubi/DOWN/DOWN/DW_D1.png");
+			    DW_D2 = new ImageIcon("tubi/DOWN/DOWN/DW_D2.png");
+			    DW_D3 = new ImageIcon("tubi/DOWN/DOWN/DW_D3.png");
+			    
+			    DW_R1 = new ImageIcon("tubi/DOWN/RIGHT/DW_R1.png");
+			    DW_R2 = new ImageIcon("tubi/DOWN/RIGHT/DW_R2.png");
+			    DW_R3 = new ImageIcon("tubi/DOWN/RIGHT/DW_R3.png");
+			    
+			    RI_R1 = new ImageIcon("tubi/RIGHT/RIGHT/RI_R1.png");
+			    RI_R2 = new ImageIcon("tubi/RIGHT/RIGHT/RI_R2.png");
+			    RI_R3 = new ImageIcon("tubi/RIGHT/RIGHT/RI_R3.png");
+			    
+			    RI_T1 = new ImageIcon("tubi/RIGHT/TOP/RI_T1.png");
+			    RI_T2 = new ImageIcon("tubi/RIGHT/TOP/RI_T2.png");
+			    RI_T3 = new ImageIcon("tubi/RIGHT/TOP/RI_T3.png");
+			    
+			    LE_D1 = new ImageIcon("tubi/LEFT/DOWN/LE_D1.png");
+			    LE_D2 = new ImageIcon("tubi/LEFT/DOWN/LE_D2.png");
+			    LE_D3 = new ImageIcon("tubi/LEFT/DOWN/LE_D3.png");
+			    
+			    LE_L1 = new ImageIcon("tubi/LEFT/LEFT/LE_L1.png");
+			    LE_L2 = new ImageIcon("tubi/LEFT/LEFT/LE_L2.png");
+			    LE_L3 = new ImageIcon("tubi/LEFT/LEFT/LE_L3.png");
+			    
+			    UP_T1 = new ImageIcon("tubi/UP/TOP/UP_T1.png");
+			    UP_T2 = new ImageIcon("tubi/UP/TOP/UP_T2.png");
+			    UP_T3 = new ImageIcon("tubi/UP/TOP/UP_T3.png");
+			    
+			    UP_L1 = new ImageIcon("tubi/UP/LEFT/UP_L1.png");
+			    UP_L2 = new ImageIcon("tubi/UP/LEFT/UP_L2.png");
+			    UP_L3 = new ImageIcon("tubi/UP/LEFT/UP_L3.png");
+			    
+			    HO_L1 = new ImageIcon("tubi/HORIZ/LEFT/HO_L1.png");
+			    HO_L2 = new ImageIcon("tubi/HORIZ/LEFT/HO_L2.png");
+			    HO_L3 = new ImageIcon("tubi/HORIZ/LEFT/HO_L3.png");
+			    
+			    HO_R1 = new ImageIcon("tubi/HORIZ/RIGHT/HO_R1.png");
+			    HO_R2 = new ImageIcon("tubi/HORIZ/RIGHT/HO_R2.png");
+			    HO_R3 = new ImageIcon("tubi/HORIZ/RIGHT/HO_R3.png");
+			    
+			    VE_D1 = new ImageIcon("tubi/VERTIC/DOWN/VE_D1.png");
+			    VE_D2 = new ImageIcon("tubi/VERTIC/DOWN/VE_D2.png");
+			    VE_D3 = new ImageIcon("tubi/VERTIC/DOWN/VE_D3.png");
+			    
+			    VE_T1 = new ImageIcon("tubi/VERTIC/TOP/VE_T1.png");
+			    VE_T2 = new ImageIcon("tubi/VERTIC/TOP/VE_T2.png");
+			    VE_T3 = new ImageIcon("tubi/VERTIC/TOP/VE_T3.png");
+			    
+			    
 			    START	 = new ImageIcon("tubi/Beginning.png");
-			    FINISH = new ImageIcon("tubi/FINISH.png");
-			    VALVE = new ImageIcon("tubi/VALVE.png");
-			     t1 = new Pipe(LE,LF, 0,"CL",2,-1);
-			     t2 = new Pipe(UE,UF, 1,"CU",1,2);
-			     t3 = new Pipe(RE,RF, 2,"CR",-2,1);
-			     t4 = new Pipe(DE,DF, 3,"CD",-1,-2);
+			    FINISH = new ImageIcon("tubi/EMPTY.png");
+			    EMPTY = new ImageIcon("tubi/FINISH.png");
+			     t1 = new Pipe(LE,LF, 0,"CL",2,-1, Arrays.asList(LE_L1,LE_L2,LF,LF),Arrays.asList(LE_D1,LE_D2,LF,LF));
+			    //t1 = new Pipe(LE,LF, 0,"CL",2,-1, Arrays.asList(LE_D1,LE_D2,LF,LF),Arrays.asList(LE_L1,LE_L2,LF,LF));
+			     t2 = new Pipe(UE,UF, 1,"CU",1,2, Arrays.asList(UP_T1,UP_T2,UF,UF),Arrays.asList(UP_L1,UP_L2,UF,UF));
+			     t3 = new Pipe(RE,RF, 2,"CR",-2,1,Arrays.asList(RI_T1,RI_T2,RF,RF), Arrays.asList(RI_R1,RI_R2,RF,RF));
+			     //t4 = new Pipe(DE,DF, 3,"CD",-1,-2, Arrays.asList(DW_D1,DW_D2,DF,DF),Arrays.asList(DW_R1,DW_R2,DF,DF));
+			     t4 = new Pipe(DE,DF, 3,"CD",-1,-2, Arrays.asList(DW_R1,DW_R2,DF,DF),Arrays.asList(DW_D1,DW_D2,DF,DF));
 			    
 			    
 			     t1.addTubes(t2);
@@ -249,8 +277,8 @@ c.fill = GridBagConstraints.REMAINDER;
 			    VF = new ImageIcon("tubi/VF.png");
 			    OE = new ImageIcon("tubi/OE.png");
 			    OF = new ImageIcon("tubi/OF.png");
-			     t5 = new Pipe(VE,VF, 0,"SV",1,-1);
-			     t6 = new Pipe(OE,OF, 1,"SO",2,-2);
+			     t5 = new Pipe(VE,VF, 0,"SV",1,-1,Arrays.asList(VE_T1,VE_T2,VF,VF),Arrays.asList(VE_D1,VE_D2,VF,VF));
+			     t6 = new Pipe(OE,OF, 1,"SO",2,-2,Arrays.asList(HO_R1,HO_R2,OF,OF),Arrays.asList(HO_L1,HO_L2,OF,OF));
 			   
 			    // t5.addTubes(t6);
 			    // t6.addTubes(t5);
@@ -269,6 +297,10 @@ c.fill = GridBagConstraints.REMAINDER;
 	}
 	void update(String s){
 		lblContMosse.setText(" "+s);
+	}
+	void updateBtnIcon(JButton b, ImageIcon i){
+		b.setIcon(i);
+		SwingUtilities.updateComponentTreeUI(this);
 	}
 	public Pipe getTube(String tubeType) {
 		// TODO Auto-generated method stub

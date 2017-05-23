@@ -26,6 +26,7 @@ public class UtilityClass extends JFrame {
 	
 	public UtilityClass(Object o, final String buttonMessage){
 		this.setSize(800, 600);
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		 utilityLabel = new JLabel();
 		 utilityLabel.setVerticalAlignment(JLabel.TOP);
 		 
