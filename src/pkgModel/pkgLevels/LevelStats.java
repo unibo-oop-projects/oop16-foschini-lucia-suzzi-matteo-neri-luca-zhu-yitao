@@ -104,13 +104,15 @@ public class LevelStats extends UtilityClass {
 		int foundIndex=0;
 		boolean foundMax = false;
 		List<Pair<String,Integer>> tempList = new ArrayList<>();
-		for(int i=0; copied< length ;i++){
+		super.readString+= "Position    Name    Score" + "<br>";
+		for(int i=0, j=1; copied< length ;i++){
 			if(i>=levelsStatsList.size() && copied != length){
 				//if(!foundMax && i==levelsStatsList.size()){
 					Pair<String,Integer> p = new Pair<String, Integer>(levelsStatsList.get(foundIndex).getX(), maxScore);
 					tempList.add(p);
 					copied++;
-					super.readString+= p.getX() + " " + p.getY() + "<br>";
+					super.readString+= j+")  "+p.getX() + " " + p.getY() + "<br>";
+					j++;
 					levelsStatsList.remove(foundIndex);
 				//}
 				//foundMax=false;
@@ -123,12 +125,7 @@ public class LevelStats extends UtilityClass {
 			if(copied!=length && i<levelsStatsList.size()&&maxScore < levelsStatsList.get(i).getY() ){
 				maxScore = levelsStatsList.get(i).getY();
 				foundIndex=i;
-				/*Pair<String,Integer> p = new Pair<String, Integer>(levelsStatsList.get(i).getX(), maxScore);
-				tempList.add(p);
-				copied++;
-				levelsStatsList.remove(i);
-				foundMax=true;
-				i=i-2;*/
+				
 			}
 			
 			

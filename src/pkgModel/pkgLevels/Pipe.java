@@ -7,6 +7,7 @@ import javax.swing.ImageIcon;
 public class Pipe {
 	private ImageIcon style;
 	private ImageIcon full;
+	private ImageIcon emptyPipe;
 	private String type;
 	private int direction;
 	private int input;
@@ -17,6 +18,7 @@ public class Pipe {
 	private List<ImageIcon> pipesTwo = new ArrayList<>();
 	public Pipe( final ImageIcon img, final ImageIcon fullT, final int dir, final String type, final int i, final int o,List<ImageIcon> p1, List<ImageIcon> p2){
 		this.style = img;
+		this.emptyPipe=img;
 		this.direction = dir;
 		this.type=type;
 		this.full = fullT;
@@ -26,26 +28,32 @@ public class Pipe {
 	    this.pipesTwo = p2;
 		
 	}
-	public void changeIconOnSolution( boolean sw,final int dir,final int numb){
+	public void changeIconOnSolution( final int nextIn,final int dir,final int numb){
 		
 		
 		//if(!sw && ((dir == this.output)||dir==this.input ||dir+this.input==0 || dir+this.output!=0 ||dir+this.input!=0)){
 			//for(i=0; i< pipesOne.size();i++){
 		//if(((dir == this.output)||dir==this.input ||dir+this.input==0 || dir+this.output!=0 ||dir+this.input!=0)){
-		if( (dir ==1)){
+		if( dir ==1){
+			if(nextIn==3){
 				this.style = pipesOne.get(numb);
+			}else{
+				this.style = pipesTwo.get(numb);
+			}
 				
-		}
-		/*}else if(sw){
+		}else if(dir == 2){
+			this.style = pipesOne.get(numb);
+		}else if(dir == 3){
+			this.style=pipesTwo.get(numb);
 			
-			//for(i=0; i< pipesTwo.size();i++){
-				this.style = pipesOne.get(numb);
-				
-		}*/
-		else{
-			this.switchIO();
-			this.style = pipesTwo.get(numb);
+		}else{
+			if((nextIn==0||nextIn==1)&&!this.getType().equals("CU")){
+				this.style=pipesOne.get(numb);
+			}else{
+				this.style=pipesTwo.get(numb);
+			}
 		}
+		
 		
 	}
 	public ImageIcon getImg(){
@@ -57,9 +65,10 @@ public class Pipe {
 		
 		return nextTube.getImg();
 	}
-	public ImageIcon getFullTube(){
-		this.pressed=true;
-		return full;
+	public ImageIcon getEmptyPipe(){
+		//this.pressed=true;
+		this.style=emptyPipe;
+		return this.emptyPipe;
 		
 	}
 	public int getDir(){

@@ -4,6 +4,7 @@ import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.GridBagConstraints;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -24,6 +25,7 @@ import java.util.Random;
 
 
 import javax.swing.Action;
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -46,12 +48,21 @@ public class PlumberModelImpl implements PlumberModel {
 	int currentLevel;
 	int currentLevelScore=0;
 	int currentLvlMinScore=0;
-	boolean disabled=false,scoreSaved=false;
+	boolean isSolutionTesting=false,scoreSaved=false;
+	int nextLine = 0;
+	 int oldLine=0;
+	 int oldColumn=0;
+	int nextColumn = 0;
+	boolean error=false;
+	int lastOutput=-1;
+	int nextInput=2;
+	
+	boolean correctT=true;
+	boolean switched=false;
 	
 	int righe,colonne;
 	 ActionListener progressBarListener;
-	 T1 t1 = new T1();
-	 
+	
 	 
 	Map<Pair<JButton,Pipe>,Pair<Integer,Integer>> sol2= new HashMap<>(); //contiene tutti i bottoni della griglia
 	
@@ -61,7 +72,7 @@ public class PlumberModelImpl implements PlumberModel {
 	
 	Map<Pair<Pipe,Integer>,Pair<Integer,Integer>> testRead = new HashMap<>();
 	
-	
+	//Map<Pair<JButton,Pipe>, Pair<Integer,Integer>> customMap = new HashMap<>();
 	List<Pipe> allTubes = new ArrayList<>();
 	List<JButton> pressedButtons = new ArrayList<>();
 	boolean wrongTube = false;
@@ -69,7 +80,7 @@ public class PlumberModelImpl implements PlumberModel {
 	File logInFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	//File solutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
 	File scoreFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "LevelsScore.txt");
-	JButton btnToChange=null;
+	JButton btnToChange=null,lastButton=null;
 	ImageIcon img=null;
 
 	int x;
@@ -81,14 +92,24 @@ public class PlumberModelImpl implements PlumberModel {
     PlayerImpl pl;
     private int curr;
     public GameLevel gameLev;
-    
+    CustomGameLevelCreator customG;
      public PlumberModelImpl(final GameLevel glvl, final int i) {
 		// TODO Auto-generated constructor stub
     	 gameLev=glvl;
+    	 
     	 this.curr = i;
     	 
     	 
 	}
+     public PlumberModelImpl(final CustomGameLevelCreator g, final int i, final int r, final int c){
+    	 //gameLev=g
+    	 customG=g;
+    	 gameLev=customG;
+    	 isACustomLevel=true;
+    	 this.righe=r;
+    	 this.colonne=c;
+    	 this.curr=i;
+     }
 	@Override
 	public void saveUserInfo() {
 		// TODO Auto-generated method stub
@@ -436,8 +457,6 @@ public class PlumberModelImpl implements PlumberModel {
 
 	@Override
 	public void createLevelDesign(int lines, int columns, JPanel panel) {
-		// TODO Auto-generated method stub
-		GridLayout gl = new GridLayout(lines,columns);
 		GridBagConstraints gb = new GridBagConstraints();
 		
 		JButton jb;
@@ -507,29 +526,23 @@ public class PlumberModelImpl implements PlumberModel {
 	public ActionListener solutionListener() {
 		// TODO Auto-generated method stub
 		ActionListener fixedLevelSolution = (s)->{
-        	
+        	if(!isACustomLevel){
 		       gameLev.timer.stop();
-			 int nextLine = 0;
-			 int oldLine=0;
-			 int oldColumn=0;
-		 	int nextColumn = 0;
-		 	boolean error=false;
-		 	int lastOutput=-1;
-		 	int nextInput=1;
-		 	int entered=0;
-		 	boolean correctT=true;
-		 	boolean switched=false;
+        	}
+		       isSolutionTesting=true;
+			 
 		 	if(sol2.size()!=0){
 		 		//saveUserSolution();
 		 		while(correctT){
 		 			entered=0;
 		 			//for(Map.Entry<Pair<Pair<String,Integer>, Pair<Integer,Integer>>,Pair<Integer,Integer>> s1 : readedSolution.entrySet()){
 		 				
-		 			for(Map.Entry<Pair<Pipe,Integer>,Pair<Integer,Integer>> s1 : testRead.entrySet()){
-		 				if(correctT && s1.getValue().getX()==nextLine && s1.getValue().getY()==nextColumn ){
+		 			//for(Map.Entry<Pair<Pipe,Integer>,Pair<Integer,Integer>> s1 : testRead.entrySet()){
+		 				///if(correctT && s1.getValue().getX()==nextLine && s1.getValue().getY()==nextColumn ){
 		 				for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t : sol2.entrySet()){
-		 						if(correctT && s1.getValue().getX()==nextLine && s1.getValue().getY()==nextColumn ){
+		 						//if(correctT && s1.getValue().getX()==nextLine && s1.getValue().getY()==nextColumn ){
 		 							
+		 							//metodo a parte da qui in avanti
 		 							if(t.getValue().getX()==nextLine && t.getValue().getY()==nextColumn && correctT ){
 				     				
 				     				btnToChange=t.getKey().getX();
@@ -537,9 +550,18 @@ public class PlumberModelImpl implements PlumberModel {
 				     					entered++;
 				     					if((lastOutput+t.getKey().getY().getInput()==0 || lastOutput+t.getKey().getY().getOutput()==0) ){
 				     						//t.getKey().getX().setIcon(t.getKey().getY().getFullTube());
+				     						changeButtonImages(t);
+				     						if(isACustomLevel){
+				     							int tubeX = t.getValue().getX();
+					        					int tubeY = t.getValue().getY();
+				     							Pipe pipe = t.getKey().getY();
+					        					JButton bt = t.getKey().getX();
+					        					Pair<Integer,Integer> coordPair = new Pair<>(tubeX, tubeY);
+					        					Pair<JButton,Pipe> tubeSpec = new Pair<>(bt, pipe);
+					        					customG.customMap.put(tubeSpec, coordPair);
+				     						}
 				     						
-				     						
-				     						if((t.getKey().getY().getDir()==s1.getKey().getX().getDir() && t.getValue().getX()==s1.getValue().getX() && t.getValue().getY()==s1.getValue().getY())){
+				     						//if((t.getKey().getY().getDir()==s1.getKey().getX().getDir() && t.getValue().getX()==s1.getValue().getX() && t.getValue().getY()==s1.getValue().getY())){
 					     						
 				     							if(lastOutput+t.getKey().getY().getOutput()==0){
 				     								
@@ -555,90 +577,8 @@ public class PlumberModelImpl implements PlumberModel {
 					     						
 					     						oldLine=nextLine;
 					     						oldColumn=nextColumn;
-					     						while(i<=3){
-					     							
-					     							t.getKey().getY().changeIconOnSolution(switched, nextInput, i);
-					     							img=t.getKey().getY().getImg();
-					     							t.getKey().getX().doClick();
-					     							try {
-														Thread.sleep(100);
-													} catch (InterruptedException e) {
-														// TODO Auto-generated catch block
-														e.printStackTrace();
-													}
-					     							
-					     							i++;
-					     							
-					     						}
-					     						switch(t.getKey().getY().getOutput()){
-					     							case 1:{
-					     							
-					     								
-					     								
-					     									
-					     									if(t.getKey().getY().getDir()==0||t.getKey().getY().getDir()==3){
-					     										nextInput=-1;
-					     									}
-					     								nextLine--;
-					     								break;
-					     							}
-					     							case -1:{
-					     							
-					     								
-					     								/*if(t.getKey().getY().getInput()){
-					     									
-					     										nextInput=-1;
-					     										System.out.println("ciao");
-					     									
-					     								}else{*/
-					     								if(t.getKey().getY().getDir()==0||t.getKey().getY().getDir()==1||t.getKey().getY().getDir()==2){
-					     									nextInput=1;
-					     								}
-					     									
-					     								nextLine++;
-					     								break;
-					     							}
-					     							case 2:{
-					     								if(oldColumn<nextColumn && t.getKey().getY().getDir()==1){
-				     										nextInput=-1;
-				     										nextColumn++;
-				     									}else if(t.getKey().getY().getDir()==0){
-				     									nextInput=1;
-				     									nextColumn++;
-				     									}
-				     									else if(switched&& t.getKey().getY().getDir()==2){
-					     									
-					     									if(oldColumn<nextColumn){
-					     										nextInput=1;
-					     									}else{
-					     									nextInput=-2;
-					     									}nextColumn++;
-					     								}else{
-					     									  
-					     									  if(oldColumn<nextColumn){
-					     										  nextInput=1;
-					     									  }else{
-					     										  nextInput=-1;
-					     									  }nextColumn--;
-					     							    }
-					     								
-					     								break;
-					     							}
-					     							case -2:{
-					     							
-					     								
-					     								if( t.getKey().getY().getDir()==1||t.getKey().getY().getDir()==3){
-				     										nextInput=1;
-				     									}else if(t.getKey().getY().getDir()==0){
-				     										nextInput=1;
-				     									}else{
-				     										nextInput=-1;
-				     									}
-					     								nextColumn++;
-					     								break;
-					     							}
+					     						solutionSwitch(t.getKey().getY().getDir());
 					     						
-					     						}
 					     						switched=false;
 				     						
 					     					
@@ -646,69 +586,150 @@ public class PlumberModelImpl implements PlumberModel {
 				     							error=true;
 				     						}
 				     						
-				     					}else{
-				     						error=true;
-							     				
-							     			}
+				     					}
 				     					
 				     					
 		 							}
 				     			
 				     				if((nextLine==righe && nextColumn==colonne-1)){
-				     					while(contDefaultTube<testRead.size()){
-				     						contDefaultTube++;
-				     						nMosse++;
+				     					gameLev.btn1.setIcon(gameLev.FINISH);
+				     					if(!isACustomLevel){
+				     						while(contDefaultTube<testRead.size()){
+				     							contDefaultTube++;
+				     							nMosse++;
+				     						}
+				     						currentLevelScore = (100*(100-gameLev.progress.getValue()))/nMosse;
+				     						pl.updateScore(currentLevelScore);
+				     					
+				     						accessNextLevel("Level Completed", "Congratulazioni hai vinto, puoi passare oltre......Punteggio: " + this.currentLevelScore);
+				     					}else{
+				     						JOptionPane.showMessageDialog(gameLev, "Livello completato, puoi salvare");
+				     						customG.save.setEnabled(true);
+				     						
 				     					}
-				     					currentLevelScore = (100*(100-gameLev.progress.getValue()))/nMosse;
-				     					pl.updateScore(currentLevelScore);
-				     					
-				     					accessNextLevel("Level Completed", "Congratulazioni hai vinto, puoi passare oltre......Punteggio: " + this.currentLevelScore);
-				     					
 				     				correctT=false;
 				     				
 				     				
 				     			}
 				     			// or error invece che and
-				     			if((((nextColumn==colonne || nextColumn<0 || nextLine==righe||nextLine<0)/*||entered==colonne*righe-2*/) &&correctT/*&& !t.getKey().getY().isPressed()*/) || error /*|| entered==sol2.size()*/ ){
+				     			if((( (nextColumn==this.colonne || nextColumn<0 || nextLine==this.righe||nextLine<0)) || error)&&correctT ){
 				     				
-				     	        	 
+				     	        	 if(!isACustomLevel){
 				     	        	 
 				     	        	 
 				     				showFailureOptions("Level failure","Hai creato una inondazione");
+				     	        	 }else{
+				     	        		 customG.customMap= new HashMap<>();
+				     	        		JOptionPane.showMessageDialog(gameLev, "Hai creato una inondazione");
+				     	        		resetInputs();
+				     	        		 //customG.resetGrid();
+				     	        	 }
 				     				
 				     				correctT=false;
 				     			}
 				 			}
 				 		
 		 				}
-				 		}
-		 			}
-		 		}
+				 		
+		 			
+		 		
 		 		
 		 			
 		 			for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t : sol2.entrySet()){
-		 			      
-			        		t.getKey().getX().setIcon(t.getKey().getY().getImg());
+		 			      	
+			        		t.getKey().getX().setIcon(t.getKey().getY().getEmptyPipe());
 			        		}
-		 			inizializeCountersStatistics();
-		 			nextLine = 0;
-		        	 nextColumn = 0;
+		 			//inizializeCountersStatistics();
+		 			/*nextLine = 0;
+		        	 nextColumn = 0;*/
 		        	 
 		        	 
 		        	 entered=0;
 					
 		 			correctT=true;
-		 		}
+		 		
 		 		
 		 		
 		 	
 		 };
+		 
 		 return fixedLevelSolution;
 	}
-
+	
+	public void changeButtonImages(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t){
+		int i=0;
+		isSolutionTesting=true;
+		btnToChange=t.getKey().getX();
+		while(i<=3){
+				
+				t.getKey().getY().changeIconOnSolution(t.getKey().getY().getDir(), nextInput, i);
+				img=t.getKey().getY().getImg();
+				t.getKey().getX().doClick();
+				try {
+				Thread.sleep(200);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+				
+				i++;
+				
+			}
+	}
+	public void solutionSwitch(int direction){
+		switch(lastOutput){
+			case 1:{
+			
+				
+				
+					
+					
+				nextInput=1;
+				nextLine--;
+				break;
+			}
+			case -1:{
+			
+				
+			
+				nextInput=2;
+				nextLine++;
+				break;
+			}
+			case 2:{
+				
+			    	nextInput=3;
+					  nextColumn--;
+			    
+				
+				break;
+			}
+			case -2:{
+			
+				
+				
+				nextColumn++;
+				nextInput=4;
+				break;
+			}
+		
+		}
+	}
+	private void resetInputs(){
+		isSolutionTesting=false;
+ 		nextInput=2;
+ 		lastOutput=-1;
+	}
 	@Override
 	public void inizializeCountersStatistics() {
 		// TODO Auto-generated method stub
+		gameLev.progress.setValue(0);
+		isSolutionTesting=false;
+		error=false;
+		gameLev.update("0");
+		resetInputs();
+		nMosse=0;
+
 
 	}
 
@@ -717,7 +738,8 @@ public class PlumberModelImpl implements PlumberModel {
 		// TODO Auto-generated method stub
 		ActionListener al = (e)->{
 			
-				if(gameLev.timer.isRunning()){
+				//if(gameLev.timer.isRunning()){
+			if(!isSolutionTesting){
 				nMosse++;
 				
 		    	
@@ -890,22 +912,12 @@ joptionResult=JOptionPane.showOptionDialog(gameLev, message, title, JOptionPane.
 		}
 		
 	}
-	
-	private class T1 extends Thread{
-		private boolean stopped = false;
-		public void run(){
-			while(!stopped){
-				System.out.println("ciao");
-			this.setPriority(Thread.MAX_PRIORITY);
-			SwingUtilities.invokeLater(()->{
-				btnToChange.setIcon(img);
-			});
-			stopped=true;
-			//btnToChange.repaint(btnToChange.getBounds());
-			}
-		}
-		
-		
+	static ImageIcon resizeIcon(ImageIcon icon, int resizedWidth, int resizedHeight) {
+	    Image img = icon.getImage();  
+	    Image resizedImage = img.getScaledInstance(resizedWidth, resizedHeight,  java.awt.Image.SCALE_SMOOTH);  
+	    return new ImageIcon(resizedImage);
 	}
+	
+	
 
 }

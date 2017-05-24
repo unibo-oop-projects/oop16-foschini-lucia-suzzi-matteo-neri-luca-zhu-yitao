@@ -46,13 +46,18 @@ import com.sun.prism.Graphics;
 public class CustomGameLevelCreator extends GameLevel{
 	
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 2486333993160616491L;
+
 	File customSolutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "customSolutions.txt");
 	
 	Map<Pair<JButton,Pipe>, Pair<Integer,Integer>> customMap = new HashMap<>();
 	int x=0,y=0,contatore=0,righe=0,colonne=0;
 	JLabel lblRows,lblColumns;
 	JTextField txtRows,txtColumns;
-	JButton submitChoise, testRun, deleteRun,save;
+	public JButton submitChoise, testRun, deleteRun,save;
 	JPanel mainP,gridSelection,controlsPanel,gamePanel;
 	private GameWindow pgm;
 	private int counter=0;
@@ -90,10 +95,11 @@ public class CustomGameLevelCreator extends GameLevel{
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				customMap=new HashMap<>();
+				//customMap=new HashMap<>();
 				//resetMap();
 				righe = Integer.parseInt(txtRows.getText());
 				colonne = Integer.parseInt(txtColumns.getText());
+				instantiateModel();
 				// TODO Auto-generated method stub
 				txtRows.setText("Insert rows");
 				txtColumns.setText("Insert columns");
@@ -101,6 +107,7 @@ public class CustomGameLevelCreator extends GameLevel{
 				
 				testRun.setEnabled(true);
 				deleteRun.setEnabled(true);
+				
 				//mainP.add(gamePanel,BorderLayout.CENTER);
 			}
 		});
@@ -109,17 +116,22 @@ public class CustomGameLevelCreator extends GameLevel{
 			 this.dispose();
 			 pgm.EnableWindow();
 		 };
+		 
 		 save.addActionListener(a);
 		
-		 testRun.addActionListener(solutionListener());
-		
+		 //testRun.addActionListener(solutionListener());
+		 
 		 this.add(mainP);
 		 this.getContentPane().add(mainP);
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setSize(700, 700);
 		this.setVisible(true);
 	}
-	
+	void instantiateModel(){
+		
+		PlumberControllerImpl.getControllerInstance().pl = new PlumberModelImpl(this, counter,righe,colonne);
+		testRun.addActionListener(PlumberControllerImpl.getControllerInstance().pl.solutionListener());
+	}
 	@Override
 	public void loadImages(){
 		super.loadImages();
@@ -132,11 +144,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		super.allTubes.addAll(Arrays.asList(t5,t6));
 	}
 
-	private static Icon resizeIcon(ImageIcon icon, int resizedWidth, int resizedHeight) {
-	    Image img = icon.getImage();  
-	    Image resizedImage = img.getScaledInstance(resizedWidth, resizedHeight,  java.awt.Image.SCALE_SMOOTH);  
-	    return new ImageIcon(resizedImage);
-	}
+	
 	private void createLayout(final int lines, final int columns){
 		
 		
@@ -145,10 +153,10 @@ public class CustomGameLevelCreator extends GameLevel{
 		 JButton btn1 = new JButton(); 	
 		 
 		 //jb1.setIcon(START);
-		 jb1.setIcon(resizeIcon(START,67, 64));
+		 jb1.setIcon(PlumberModelImpl.resizeIcon(START,67, 64));
 		 
 		 //btn1.setIcon(FINISH);
-		 btn1.setIcon(resizeIcon(FINISH,67, 64));
+		 btn1.setIcon(PlumberModelImpl.resizeIcon(EMPTY,67, 64));
 		 
 		
 		GridBagConstraints c = new GridBagConstraints();
@@ -187,7 +195,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		
 		 mainP.add(gamePanel,BorderLayout.CENTER);
 	
-		for ( x=0;x<=lines;x++){
+		for ( x=0;x<lines;x++){
     		
         	for (  y=0;y<columns;y++){
         			Random r = new Random();
@@ -195,13 +203,13 @@ public class CustomGameLevelCreator extends GameLevel{
         			// jb.setSize(new Dimension(67, 64));
         			 
         			  
-        			 if(x==0&&y==0){
+        			 /*if(x==0&&y==0){
       					
       					
       					x++;
       				
       					 
-      				 }
+      				 }*/
         					
         					 int j= r.nextInt(6);
         					//jb.setIcon(super.allTubes.get(j).getImg());
@@ -237,7 +245,7 @@ public class CustomGameLevelCreator extends GameLevel{
             				 //c.fill=GridBagConstraints.HORIZONTAL;
             				
             				 c.gridx = y;
-            				 c.gridy = x;
+            				 c.gridy = x+1;
                  			gamePanel.add(jb,c);
             				 
                  			jb.setIcon(super.allTubes.get(j).getImg());
@@ -250,126 +258,7 @@ public class CustomGameLevelCreator extends GameLevel{
         			 
         			 
         	}
-	ActionListener solutionListener(){
-		 ActionListener a = e->{
-			 int nextLine = 1;
-		    	int nextColumn = 0;
-		    	
-		    	
-		    	int lastOutput=-1;
-		    	
-		    	boolean correctT=true;
-		    	boolean switched=false;
-		    	if(PlumberControllerImpl.getControllerInstance().pl.sol2.size()!=0){
-		    		
-		    		while(correctT){
-		    			entered=0;
-		    			
-		    		for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t : PlumberControllerImpl.getControllerInstance().pl.sol2.entrySet()){
-		    			if(correctT ){
-		        			if(t.getValue().getX()==nextLine && t.getValue().getY()==nextColumn ){
-		        				entered++;
-		        					int tubeX = t.getValue().getX();
-		        					int tubeY = t.getValue().getY();
-		        					if(tubeX>0){
-		        						tubeX--;
-		        					}else if(tubeY>0){
-		        						tubeY--;
-		        					}
-		        					Pipe pipe = t.getKey().getY();
-		        					JButton bt = t.getKey().getX();
-		        					Pair<Integer,Integer> coordPair = new Pair<>(tubeX, tubeY);
-		        					Pair<JButton,Pipe> tubeSpec = new Pair<>(bt, pipe);
-		        					customMap.put(tubeSpec, coordPair);
-		        					if(lastOutput+t.getKey().getY().getInput()==0 || lastOutput+t.getKey().getY().getOutput()==0){
-		        						if(lastOutput+t.getKey().getY().getOutput()==0){
-		        							t.getKey().getY().switchIO();
-		        							switched=true;
-		        						}
-		        					t.getKey().getX().setIcon(t.getKey().getY().getFullTube());
-		        					
-		        					lastOutput=t.getKey().getY().getOutput();
-		        					
-		        					
-		        					switch(t.getKey().getY().getOutput()){
-		        						case 1:{
-		        							
-		        							nextLine--;
-		        							
-		        							break;
-		        						}
-		        						case -1:{
-		        							
-		        							nextLine++;
-		        							break;
-		        						}
-		        						case 2:{
-		        							if(switched&& t.getKey().getY().getDir()==2){
-		        								
-			        							
-		        								nextColumn++;
-		        							}else{
-		        								
-			        							nextColumn--;
-		        							}
-		        							
-		        							
-		        								
-		        							
-		        							break;
-		        						}
-		        						case -2:{
-		        							
-		        							nextColumn++;
-		        							break;
-		        						}
-		        						
-		        					}
-		        					switched=false;
-		        					
-		        				}else{
-			        				JOptionPane.showMessageDialog(this, "Hai creato una inondazione");
-			        				
-			        				resetGrid();
-			        				correctT=false;
-			        			}
-		        					
-		        			}
-		        			
-		        				if(nextLine==righe+1 && nextColumn==colonne-1){
-		        				JOptionPane.showMessageDialog(this, "Il livello funziona");
-		        				
-		        				save.setEnabled(true);
-		        				correctT=false;
-		        				
-		        			}
-		        			
-		        			if(((nextColumn==colonne || nextColumn<0 || nextLine>=righe+1||nextLine<1)&&correctT)/*)||entered==colonne*righe-2)*/ /*&& !t.getKey().getY().isPressed() */){
-		        				JOptionPane.showMessageDialog(this, "Hai creato una inondazione");
-		        				
-		        				resetGrid();
-		        				correctT=false;
-		        			}
-		    			}
-		    		
-		    			
-		    		
-		    		}
-		    		}
-		    		
-		    		nextLine = 1;
-	        	 nextColumn = 0;
-	        	 
-	        	 
-	        	 entered=0;
-				correctT=false;
-		    			
-		    		}
-		    		correctT=true; 
-		    		 
-		 };
-    return a;
-	}
+	
 	ActionListener resetPipeGrid(){
 		ActionListener a = e->{
 			resetGrid();
@@ -378,11 +267,11 @@ public class CustomGameLevelCreator extends GameLevel{
 		};
 		return a;
 	}
-	void resetGrid(){
-		customMap= new HashMap<>();
+	public void resetGrid(){
+		//customMap= new HashMap<>();
 		for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t : PlumberControllerImpl.getControllerInstance().pl.sol2.entrySet()){
 		      
-    		t.getKey().getX().setIcon(t.getKey().getY().getImg());
+    		t.getKey().getX().setIcon(t.getKey().getY().getEmptyPipe());
     		
     		}
 	}

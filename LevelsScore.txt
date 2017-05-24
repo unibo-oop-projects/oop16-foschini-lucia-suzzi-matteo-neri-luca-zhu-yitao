@@ -2,13 +2,13 @@
 michael 1425
 luca 1275
 marco 1261
-antonio 1105
+luca 1212
 luca 1190
-zhu 1050
+luca 1225
 tento 1415
 luca 1520
 bea 1140
-luca 1000
+luca 791
 2
 luca 1214
 luca 1285
@@ -21,6 +21,9 @@ luca 1955
 luca 2100
 marco 1955
 3
+zhu 615
+luca 666
+luca 750
 luca 681
 luca 850
 luca 800
@@ -29,11 +32,14 @@ luca 1360
 marco 1470
 marco 1680
 5
+zhu 1250
 luca 3000
 luca 875
 luca 2295
 marco 2080
 C1
+luca 9500
+luca 9500
 michael 2465
 michael 2465
 michael 2465
@@ -41,26 +47,33 @@ michael 1595
 marco 2320
 luca 2175
 C2
+luca 3000
+luca 4750
 marco 2380
 luca 2380
 C3
+luca 2250
+luca 400
 luca 600
 marco 1155
 C5
+luca 1000
 luca 1430
 michael 1265
 C4
+zhu 1800
+zhu 1333
 luca 2340
 luca 1920
 luca 2000
 4
-luca 323
-luca 361
-luca 361
-luca 315
-luca 361
-luca 361
-luca 315
+luca 490
+luca 392
+luca 392
+luca 411
+luca 392
+luca 392
+luca 411
 luca 400
 luca 1333
 luca 770
@@ -70,3 +83,5 @@ luca 2833
 luca 1416
 luca 3000
 luca 2125
+C7
+luca 10000

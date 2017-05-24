@@ -46,6 +46,7 @@ public class GameLevel extends JFrame{
 	int currentLevelScore=0;
 	int currentLvlMinScore=0;
 	boolean disabled=false,scoreSaved=false;
+	 JButton btn1;
 	Timer timer;
 	int righe,colonne;
 	 ActionListener progressBarListener;
@@ -84,7 +85,7 @@ public class GameLevel extends JFrame{
     private int curr;
     
     public GameLevel(){
-    	PlumberControllerImpl.getControllerInstance().pl = new PlumberModelImpl(this,0);
+    	//PlumberControllerImpl.getControllerInstance().pl = new PlumberModelImpl(this,0);
 		 this.isACustomLevel=true;
     	loadImages();
     }
@@ -131,13 +132,14 @@ public class GameLevel extends JFrame{
       
         progressBarListener = (pb)->{
         	if(progress.getValue()<100){
-        		progress.setValue(progress.getValue()+5);
+        		progress.setValue(progress.getValue()+1);
+        		
         	}else{
         		PlumberControllerImpl.getControllerInstance().pl.showFailureOptions("Time has expired","Il tempo è scaduto e non hai trovato la soluzione");
         		
         	}
         };
-        timer=new Timer(1000,progressBarListener);
+        timer=new Timer(1000*this.curr,progressBarListener);
        
         
         
@@ -145,12 +147,12 @@ public class GameLevel extends JFrame{
  timer.start();
  GridBagConstraints c = new GridBagConstraints();
  JButton jb = new JButton();
- JButton btn1 = new JButton(); 	
+ btn1 = new JButton(); 	
  
  jb.setIcon(START);
  
  
- btn1.setIcon(FINISH);
+ btn1.setIcon(EMPTY);
  
  c.fill = GridBagConstraints.HORIZONTAL;
  jb.setPreferredSize(new Dimension(67, 64));
@@ -258,15 +260,16 @@ c.fill = GridBagConstraints.REMAINDER;
 			    VE_T3 = new ImageIcon("tubi/VERTIC/TOP/VE_T3.png");
 			    
 			    
-			    START	 = new ImageIcon("tubi/Beginning.png");
-			    FINISH = new ImageIcon("tubi/EMPTY.png");
-			    EMPTY = new ImageIcon("tubi/FINISH.png");
+			    START	 = PlumberModelImpl.resizeIcon(new ImageIcon("tubi/Beginning.png"),67,64);
+			    FINISH = PlumberModelImpl.resizeIcon(new ImageIcon("tubi/FINISH.png"),67,64);
+			    EMPTY = PlumberModelImpl.resizeIcon(new ImageIcon("tubi/EMPTY.png"), 67, 64);
+			    
 			     t1 = new Pipe(LE,LF, 0,"CL",2,-1, Arrays.asList(LE_L1,LE_L2,LF,LF),Arrays.asList(LE_D1,LE_D2,LF,LF));
 			    //t1 = new Pipe(LE,LF, 0,"CL",2,-1, Arrays.asList(LE_D1,LE_D2,LF,LF),Arrays.asList(LE_L1,LE_L2,LF,LF));
 			     t2 = new Pipe(UE,UF, 1,"CU",1,2, Arrays.asList(UP_T1,UP_T2,UF,UF),Arrays.asList(UP_L1,UP_L2,UF,UF));
 			     t3 = new Pipe(RE,RF, 2,"CR",-2,1,Arrays.asList(RI_T1,RI_T2,RF,RF), Arrays.asList(RI_R1,RI_R2,RF,RF));
 			     //t4 = new Pipe(DE,DF, 3,"CD",-1,-2, Arrays.asList(DW_D1,DW_D2,DF,DF),Arrays.asList(DW_R1,DW_R2,DF,DF));
-			     t4 = new Pipe(DE,DF, 3,"CD",-1,-2, Arrays.asList(DW_R1,DW_R2,DF,DF),Arrays.asList(DW_D1,DW_D2,DF,DF));
+			     t4 = new Pipe(DE,DF, 3,"CD",-1,-2,Arrays.asList(DW_D1,DW_D2,DF,DF), Arrays.asList(DW_R1,DW_R2,DF,DF));
 			    
 			    
 			     t1.addTubes(t2);
@@ -278,7 +281,7 @@ c.fill = GridBagConstraints.REMAINDER;
 			    OE = new ImageIcon("tubi/OE.png");
 			    OF = new ImageIcon("tubi/OF.png");
 			     t5 = new Pipe(VE,VF, 0,"SV",1,-1,Arrays.asList(VE_T1,VE_T2,VF,VF),Arrays.asList(VE_D1,VE_D2,VF,VF));
-			     t6 = new Pipe(OE,OF, 1,"SO",2,-2,Arrays.asList(HO_R1,HO_R2,OF,OF),Arrays.asList(HO_L1,HO_L2,OF,OF));
+			     t6 = new Pipe(OE,OF, 1,"SO",2,-2,Arrays.asList(HO_L1,HO_L2,OF,OF),Arrays.asList(HO_R1,HO_R2,OF,OF));
 			   
 			    // t5.addTubes(t6);
 			    // t6.addTubes(t5);
