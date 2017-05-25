@@ -31,9 +31,7 @@ public class Pipe {
 	public void changeIconOnSolution( final int nextIn,final int dir,final int numb){
 		
 		
-		//if(!sw && ((dir == this.output)||dir==this.input ||dir+this.input==0 || dir+this.output!=0 ||dir+this.input!=0)){
-			//for(i=0; i< pipesOne.size();i++){
-		//if(((dir == this.output)||dir==this.input ||dir+this.input==0 || dir+this.output!=0 ||dir+this.input!=0)){
+		
 		if( dir ==1){
 			if(nextIn==3){
 				this.style = pipesOne.get(numb);
@@ -66,7 +64,6 @@ public class Pipe {
 		return nextTube.getImg();
 	}
 	public ImageIcon getEmptyPipe(){
-		//this.pressed=true;
 		this.style=emptyPipe;
 		return this.emptyPipe;
 		
@@ -79,8 +76,7 @@ public class Pipe {
 	}
 	public Pipe getNextTube(){
 		
-		/*this.pressed=false;
-		nextTube.pressed=true;*/
+		
 		return nextTube;
 	}
 	public void addTubes(Pipe t){

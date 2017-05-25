@@ -51,9 +51,14 @@ public class GameWindow extends JFrame {
 		this.setSize(700, 700);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		JPanel mainPanel = new JPanel(new BorderLayout());
+		JPanel southPanel = new JPanel(new BorderLayout());
+		JPanel northPanel = new JPanel(new BorderLayout());
+		JLabel customLabel = new JLabel("CUSTOM LEVELS");
+		JLabel standardLabel = new JLabel("STANDARD LEVELS");
 		JPanel userPanel = new JPanel(new FlowLayout());
-		 customP = new JPanel(new FlowLayout());
 		JPanel centralPanel = new JPanel(new BorderLayout());
+		 customP = new JPanel(new FlowLayout());
+		
 		levelsPanel = new JPanel(new FlowLayout());
 		 customLevelPanel = new JPanel(new FlowLayout());
 		JLabel usernameLbl = new JLabel("User: " +player.getName());
@@ -64,11 +69,17 @@ public class GameWindow extends JFrame {
 		 customP.add(createCustom);
 		this.getContentPane().add(mainPanel);
 		createLevelsButton(levelsPanel,levelMap,fixedLevelNumbers,solutionsFile,false);
-		
+		northPanel.add(standardLabel,BorderLayout.NORTH);
+		northPanel.add(levelsPanel,BorderLayout.SOUTH);
+		southPanel.add(customLabel,BorderLayout.NORTH);
+		southPanel.add(customLevelPanel,BorderLayout.SOUTH);
 		//checkPassedLevel(player);
 		//mainPanel.add(levelsPanel,BorderLayout.CENTER);
-		centralPanel.add(levelsPanel,BorderLayout.NORTH);
-		centralPanel.add(customLevelPanel,BorderLayout.SOUTH);
+		//centralPanel.add(levelsPanel,BorderLayout.NORTH);
+		centralPanel.add(northPanel,BorderLayout.NORTH);
+		//centralPanel.add(customLevelPanel,BorderLayout.SOUTH);
+		centralPanel.add(southPanel,BorderLayout.SOUTH);
+		//centralPanel.add(customLabel,BorderLayout.SOUTH);
 		userPanel.add(usernameLbl);
 		userPanel.add(userBestScore);
 		userPanel.add(tutorial);
@@ -185,10 +196,7 @@ public class GameWindow extends JFrame {
 		this.setEnabled(false);
 		new TutorialWindow(this);
 	}
-	/*void UpdateWithCustomLelvels(){
-		readLevels(customSolutionsFile);
-		createLevelsButton(customLevelPanel, customLevelMap,customLevelNumbers);
-	}*/
+	
 	
 	public List<Integer> readLevels(final File inputFile){
 		List<Integer> tempL = new ArrayList<>();

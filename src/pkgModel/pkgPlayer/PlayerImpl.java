@@ -29,16 +29,23 @@ public class PlayerImpl implements Player {
 		// TODO Auto-generated method stub
 		return this.level;
 	}
+	@Override
 	public void setLevel(int newLevel){
 		this.level=newLevel;
 	}
+	private void setScore(int newScore){
+		this.bestScore=newScore;
+	}
+	@Override
 	public int getBestScore(){
 		return this.bestScore;
 	}
+	@Override
 	public void updateScore(final int value){
 		if(this.bestScore<value){
-			this.bestScore = value;
+			this.setScore(value);
 		}
 	}
+	
 
 }

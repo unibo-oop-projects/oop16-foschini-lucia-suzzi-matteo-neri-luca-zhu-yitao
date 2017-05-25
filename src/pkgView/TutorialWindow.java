@@ -5,6 +5,8 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -21,6 +23,8 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 
+import src.pkgController.PlumberControllerImpl;
+
 public class TutorialWindow extends UtilityClass{
 
 	GameWindow g;
@@ -29,8 +33,11 @@ public class TutorialWindow extends UtilityClass{
 		
 		if(o instanceof GameWindow)
 		    g=(GameWindow) o;
-		readGameRules();
-		super.utilityLabel.setText(readString);
+		//readGameRules();
+		//PlumberControllerImpl.getControllerInstance().readGameRules(super.readString);
+		
+		//this.addWindowListener(w);
+		super.utilityLabel.setText(PlumberControllerImpl.getControllerInstance().readGameRules(super.readString));
 		SwingUtilities.updateComponentTreeUI(this);
 		
 	}
@@ -69,7 +76,12 @@ public class TutorialWindow extends UtilityClass{
 			
 		};
 	}
-	
+	@Override
+	protected void closeWindow(){
+		this.dispose();
+		g.setEnabled(true);
+		g.setVisible(true);
+	}
 	/*String readString="<html>";
 	public TutorialWindow(final GameWindow gm){
 		this.setSize(800, 600);

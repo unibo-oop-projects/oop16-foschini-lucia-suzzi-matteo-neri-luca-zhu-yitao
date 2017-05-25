@@ -15,6 +15,9 @@ import java.awt.Image;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -61,6 +64,8 @@ public class CustomGameLevelCreator extends GameLevel{
 	JPanel mainP,gridSelection,controlsPanel,gamePanel;
 	private GameWindow pgm;
 	private int counter=0;
+	public JButton btn1;
+	private PlumberControllerImpl controller = PlumberControllerImpl.getControllerInstance();
 	public CustomGameLevelCreator(final GameWindow gm,final int progressiveIntegerCounter){
 		 super();
 		 counter=progressiveIntegerCounter;
@@ -113,8 +118,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		});
 		 ActionListener a = e->{
 			 saveCustomLevelLayout();
-			 this.dispose();
-			 pgm.EnableWindow();
+			 closeWindow();
 		 };
 		 
 		 save.addActionListener(a);
@@ -123,14 +127,29 @@ public class CustomGameLevelCreator extends GameLevel{
 		 
 		 this.add(mainP);
 		 this.getContentPane().add(mainP);
-		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+		//this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+		 WindowListener winLis = new WindowAdapter() {
+			 public void windowClosing(WindowEvent e) {
+					// TODO Auto-generated method stub
+					closeWindow();
+					
+				}
+			 
+		};
+		this.addWindowListener(winLis);
         this.setSize(700, 700);
 		this.setVisible(true);
 	}
 	void instantiateModel(){
 		
-		PlumberControllerImpl.getControllerInstance().pl = new PlumberModelImpl(this, counter,righe,colonne);
-		testRun.addActionListener(PlumberControllerImpl.getControllerInstance().pl.solutionListener());
+		//PlumberControllerImpl.getControllerInstance().pl = new PlumberModelImpl(this, counter,righe,colonne);
+		//testRun.addActionListener(PlumberControllerImpl.getControllerInstance().pl.solutionListener());
+		controller.addModel(new PlumberModelImpl(this, counter,righe,colonne));
+		testRun.addActionListener(controller.getModel().solutionListener());
+	}
+	public void closeWindow(){
+		this.dispose();
+		 pgm.EnableWindow();
 	}
 	@Override
 	public void loadImages(){
@@ -150,7 +169,7 @@ public class CustomGameLevelCreator extends GameLevel{
 		
 		JButton jb;
 		JButton jb1 = new JButton();
-		 JButton btn1 = new JButton(); 	
+		 btn1 = new JButton(); 	
 		 
 		 //jb1.setIcon(START);
 		 jb1.setIcon(PlumberModelImpl.resizeIcon(START,67, 64));
@@ -227,13 +246,13 @@ public class CustomGameLevelCreator extends GameLevel{
         					 //jb.setIcon(resizeIcon(super.allTubes.get(j).getImg(),jb.getWidth(), jb.getHeight()));
         					
         					 //jb.setBounds(jb.getX(), jb.getY(), imgi.getIconWidth(), imgi.getIconHeight());
-        					 PlumberControllerImpl.getControllerInstance().pl.test.put(jb, super.allTubes.get(j));
+        					 controller.getModel().test.put(jb, super.allTubes.get(j));
             				 
-        					 PlumberControllerImpl.getControllerInstance().pl.sol2.put(new Pair<JButton,Pipe>(jb,super.allTubes.get(j)), new Pair<Integer,Integer>(x, y));
+        					 controller.getModel().sol2.put(new Pair<JButton,Pipe>(jb,super.allTubes.get(j)), new Pair<Integer,Integer>(x, y));
             				 
             				
             				 
-            				 jb.addActionListener(PlumberControllerImpl.getControllerInstance().pl.basicButtonListener());
+            				 jb.addActionListener(controller.getModel().basicButtonListener());
             				 jb.setPreferredSize(new Dimension(67, 64));
             				 //c.insets = new Insets(4, 4, 4, 8);
             				 c.weightx=0;
@@ -269,7 +288,8 @@ public class CustomGameLevelCreator extends GameLevel{
 	}
 	public void resetGrid(){
 		//customMap= new HashMap<>();
-		for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t : PlumberControllerImpl.getControllerInstance().pl.sol2.entrySet()){
+		// PlumberControllerImpl.getControllerInstance().pl
+		for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t :controller.getModel().sol2.entrySet()){
 		      
     		t.getKey().getX().setIcon(t.getKey().getY().getEmptyPipe());
     		

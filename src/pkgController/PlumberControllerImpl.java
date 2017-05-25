@@ -1,5 +1,6 @@
 package src.pkgController;
 
+import java.awt.event.ActionListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -10,7 +11,10 @@ import java.io.IOException;
 
 import javax.swing.JOptionPane;
 
+import src.pkgModel.pkgLevels.GameLevel;
+import src.pkgModel.pkgLevels.PlumberModel;
 import src.pkgModel.pkgLevels.PlumberModelImpl;
+import src.pkgModel.pkgPlayer.Player;
 import src.pkgModel.pkgPlayer.PlayerImpl;
 import src.pkgView.GameWindow;
 import src.pkgView.LogInWindow;
@@ -20,7 +24,8 @@ public final class PlumberControllerImpl implements PlumberController {
 	private static final PlumberControllerImpl SINGLETON = new PlumberControllerImpl();
 	private LogInWindow lw;
 	private int playerScore = 0;
-	public PlumberModelImpl pl ;//= new Pl;
+	//public PlumberModelImpl pl ;
+	private PlumberModelImpl pl;
 	File f = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	private  PlumberControllerImpl() {
 		// TODO Auto-generated constructor stub
@@ -34,10 +39,10 @@ public final class PlumberControllerImpl implements PlumberController {
 	
 	boolean notifyAction(boolean status, boolean alreadyRegistered,final PlayerImpl player){
 		if(status && !alreadyRegistered){
-			//JOptionPane.showMessageDialog(this, "Accesso effettuato con successo...Benvenuto: " + usr);
+			
 			lw.displayMessage("Accesso effettuato con successo...Benvenuto: " + player.getName());
 			lw.clearInputFields();
-			//new GameWindow(usr,pw,reachedLevel);
+			
 			new GameWindow(player);
 			
 			lw.dispose();
@@ -129,5 +134,44 @@ public final class PlumberControllerImpl implements PlumberController {
 			}
 			
 	}
-	
+	public String readGameRules(String readString){
+		File gameplay = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "gameplayInfo.txt");
+		String readed="";
+		try( 	FileReader read = new FileReader(gameplay);
+	            BufferedReader br = new BufferedReader(read)){;
+	            while((readed=br.readLine())!=null){
+	            	if(readed.equals("")){
+	            		readString += "<br>" + " ";
+	            	}else{
+	            		readString+=" " + readed;
+	            	}
+	            	
+	            }
+	            readString += "</html>";
+	            
+	            
+	            } catch (FileNotFoundException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+		return readString;
+	}
+	public ActionListener ModelSolutionListener(){
+		return pl.solutionListener();
+	}
+	public void addModel(PlumberModelImpl model){
+		this.pl = model;
+	}
+	public Player setPlayer(Player p){
+		return this.pl.pl=p;
+	}
+	public PlumberModelImpl getModel(){
+		return this.pl;
+	}
+	public GameLevel getLevel(){
+		return this.pl.gameLev;
+	}
 }

@@ -5,6 +5,7 @@ import java.io.File;
 
 import javax.swing.JPanel;
 
+import src.pkgModel.pkgPlayer.Player;
 import src.pkgModel.pkgPlayer.PlayerImpl;
 
 public interface PlumberModel {
@@ -19,9 +20,11 @@ public interface PlumberModel {
 	public ActionListener solutionListener();
 	public ActionListener basicButtonListener();
 	public void inizializeCountersStatistics();
-	public void checkIncreaseLevel(final PlayerImpl p);
+	public void checkIncreaseLevel(final Player p);
 	public void accessNextLevel(String title,String message);
 	public  void showFailureOptions(String title,String message);
+	public int getLines();
+	public int getColumns();
 	
 	
 

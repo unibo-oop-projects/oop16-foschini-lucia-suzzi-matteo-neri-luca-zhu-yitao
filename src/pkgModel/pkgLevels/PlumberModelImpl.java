@@ -36,10 +36,11 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 import javafx.event.EventDispatcher;
+import src.pkgModel.pkgPlayer.Player;
 import src.pkgModel.pkgPlayer.PlayerImpl;
 import src.pkgView.GameWindow;
 
-public class PlumberModelImpl implements PlumberModel {
+public class PlumberModelImpl extends  java.util.Observable implements PlumberModel  {
 	private static final long serialVersionUID = 1L;
 	private boolean isACustomLevel = false;
 	int nArrivati=0;
@@ -60,7 +61,7 @@ public class PlumberModelImpl implements PlumberModel {
 	boolean correctT=true;
 	boolean switched=false;
 	
-	int righe,colonne;
+	public int righe,colonne;
 	 ActionListener progressBarListener;
 	
 	 
@@ -88,8 +89,8 @@ public class PlumberModelImpl implements PlumberModel {
 	int correct=0;
 	int joptionResult=0;
 	int timeLeft=0;
-    private GameWindow gm;
-    PlayerImpl pl;
+    public GameWindow gm;
+    public Player pl;
     private int curr;
     public GameLevel gameLev;
     CustomGameLevelCreator customG;
@@ -102,13 +103,14 @@ public class PlumberModelImpl implements PlumberModel {
     	 
 	}
      public PlumberModelImpl(final CustomGameLevelCreator g, final int i, final int r, final int c){
-    	 //gameLev=g
+    	 
     	 customG=g;
     	 gameLev=customG;
     	 isACustomLevel=true;
     	 this.righe=r;
     	 this.colonne=c;
     	 this.curr=i;
+    	 
      }
 	@Override
 	public void saveUserInfo() {
@@ -592,8 +594,9 @@ public class PlumberModelImpl implements PlumberModel {
 		 							}
 				     			
 				     				if((nextLine==righe && nextColumn==colonne-1)){
-				     					gameLev.btn1.setIcon(gameLev.FINISH);
+				     					
 				     					if(!isACustomLevel){
+				     						gameLev.btn1.setIcon(gameLev.FINISH);
 				     						while(contDefaultTube<testRead.size()){
 				     							contDefaultTube++;
 				     							nMosse++;
@@ -603,6 +606,7 @@ public class PlumberModelImpl implements PlumberModel {
 				     					
 				     						accessNextLevel("Level Completed", "Congratulazioni hai vinto, puoi passare oltre......Punteggio: " + this.currentLevelScore);
 				     					}else{
+				     						customG.btn1.setIcon(gameLev.FINISH);
 				     						JOptionPane.showMessageDialog(gameLev, "Livello completato, puoi salvare");
 				     						customG.save.setEnabled(true);
 				     						
@@ -719,6 +723,8 @@ public class PlumberModelImpl implements PlumberModel {
 		isSolutionTesting=false;
  		nextInput=2;
  		lastOutput=-1;
+ 		nextLine = 0;
+   	 nextColumn = 0;
 	}
 	@Override
 	public void inizializeCountersStatistics() {
@@ -795,7 +801,7 @@ public class PlumberModelImpl implements PlumberModel {
 	}
 
 	@Override
-	public void checkIncreaseLevel(PlayerImpl p) {
+	public void checkIncreaseLevel(Player p) {
 		// TODO Auto-generated method stub
 		if(curr==p.getLevel()&&!isACustomLevel){
 			p.setLevel(curr+1);
@@ -916,6 +922,14 @@ joptionResult=JOptionPane.showOptionDialog(gameLev, message, title, JOptionPane.
 	    Image img = icon.getImage();  
 	    Image resizedImage = img.getScaledInstance(resizedWidth, resizedHeight,  java.awt.Image.SCALE_SMOOTH);  
 	    return new ImageIcon(resizedImage);
+	}
+	@Override
+	public int getLines(){
+		return this.righe;
+	}
+	@Override
+	public int getColumns(){
+		return this.colonne;
 	}
 	
 	

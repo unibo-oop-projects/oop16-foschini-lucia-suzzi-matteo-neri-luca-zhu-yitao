@@ -12,7 +12,7 @@ public class StandardGameLevel extends GameLevel {
 	private static final long serialVersionUID = 1L;
 JPanel gameGrid = new JPanel();
 	
-	public StandardGameLevel(PlayerImpl player, GameWindow game, int currLvl,boolean custom) {
+	public StandardGameLevel(Player player, GameWindow game, int currLvl,boolean custom) {
 		super(player, game, currLvl,custom);
 		
 	}

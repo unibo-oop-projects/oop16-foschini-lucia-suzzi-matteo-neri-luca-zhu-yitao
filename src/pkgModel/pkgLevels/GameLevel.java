@@ -50,7 +50,7 @@ public class GameLevel extends JFrame{
 	Timer timer;
 	int righe,colonne;
 	 ActionListener progressBarListener;
-	 
+	 private PlumberControllerImpl controller = PlumberControllerImpl.getControllerInstance();
 	
 	
 	
@@ -90,23 +90,29 @@ public class GameLevel extends JFrame{
     	loadImages();
     }
 	//public GameLevel( int lines,  int columns, final PlayerImpl player,final GameWindow game,final int currLvl){
-    public GameLevel(final PlayerImpl player,final GameWindow game,final int currLvl,boolean custom){
+    public GameLevel(final Player player,final GameWindow game,final int currLvl,boolean custom){
 		   	
 		this.gm=game;
 		this.curr=currLvl;
 
 		this.isACustomLevel=custom;
 		
-		 PlumberControllerImpl.getControllerInstance().pl = new PlumberModelImpl(this,currLvl);
-		 PlumberControllerImpl.getControllerInstance().pl.pl=player;
+		 //PlumberControllerImpl.getControllerInstance().pl = new PlumberModelImpl(this,currLvl);
+		controller.addModel(new PlumberModelImpl(this,currLvl));
+		 //PlumberControllerImpl.getControllerInstance().pl.pl=player;
+		controller.setPlayer(player);
 			loadImages();
 		 if(!isACustomLevel){
-			 PlumberControllerImpl.getControllerInstance().pl.readSolutions(gm.getFixedFile());
+			// PlumberControllerImpl.getControllerInstance().pl.readSolutions(gm.getFixedFile());
+			 controller.getModel().readSolutions(gm.getFixedFile());
 		 }else{
-			 PlumberControllerImpl.getControllerInstance().pl.readSolutions(gm.getCustomFile());
+			 //PlumberControllerImpl.getControllerInstance().pl.readSolutions(gm.getCustomFile());
+			 controller.getModel().readSolutions(gm.getCustomFile());
 		 }
-		 righe = PlumberControllerImpl.getControllerInstance().pl.righe;
-			colonne = PlumberControllerImpl.getControllerInstance().pl.colonne;
+		 //righe = PlumberControllerImpl.getControllerInstance().pl.righe;
+		 righe = controller.getModel().getLines();
+			//colonne = PlumberControllerImpl.getControllerInstance().pl.colonne;
+		 colonne = controller.getModel().getColumns();
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         adaptWindowSize(righe, colonne);
 		//this.setSize(righe*67, colonne*64);
@@ -135,11 +141,11 @@ public class GameLevel extends JFrame{
         		progress.setValue(progress.getValue()+1);
         		
         	}else{
-        		PlumberControllerImpl.getControllerInstance().pl.showFailureOptions("Time has expired","Il tempo è scaduto e non hai trovato la soluzione");
-        		
+        		//PlumberControllerImpl.getControllerInstance().pl.showFailureOptions("Time has expired","Il tempo è scaduto e non hai trovato la soluzione");
+        		controller.getModel().showFailureOptions("Time has expired","Il tempo è scaduto e non hai trovato la soluzione");
         	}
         };
-        timer=new Timer(1000*this.curr,progressBarListener);
+        timer=new Timer((1000*this.curr)/this.righe,progressBarListener);
        
         
         
@@ -176,16 +182,19 @@ c.fill = GridBagConstraints.REMAINDER;
  gameGrid.add(btn1, c);
  
  
- jb.addActionListener(PlumberControllerImpl.getControllerInstance().pl.solutionListener());
+ //jb.addActionListener(PlumberControllerImpl.getControllerInstance().pl.solutionListener());
+ jb.addActionListener(controller.ModelSolutionListener());
  labelPanel.add(lblMosse);
  labelPanel.add(lblContMosse); 
  labelPanel.add(progress);
  north.add(labelPanel,BorderLayout.CENTER);
- PlumberControllerImpl.getControllerInstance().pl.createLevelDesign(righe, colonne, gameGrid);
+ //PlumberControllerImpl.getControllerInstance().pl.createLevelDesign(righe, colonne, gameGrid);
+ controller.getModel().createLevelDesign(righe, colonne, gameGrid);
  mainPanel.add(north,BorderLayout.NORTH); 
  mainPanel.add(gameGrid,BorderLayout.CENTER);
  mainPanel.add(south,BorderLayout.SOUTH);
- PlumberControllerImpl.getControllerInstance().pl.inizializeCountersStatistics();
+// PlumberControllerImpl.getControllerInstance().pl.inizializeCountersStatistics();
+ controller.getModel().inizializeCountersStatistics();
  this.getContentPane().add(mainPanel);
  		
         	
