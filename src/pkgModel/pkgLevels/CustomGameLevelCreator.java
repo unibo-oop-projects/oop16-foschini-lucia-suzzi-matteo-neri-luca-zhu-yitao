@@ -11,6 +11,11 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -36,6 +41,11 @@ import javax.swing.SwingUtilities;
 public class CustomGameLevelCreator extends GameLevel{
 	
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	File customSolutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "customSolutions.txt");
 	
 	Map<Pair<JButton,Pipe>, Pair<Integer,Integer>> customMap = new HashMap<>();
@@ -75,6 +85,42 @@ public class CustomGameLevelCreator extends GameLevel{
 		
 		 mainP.add(gridSelection,BorderLayout.NORTH);
 		 //testRun.addActionListener(solutionListener());
+		 
+		 this.addWindowListener(new WindowAdapter(){
+
+				public void windowClosing(WindowEvent e) {
+							// TODO Auto-generated method stub
+						System.out.println("ciao");
+						pgm.EnableWindow();
+						
+				}
+				
+			});
+		 
+			
+		 txtColumns.addMouseListener(new MouseAdapter(){
+
+			public void mouseClicked(MouseEvent arg0) {
+				if(arg0.getClickCount()==2){
+					txtColumns.selectAll();
+				}
+			}
+
+			 
+		 });
+		 
+		 txtRows.addMouseListener(new MouseAdapter(){
+
+				public void mouseClicked(MouseEvent arg0) {
+					if(arg0.getClickCount()==2){
+						txtRows.selectAll();
+					}
+				}
+
+				 
+			 });
+		 
+		 
 		 deleteRun.addActionListener(resetPipeGrid());
 		 submitChoise.addActionListener(new ActionListener() {
 			

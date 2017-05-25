@@ -6,6 +6,8 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -45,9 +47,7 @@ public class GameLevel extends JFrame{
 	Timer timer;
 	int righe,colonne;
 	 ActionListener progressBarListener;
-	 
-	
-	
+
 	
 	List<Pipe> allTubes = new ArrayList<>();
 	List<JButton> pressedButtons = new ArrayList<>();
@@ -76,6 +76,7 @@ public class GameLevel extends JFrame{
     public GameLevel(){
     	PlumberControllerImpl.getControllerInstance().pl = new PlumberModelImpl(this,0);
 		 this.isACustomLevel=true;
+		
     	loadImages();
     }
 	//public GameLevel( int lines,  int columns, final PlayerImpl player,final GameWindow game,final int currLvl){
@@ -105,7 +106,7 @@ public class GameLevel extends JFrame{
         south = new JPanel(new BorderLayout());
         labelPanel = new JPanel(new FlowLayout());
         lblContMosse = new JLabel();
-        lblMosse = new JLabel("N° mosse eseguite: ");
+        lblMosse = new JLabel("N mosse eseguite: ");
         progress = new JProgressBar();
         progress.setStringPainted(true);
         this.getContentPane().add(BorderLayout.CENTER,gameGrid);
@@ -122,7 +123,7 @@ public class GameLevel extends JFrame{
         	if(progress.getValue()<100){
         		progress.setValue(progress.getValue()+5);
         	}else{
-        		PlumberControllerImpl.getControllerInstance().pl.showFailureOptions("Time has expired","Il tempo è scaduto e non hai trovato la soluzione");
+        		PlumberControllerImpl.getControllerInstance().pl.showFailureOptions("Time has expired","Il tempo  scaduto e non hai trovato la soluzione");
         		
         	}
         };
@@ -154,7 +155,8 @@ public class GameLevel extends JFrame{
  PlumberControllerImpl.getControllerInstance().pl.inizializeCountersStatistics();
  this.getContentPane().add(mainPanel);
  		
-        	
+ 
+
  		
         this.setVisible(true);
     

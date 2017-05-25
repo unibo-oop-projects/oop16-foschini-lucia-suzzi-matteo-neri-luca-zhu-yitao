@@ -5,6 +5,9 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -23,15 +26,25 @@ import javax.swing.SwingUtilities;
 
 public class TutorialWindow extends UtilityClass{
 
-	GameWindow g;
-	public TutorialWindow(Object o) {
-		super(o, "OK, I got it :)");
-		
-		if(o instanceof GameWindow)
-		    g=(GameWindow) o;
+
+	GameWindow gw;
+	public TutorialWindow(final GameWindow o) {
+		super("OK, I got it :)");
+		gw=o;
 		readGameRules();
 		super.utilityLabel.setText(readString);
 		SwingUtilities.updateComponentTreeUI(this);
+		this.addWindowListener(new WindowAdapter(){
+
+			public void windowClosing(WindowEvent e) {
+				// TODO Auto-generated method stub
+				e.getWindow().dispose();
+				gw.setEnabled(true);
+				gw.setVisible(true);
+			}
+
+	
+		});
 		
 	}
 	void readGameRules(){
@@ -62,13 +75,12 @@ public class TutorialWindow extends UtilityClass{
 	ActionListener buttonListener(){
 		return e-> {
 			this.dispose();
-			g.setEnabled(true);
-			g.setVisible(true);
-			
-			
+			gw.setEnabled(true);
+			gw.setVisible(true);
 		};
 	}
 	
+
 	/*String readString="<html>";
 	public TutorialWindow(final GameWindow gm){
 		this.setSize(800, 600);

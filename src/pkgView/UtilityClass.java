@@ -24,7 +24,7 @@ public class UtilityClass extends JFrame {
 	protected JLabel utilityLabel;
 	JScrollPane scrollPane;
 	
-	public UtilityClass(Object o, final String buttonMessage){
+	public UtilityClass( final String buttonMessage){
 		this.setSize(800, 600);
 		 utilityLabel = new JLabel();
 		 utilityLabel.setVerticalAlignment(JLabel.TOP);
