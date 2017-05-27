@@ -1,5 +1,8 @@
 package src.pkgController;
 
+import java.awt.Dimension;
+import java.awt.Toolkit;
+import java.awt.Window;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -12,6 +15,7 @@ import java.io.IOException;
 import javax.swing.JOptionPane;
 
 import src.pkgModel.pkgLevels.GameLevel;
+import src.pkgModel.pkgLevels.ImageLoader;
 import src.pkgModel.pkgLevels.PlumberModel;
 import src.pkgModel.pkgLevels.PlumberModelImpl;
 import src.pkgModel.pkgPlayer.Player;
@@ -30,6 +34,7 @@ public final class PlumberControllerImpl implements PlumberController {
 	private  PlumberControllerImpl() {
 		// TODO Auto-generated constructor stub
 		lw = new LogInWindow();
+		ImageLoader.getLoaderInstance().loadImages();
 	}
 	public static PlumberControllerImpl getControllerInstance(){
 			return PlumberControllerImpl.SINGLETON;
@@ -173,5 +178,11 @@ public final class PlumberControllerImpl implements PlumberController {
 	}
 	public GameLevel getLevel(){
 		return this.pl.gameLev;
+	}
+	public static void centreWindow(Window frame) {
+	    Dimension dimension = Toolkit.getDefaultToolkit().getScreenSize();
+	    int x = (int) ((dimension.getWidth() - frame.getWidth()) / 2);
+	    int y = (int) ((dimension.getHeight() - frame.getHeight()) / 2);
+	    frame.setLocation(x, y);
 	}
 }

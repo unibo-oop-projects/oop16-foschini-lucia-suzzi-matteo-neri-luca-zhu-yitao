@@ -60,42 +60,51 @@ public class CustomGameLevelCreator extends GameLevel{
 	int x=0,y=0,contatore=0,righe=0,colonne=0;
 	JLabel lblRows,lblColumns;
 	JTextField txtRows,txtColumns;
-	public JButton submitChoise, testRun, deleteRun,save;
+	public JButton submitChoise, testRun,save;
 	JPanel mainP,gridSelection,controlsPanel,gamePanel;
-	private GameWindow pgm;
+	//private GameWindow pgm;
 	private int counter=0;
-	public JButton btn1;
+	public JButton btnFinish;
 	private PlumberControllerImpl controller = PlumberControllerImpl.getControllerInstance();
 	public CustomGameLevelCreator(final GameWindow gm,final int progressiveIntegerCounter){
-		 super();
+		 super(gm);
 		 counter=progressiveIntegerCounter;
-		 pgm=gm;
+		// pgm=gm;
 		  mainP = new JPanel(new BorderLayout());//pannello principale
 		  gridSelection = new JPanel(new FlowLayout());
-		  controlsPanel = new JPanel(new GridLayout(0, 1));
+		  //controlsPanel = new JPanel(new GridLayout(0, 1));
+		  controlsPanel = new JPanel(new GridBagLayout());
+		  GridBagConstraints controlConstraints = new GridBagConstraints();
 		  gamePanel = new JPanel();
 		 txtRows = new JTextField("Insert rows");
-		 
+		 controlConstraints.insets = new Insets(5, 0, 5, 0);
 		 txtColumns = new JTextField("Insert columns");
 		 submitChoise= new JButton("Create layout");
 		 testRun = new JButton("Test");
+		 
+		 controlConstraints.gridx=0;
+		 controlConstraints.gridy=0;
+		 testRun.setPreferredSize(new Dimension(100, 75));
 		 testRun.setEnabled(false);
-		 deleteRun = new JButton("Delete");
-		 deleteRun.setEnabled(false);
+		 controlsPanel.add(testRun,controlConstraints);
+		
 		 save = new JButton("Save");
+		 //controlConstraints.weighty=15;
+		 controlConstraints.gridx=0;
+		 controlConstraints.gridy=1;
+		 save.setPreferredSize(new Dimension(100, 75));
 		 save.setEnabled(false);
 		 gridSelection.add(txtRows);
 		 gridSelection.add(txtColumns);
 		 gridSelection.add(submitChoise);
-		 controlsPanel.add(testRun);
-		 controlsPanel.add(deleteRun);
-		 controlsPanel.add(save);
+		 
+		
+		 controlsPanel.add(save,controlConstraints);
 		
 		 mainP.add(controlsPanel,BorderLayout.EAST);
 		
 		 mainP.add(gridSelection,BorderLayout.NORTH);
-		 //testRun.addActionListener(solutionListener());
-		 deleteRun.addActionListener(resetPipeGrid());
+		 
 		 submitChoise.addActionListener(new ActionListener() {
 			
 			@Override
@@ -111,7 +120,7 @@ public class CustomGameLevelCreator extends GameLevel{
 				createLayout(righe, colonne);
 				
 				testRun.setEnabled(true);
-				deleteRun.setEnabled(true);
+				
 				
 				//mainP.add(gamePanel,BorderLayout.CENTER);
 			}
@@ -128,15 +137,8 @@ public class CustomGameLevelCreator extends GameLevel{
 		 this.add(mainP);
 		 this.getContentPane().add(mainP);
 		//this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-		 WindowListener winLis = new WindowAdapter() {
-			 public void windowClosing(WindowEvent e) {
-					// TODO Auto-generated method stub
-					closeWindow();
-					
-				}
-			 
-		};
-		this.addWindowListener(winLis);
+		
+		this.getRootPane().setDefaultButton(submitChoise);
         this.setSize(700, 700);
 		this.setVisible(true);
 	}
@@ -147,17 +149,15 @@ public class CustomGameLevelCreator extends GameLevel{
 		controller.addModel(new PlumberModelImpl(this, counter,righe,colonne));
 		testRun.addActionListener(controller.getModel().solutionListener());
 	}
-	public void closeWindow(){
-		this.dispose();
-		 pgm.EnableWindow();
-	}
+	
 	@Override
 	public void loadImages(){
 		super.loadImages();
 		Pipe t5 = super.getTube("SV");
 		Pipe t6 = super.getTube("SO");
 		Pipe t1 = super.getTube("CL");
-		super.t4.addTubes(t5);
+		super.getTube("CD").addTubes(t5);
+		
 		t5.addTubes(t6);
 		t6.addTubes(t1);
 		super.allTubes.addAll(Arrays.asList(t5,t6));
@@ -169,13 +169,9 @@ public class CustomGameLevelCreator extends GameLevel{
 		
 		JButton jb;
 		JButton jb1 = new JButton();
-		 btn1 = new JButton(); 	
+		 btnFinish = new JButton(); 	
+		 gamePanel = new JPanel(new GridBagLayout());
 		 
-		 //jb1.setIcon(START);
-		 jb1.setIcon(PlumberModelImpl.resizeIcon(START,67, 64));
-		 
-		 //btn1.setIcon(FINISH);
-		 btn1.setIcon(PlumberModelImpl.resizeIcon(EMPTY,67, 64));
 		 
 		
 		GridBagConstraints c = new GridBagConstraints();
@@ -188,28 +184,10 @@ public class CustomGameLevelCreator extends GameLevel{
 		}
 		
 		contatore++;
-		
-		gamePanel = new JPanel(new GridBagLayout());
-		c.fill = GridBagConstraints.HORIZONTAL;
-		 jb1.setPreferredSize(new Dimension(67, 64));
-		 //c.insets = new Insets(4, 4, 4, 8);
-		 c.weightx=0;
-		 c.gridheight=1;
-		 c.gridwidth=1;
-		 
-		 c.gridx = 0;
-		 c.gridy = 0;
-		gamePanel.add(jb1,c);
+		super.setStartAndFinish(jb1, ImageLoader.getLoaderInstance().START, 0, 0, c, gamePanel);
 		c.fill = GridBagConstraints.REMAINDER;
-		 btn1.setPreferredSize(new Dimension(67, 64));
-		 //c.insets = new Insets(4, 4, 4, 8);
-		 c.weightx=0;
-		 c.gridheight=1;
-		 c.gridwidth=1;
-		 
-		 c.gridx = columns-1;
-		 c.gridy = lines+1;
-		 gamePanel.add(btn1, c);
+		super.setStartAndFinish(btnFinish, ImageLoader.getLoaderInstance().EMPTY, columns-1,  lines+1, c, gamePanel);
+		
 		gamePanel.setVisible(true);
 		
 		 mainP.add(gamePanel,BorderLayout.CENTER);
@@ -219,55 +197,22 @@ public class CustomGameLevelCreator extends GameLevel{
         	for (  y=0;y<columns;y++){
         			Random r = new Random();
         			 jb=new JButton();
-        			// jb.setSize(new Dimension(67, 64));
-        			 
-        			  
-        			 /*if(x==0&&y==0){
-      					
-      					
-      					x++;
-      				
-      					 
-      				 }*/
+        			
         					
         					 int j= r.nextInt(6);
-        					//jb.setIcon(super.allTubes.get(j).getImg());
         					
-        					 int offsetl = jb.getInsets().left;
+        					
+        					 
         					 
         					 jb.setOpaque(true);
-        					 //jb.setBackground(Color.WHITE);
+        					
         					 jb.setBorderPainted(false);
         					 jb.setContentAreaFilled(false);
         					 jb.setBorder(null);
-        					 //jb.setMargin(new Insets(0, 0, 0, 0));
-        					 ImageIcon imgi = super.allTubes.get(j).getImg();
         					 
-        					 //jb.setIcon(resizeIcon(super.allTubes.get(j).getImg(),jb.getWidth(), jb.getHeight()));
-        					
-        					 //jb.setBounds(jb.getX(), jb.getY(), imgi.getIconWidth(), imgi.getIconHeight());
-        					 controller.getModel().test.put(jb, super.allTubes.get(j));
-            				 
-        					 controller.getModel().sol2.put(new Pair<JButton,Pipe>(jb,super.allTubes.get(j)), new Pair<Integer,Integer>(x, y));
-            				 
-            				
-            				 
-            				 jb.addActionListener(controller.getModel().basicButtonListener());
-            				 jb.setPreferredSize(new Dimension(67, 64));
-            				 //c.insets = new Insets(4, 4, 4, 8);
-            				 c.weightx=0;
-            				 
-            				 c.fill = GridBagConstraints.REMAINDER;
-            				 c.gridheight=1;
-            				 c.gridwidth=1;
-            				 
-            				 //c.fill=GridBagConstraints.HORIZONTAL;
-            				
-            				 c.gridx = y;
-            				 c.gridy = x+1;
-                 			gamePanel.add(jb,c);
-            				 
-                 			jb.setIcon(super.allTubes.get(j).getImg());
+        					 ImageIcon imgi = super.allTubes.get(j).getImg();
+        					 controller.getModel().setLevelStartConfig(j, jb, c,gamePanel,x,y);
+        					 
                  			SwingUtilities.updateComponentTreeUI(this);
                  			
         				 
@@ -278,23 +223,8 @@ public class CustomGameLevelCreator extends GameLevel{
         			 
         	}
 	
-	ActionListener resetPipeGrid(){
-		ActionListener a = e->{
-			resetGrid();
-			
-			
-		};
-		return a;
-	}
-	public void resetGrid(){
-		//customMap= new HashMap<>();
-		// PlumberControllerImpl.getControllerInstance().pl
-		for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t :controller.getModel().sol2.entrySet()){
-		      
-    		t.getKey().getX().setIcon(t.getKey().getY().getEmptyPipe());
-    		
-    		}
-	}
+	
+	
 	void saveCustomLevelLayout(){
 		try( 	FileWriter fr = new FileWriter(customSolutionsFile,true);
 				BufferedWriter bfw = new BufferedWriter(fr)){

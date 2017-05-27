@@ -7,6 +7,8 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -49,7 +51,7 @@ public class GameWindow extends JFrame {
 		p1=player;
 		
 		this.setSize(700, 700);
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		//this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		JPanel mainPanel = new JPanel(new BorderLayout());
 		JPanel southPanel = new JPanel(new BorderLayout());
 		JPanel northPanel = new JPanel(new BorderLayout());
@@ -87,6 +89,13 @@ public class GameWindow extends JFrame {
 		mainPanel.add(userPanel,BorderLayout.NORTH);
 		mainPanel.add(centralPanel,BorderLayout.CENTER);
 		mainPanel.add(customP,BorderLayout.SOUTH);
+		this.addWindowListener(new WindowAdapter() {
+			 public void windowClosing(WindowEvent e) {
+					// TODO Auto-generated method stub
+					logOut.doClick();
+					
+				}
+		});
 		createCustom.addActionListener(new ActionListener() {
 			
 			@Override
@@ -173,6 +182,7 @@ public class GameWindow extends JFrame {
 	public void EnableWindow(){
 		this.setEnabled(true);
 		this.setVisible(true);
+		PlumberControllerImpl.centreWindow(this);
 		//UpdateWithCustomLelvels();
 		readLevels(customSolutionsFile);
 		createLevelsButton(customLevelPanel, customLevelMap,customLevelNumbers,customSolutionsFile,true);

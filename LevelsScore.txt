@@ -10,9 +10,9 @@ luca 1520
 bea 1140
 luca 800
 2
-luca 1214
+luca 1328
 luca 1285
-luca 1214
+luca 1328
 michael 1760
 michael 1600
 luca 1700
@@ -21,7 +21,7 @@ luca 1955
 luca 2100
 marco 1955
 3
-zhu 615
+luca 684
 luca 666
 luca 750
 luca 681
@@ -32,6 +32,8 @@ luca 1360
 marco 1470
 marco 1680
 5
+luca 140
+luca 197
 luca 225
 luca 1920
 luca 293
@@ -41,6 +43,7 @@ luca 875
 luca 2295
 marco 2080
 C1
+luca 9700
 luca 9500
 luca 9500
 michael 2465
@@ -71,11 +74,11 @@ luca 1920
 luca 2000
 4
 luca 490
-luca 392
-luca 392
+luca 414
+luca 414
 luca 411
-luca 392
-luca 392
+luca 414
+luca 414
 luca 411
 luca 400
 luca 1333

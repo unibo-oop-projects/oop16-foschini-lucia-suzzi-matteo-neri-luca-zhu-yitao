@@ -165,48 +165,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 		 scoreSaved=true;
 
 	}
-/*
-	@Override
-	public void loadImages() {
-		 try {
-			    LE = new ImageIcon("tubi/LE.png");
-			    RE = new ImageIcon("tubi/RE.png");
-			    UE = new ImageIcon("tubi/UE.png");
-			    DE = new ImageIcon("tubi/SE.png");
-			    LF = new ImageIcon("tubi/LF.png");
-			    UF = new ImageIcon("tubi/UF.png");
-			    RF = new ImageIcon("tubi/RF.png");
-			    DF = new ImageIcon("tubi/DF.png");
-			    START	 = new ImageIcon("tubi/Beginning.png");
-			    FINISH = new ImageIcon("tubi/FINISH.png");
-			    VALVE = new ImageIcon("tubi/VALVE.png");
-			     t1 = new Pipe(LE,LF, 0,"CL",2,-1);
-			     t2 = new Pipe(UE,UF, 1,"CU",1,2);
-			     t3 = new Pipe(RE,RF, 2,"CR",-2,1);
-			     t4 = new Pipe(DE,DF, 3,"CD",-1,-2);
-			    
-			    
-			     t1.addTubes(t2);
-			     t2.addTubes(t3);
-			     t3.addTubes(t4);
-			    // t4.addTubes(t1);
-			    VE = new ImageIcon("tubi/VE.png");
-			    VF = new ImageIcon("tubi/VF.png");
-			    OE = new ImageIcon("tubi/OE.png");
-			    OF = new ImageIcon("tubi/OF.png");
-			     t5 = new Pipe(VE,VF, 0,"SV",1,-1);
-			     t6 = new Pipe(OE,OF, 1,"SO",2,-2);
-			   
-			    // t5.addTubes(t6);
-			    // t6.addTubes(t5);
-			     //t4.addTubes(t5);
-			    allTubes.addAll(Arrays.asList(t1,t2,t3,t4));
-			    
-			  } catch (Exception ex) {
-			    System.out.println(ex);
-			  }
 
-	}*/
 
 	@Override
 	public boolean isALvlNumber(String s) {
@@ -235,11 +194,10 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 				while(!readCompleted&&(readedString=bfw.readLine())!=null){
 					
 					
-					//if(readedString.length()==1 && Integer.parseInt(readedString)==levelNumber)
-					//if(readedString.length()<3 && readedString.equals(levelNumber))
+					
 					if(isALvlNumber(readedString) && readedString.equals(levelNumber))
 					{
-						while((readedString=bfw.readLine()) != null&& !isALvlNumber(readedString)/*readedString.length()!=2*/){
+						while((readedString=bfw.readLine()) != null&& !isALvlNumber(readedString)){
 							line=readedString.split(" ");
 							tempScore=Integer.parseInt(line[1]);
 							if(minScore==0){
@@ -279,7 +237,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 
 	@Override
 	public void saveLevelsScores() {
-		//int numberOfPlayer = readTopTenScores(this.currentLevel, scoreFile);
+		
 				int numberOfPlayer = readTopTenScores(this.currentLevel+"", scoreFile);
 				String readed,newString="";
 				 		String[] line;
@@ -336,7 +294,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 		           	}
 		           	
 		           	if(level.equals(adaptedLevel)){
-		           		;
+		           		
 		           		line = readed.split(" ");
 		               	
 		               	
@@ -356,7 +314,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 		               				newString = pl.getName() + " " + currentLevelScore;
 		                   			bfw.write(newString);
 		                       		bfw.newLine();
-		                       		//readed=br.readLine();
+		                       		
 		                   			insertedScore=true;
 		               			}else{
 		               				bfw.write(readed);
@@ -366,10 +324,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 		               			bfw.write(readed);
 		                   		bfw.newLine();
 		               		}
-		               		
-		               		/*bfw.write(readed);
-		               		bfw.newLine();*/
-		               		
+		               		        		
 		               	
 		               		
 		               	
@@ -456,7 +411,26 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 		foundLevel=false;
 
 	}
-
+	public void setLevelStartConfig(final int index, JButton btnToset,GridBagConstraints gb,JPanel p,final int setX, final int setY){
+		btnToset.setIcon(gameLev.allTubes.get(index).getEmptyPipe());
+		 test.put(btnToset, gameLev.allTubes.get(index));
+		 
+		 sol2.put(new Pair<JButton,Pipe>(btnToset,gameLev.allTubes.get(index)), new Pair<Integer,Integer>(setX, setY));
+		 btnToset.addActionListener(basicButtonListener());
+		 btnToset.setPreferredSize(new Dimension(67, 64));
+		 //c.insets = new Insets(4, 4, 4, 8);
+		 gb.weightx=0;
+		 
+		 gb.fill = GridBagConstraints.REMAINDER;
+		 gb.gridheight=1;
+		 gb.gridwidth=1;
+		 
+		 //c.fill=GridBagConstraints.HORIZONTAL;
+		
+		 gb.gridx = setY;
+		 gb.gridy = setX+1;
+		 p.add(btnToset,gb);
+	}
 	@Override
 	public void createLevelDesign(int lines, int columns, JPanel panel) {
 		GridBagConstraints gb = new GridBagConstraints();
@@ -473,52 +447,24 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
         				 
         				 if(readedSolution.entrySet().stream().anyMatch(z->z.getValue().getX() ==x && z.getValue().getY()==y && z.getKey().getX().getX().substring(0, 1).equals("C"))){
         					 int j= r.nextInt(4);
-        					 jb.setIcon(gameLev.allTubes.get(j).getImg());
-        					 test.put(jb, gameLev.allTubes.get(j));
+        					
+        					 setLevelStartConfig(j, jb, gb,panel,x,y);
             				 
-            				 sol2.put(new Pair<JButton,Pipe>(jb,gameLev.allTubes.get(j)), new Pair<Integer,Integer>(x, y));
-            				 //jb.addActionListener(al);
         				 }else{
         					 int j= r.nextInt(2);
-        					 jb.setIcon(gameLev.allTubes.get(j+4).getImg());
-        					 test.put(jb, gameLev.allTubes.get(j+4));
-            				
-            				 sol2.put(new Pair<JButton,Pipe>(jb,gameLev.allTubes.get(j+4)), new Pair<Integer,Integer>(x, y));
-            				// jb.addActionListener(al);
+        					 setLevelStartConfig(j+4, jb, gb,panel,x,y);
+        					 
         				 }
         			 }else{ 
-        				 //jb.setPreferredSize(new Dimension(67, 64));
-        				 //jb.setMaximumSize(new Dimension(67, 64));
+        				
         				 int i = r.nextInt(6);
-        			
-        				 jb.setIcon(gameLev.allTubes.get(i).getImg());
-        				 
-        				
-        				
-        				 test.put(jb, gameLev.allTubes.get(i));
-        				
-        				 sol2.put(new Pair<JButton,Pipe>(jb,gameLev.allTubes.get(i)), new Pair<Integer,Integer>(x, y));
+        				 setLevelStartConfig(i, jb, gb,panel,x,y);
         				 
         			 }
         			  
         			 
-        			 jb.addActionListener(basicButtonListener());
-        			 jb.setPreferredSize(new Dimension(67, 64));
-    				 //c.insets = new Insets(4, 4, 4, 8);
-    				 gb.weightx=0;
-    				 
-    				 gb.fill = GridBagConstraints.REMAINDER;
-    				 gb.gridheight=1;
-    				 gb.gridwidth=1;
-    				 
-    				 //c.fill=GridBagConstraints.HORIZONTAL;
-    				
-    				 gb.gridx = y;
-    				 gb.gridy = x+1;
-         			//gamePanel.add(jb,c);
-        			panel.add(jb,gb);
-        			//p.add(jb);
-        			//panel = p;
+        			
+        			
         	}}
 
 	}
@@ -534,24 +480,19 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 		       isSolutionTesting=true;
 			 
 		 	if(sol2.size()!=0){
-		 		//saveUserSolution();
+		 		
 		 		while(correctT){
 		 			entered=0;
-		 			//for(Map.Entry<Pair<Pair<String,Integer>, Pair<Integer,Integer>>,Pair<Integer,Integer>> s1 : readedSolution.entrySet()){
-		 				
-		 			//for(Map.Entry<Pair<Pipe,Integer>,Pair<Integer,Integer>> s1 : testRead.entrySet()){
-		 				///if(correctT && s1.getValue().getX()==nextLine && s1.getValue().getY()==nextColumn ){
+		 			
 		 				for(Map.Entry<Pair<JButton,Pipe>, Pair<Integer,Integer>> t : sol2.entrySet()){
-		 						//if(correctT && s1.getValue().getX()==nextLine && s1.getValue().getY()==nextColumn ){
-		 							
-		 							//metodo a parte da qui in avanti
+		 						
 		 							if(t.getValue().getX()==nextLine && t.getValue().getY()==nextColumn && correctT ){
 				     				
 				     				btnToChange=t.getKey().getX();
-				     				int i=0;
+				     				
 				     					entered++;
 				     					if((lastOutput+t.getKey().getY().getInput()==0 || lastOutput+t.getKey().getY().getOutput()==0) ){
-				     						//t.getKey().getX().setIcon(t.getKey().getY().getFullTube());
+				     						
 				     						changeButtonImages(t);
 				     						if(isACustomLevel){
 				     							int tubeX = t.getValue().getX();
@@ -563,22 +504,21 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 					        					customG.customMap.put(tubeSpec, coordPair);
 				     						}
 				     						
-				     						//if((t.getKey().getY().getDir()==s1.getKey().getX().getDir() && t.getValue().getX()==s1.getValue().getX() && t.getValue().getY()==s1.getValue().getY())){
+				     						
 					     						
 				     							if(lastOutput+t.getKey().getY().getOutput()==0){
 				     								
-				     								//nextInput=t.getKey().getY().getOutput();
+				     								
 					     							t.getKey().getY().switchIO();
-					     							//
+					     							
 					     							switched=true;
 					     						}
 					     						
 					     						
 					     						lastOutput=t.getKey().getY().getOutput();
-					     						//lastInput=t.getKey().getY().getInput();
 					     						
-					     						oldLine=nextLine;
-					     						oldColumn=nextColumn;
+					     						
+					     						
 					     						solutionSwitch(t.getKey().getY().getDir());
 					     						
 					     						switched=false;
@@ -596,7 +536,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 				     				if((nextLine==righe && nextColumn==colonne-1)){
 				     					
 				     					if(!isACustomLevel){
-				     						gameLev.btn1.setIcon(gameLev.FINISH);
+				     						gameLev.btn1.setIcon(ImageLoader.getLoaderInstance().FINISH);
 				     						while(contDefaultTube<testRead.size()){
 				     							contDefaultTube++;
 				     							nMosse++;
@@ -606,7 +546,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 				     					
 				     						accessNextLevel("Level Completed", "Congratulazioni hai vinto, puoi passare oltre......Punteggio: " + this.currentLevelScore);
 				     					}else{
-				     						customG.btn1.setIcon(gameLev.FINISH);
+				     						customG.btnFinish.setIcon(ImageLoader.getLoaderInstance().FINISH);
 				     						JOptionPane.showMessageDialog(gameLev, "Livello completato, puoi salvare");
 				     						customG.save.setEnabled(true);
 				     						
@@ -615,7 +555,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 				     				
 				     				
 				     			}
-				     			// or error invece che and
+				     			
 				     			if((( (nextColumn==this.colonne || nextColumn<0 || nextLine==this.righe||nextLine<0)) || error)&&correctT ){
 				     				
 				     	        	 if(!isACustomLevel){
@@ -626,7 +566,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 				     	        		 customG.customMap= new HashMap<>();
 				     	        		JOptionPane.showMessageDialog(gameLev, "Hai creato una inondazione");
 				     	        		resetInputs();
-				     	        		 //customG.resetGrid();
+				     	        		
 				     	        	 }
 				     				
 				     				correctT=false;
@@ -643,9 +583,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 		 			      	
 			        		t.getKey().getX().setIcon(t.getKey().getY().getEmptyPipe());
 			        		}
-		 			//inizializeCountersStatistics();
-		 			/*nextLine = 0;
-		        	 nextColumn = 0;*/
+		 			
 		        	 
 		        	 
 		        	 entered=0;

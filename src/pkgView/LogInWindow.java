@@ -5,12 +5,16 @@ import src.pkgController.*;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-
+import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-
+import java.awt.Toolkit;
+import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -51,8 +55,8 @@ public class LogInWindow extends JFrame {
         GridBagConstraints cs = new GridBagConstraints();
         mainPanel.add(niubPlumberLogo,BorderLayout.NORTH);
         
- 
-        
+       
+       
         lbUsername = new JLabel("Username: ");
         cs.gridx = 0;
         cs.gridy = 0;
@@ -91,8 +95,9 @@ public class LogInWindow extends JFrame {
  
         pack();
         setResizable(false);
-        
+        this.getRootPane().setDefaultButton(btnLogin);
 		this.setVisible(true);
+		PlumberControllerImpl.centreWindow(this);
 		btnLogin.addActionListener(new ActionListener() {
 			
 			@Override
@@ -135,6 +140,7 @@ public class LogInWindow extends JFrame {
 	public void displayMessage(final String message){
 		JOptionPane.showMessageDialog(this, message);
 	}
+	
 	
 
 }
