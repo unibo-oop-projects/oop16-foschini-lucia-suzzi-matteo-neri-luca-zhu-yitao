@@ -8,7 +8,7 @@ luca 1225
 tento 1415
 luca 1520
 bea 1140
-luca 800
+luca 988
 2
 luca 1328
 luca 1285
@@ -21,10 +21,10 @@ luca 1955
 luca 2100
 marco 1955
 3
-luca 684
-luca 666
-luca 750
-luca 681
+luca 940
+luca 1022
+michael 1033
+luca 1022
 luca 850
 luca 800
 luca 1360
@@ -32,7 +32,7 @@ luca 1360
 marco 1470
 marco 1680
 5
-luca 140
+luca 162
 luca 197
 luca 225
 luca 1920
@@ -99,3 +99,8 @@ luca 505
 luca 692
 luca 576
 luca 1414
+C11
+luca 461
+C12
+luca 211
+luca 404

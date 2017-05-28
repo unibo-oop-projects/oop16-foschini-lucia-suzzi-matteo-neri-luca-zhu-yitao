@@ -13,6 +13,7 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
@@ -46,7 +47,7 @@ import com.sun.prism.Graphics;
 
 
 
-public class CustomGameLevelCreator extends GameLevel{
+public class CustomGameLevelCreator extends GameLevelImpl{
 	
 	
 	/**
@@ -111,6 +112,7 @@ public class CustomGameLevelCreator extends GameLevel{
 			public void actionPerformed(ActionEvent e) {
 				//customMap=new HashMap<>();
 				//resetMap();
+				save.setEnabled(false);
 				righe = Integer.parseInt(txtRows.getText());
 				colonne = Integer.parseInt(txtColumns.getText());
 				instantiateModel();
@@ -139,8 +141,10 @@ public class CustomGameLevelCreator extends GameLevel{
 		//this.setDefaultCloseOperation(EXIT_ON_CLOSE);
 		
 		this.getRootPane().setDefaultButton(submitChoise);
+		
         this.setSize(700, 700);
 		this.setVisible(true);
+		PlumberControllerImpl.centreWindow(this);
 	}
 	void instantiateModel(){
 		
@@ -156,10 +160,10 @@ public class CustomGameLevelCreator extends GameLevel{
 		Pipe t5 = super.getTube("SV");
 		Pipe t6 = super.getTube("SO");
 		Pipe t1 = super.getTube("CL");
-		super.getTube("CD").addTubes(t5);
+		super.getTube("CD").addPipes(t5);
 		
-		t5.addTubes(t6);
-		t6.addTubes(t1);
+		t5.addPipes(t6);
+		t6.addPipes(t1);
 		super.allTubes.addAll(Arrays.asList(t5,t6));
 	}
 
@@ -169,7 +173,9 @@ public class CustomGameLevelCreator extends GameLevel{
 		
 		JButton jb;
 		JButton jb1 = new JButton();
-		 btnFinish = new JButton(); 	
+		mainP.remove(gamePanel);
+		 btnFinish = new JButton(); 
+		 
 		 gamePanel = new JPanel(new GridBagLayout());
 		 
 		 
@@ -182,11 +188,24 @@ public class CustomGameLevelCreator extends GameLevel{
 			gamePanel.setVisible(false);
 			
 		}
+		int newX=67;
+		int newY=64;
+		
+		if(righe>7 || colonne > 7){
+			//this.setSize(Toolkit.getDefaultToolkit().getScreenSize());
+			newX = (int) (this.getWidth()/(righe+2));
+			newY = (int) (this.getHeight()/colonne+2)-20;
+			
+			ImageLoader.getLoaderInstance().resizeAllImages(newX, newY);
+			this.loadImages();
+			System.out.println(newX+" " + newY);
+		}
+		//super.updateImages(this, lines, columns);
 		
 		contatore++;
-		super.setStartAndFinish(jb1, ImageLoader.getLoaderInstance().START, 0, 0, c, gamePanel);
+		super.setStartAndFinish(jb1, ImageLoader.getLoaderInstance().START, 0, 0, c, gamePanel,newX,newY);
 		c.fill = GridBagConstraints.REMAINDER;
-		super.setStartAndFinish(btnFinish, ImageLoader.getLoaderInstance().EMPTY, columns-1,  lines+1, c, gamePanel);
+		super.setStartAndFinish(btnFinish, ImageLoader.getLoaderInstance().EMPTY, columns-1,  lines+1, c, gamePanel,newX,newY);
 		
 		gamePanel.setVisible(true);
 		
@@ -201,7 +220,6 @@ public class CustomGameLevelCreator extends GameLevel{
         					
         					 int j= r.nextInt(6);
         					
-        					
         					 
         					 
         					 jb.setOpaque(true);
@@ -211,7 +229,8 @@ public class CustomGameLevelCreator extends GameLevel{
         					 jb.setBorder(null);
         					 
         					 ImageIcon imgi = super.allTubes.get(j).getImg();
-        					 controller.getModel().setLevelStartConfig(j, jb, c,gamePanel,x,y);
+        					// imgi = PlumberModelImpl.resizeIcon(imgi, this.getWidth()/columns, this.getHeight()/(lines+2));
+        					 controller.getModel().setLevelStartConfig(j, jb, c,gamePanel,x,y,newX,newY);
         					 
                  			SwingUtilities.updateComponentTreeUI(this);
                  			

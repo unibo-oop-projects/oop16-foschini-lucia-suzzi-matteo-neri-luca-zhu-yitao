@@ -24,9 +24,12 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.JButton;
 import java.util.Map;
+import java.util.Observable;
+import java.util.Observer;
+
 import src.pkgController.*;
 
-public class GameWindow extends JFrame {
+public class GameWindow extends JFrame implements Observer{
 	/**
 	 * 
 	 */
@@ -36,7 +39,7 @@ public class GameWindow extends JFrame {
 	Map<JButton,Integer>  customLevelMap = new HashMap<>();
 	private File solutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
 	private File customSolutionsFile = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "customSolutions.txt");
-	private PlayerImpl p1;
+	private Player p1;
 	private List<Integer> fixedLevelNumbers = new ArrayList<>();
 	private List<Integer> customLevelNumbers = new ArrayList<>();
 	private int customCounter=0;
@@ -45,13 +48,19 @@ public class GameWindow extends JFrame {
 	JPanel customLevelPanel;
 	JLabel userBestScore;
 	private JButton logOut;
+	private GameWindowControllerImpl contr = GameWindowControllerImpl.getSingleton();
 	
-	///passaggio di username, password e relativo livello raggiunto dall'utente
-	public GameWindow(final PlayerImpl player){
+	
+	
+	/**
+	 * Class constructor
+	 * 
+	 * @param player current player
+	 */
+	public GameWindow(final Player player){
 		p1=player;
-		
+		contr.addItems(new GameWindowModelImpl(p1), this);
 		this.setSize(700, 700);
-		//this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		JPanel mainPanel = new JPanel(new BorderLayout());
 		JPanel southPanel = new JPanel(new BorderLayout());
 		JPanel northPanel = new JPanel(new BorderLayout());
@@ -70,18 +79,16 @@ public class GameWindow extends JFrame {
 		logOut = new JButton("logout");
 		 customP.add(createCustom);
 		this.getContentPane().add(mainPanel);
-		createLevelsButton(levelsPanel,levelMap,fixedLevelNumbers,solutionsFile,false);
+		contr.createMenu(levelsPanel,levelMap,fixedLevelNumbers,solutionsFile,false);
 		northPanel.add(standardLabel,BorderLayout.NORTH);
 		northPanel.add(levelsPanel,BorderLayout.SOUTH);
 		southPanel.add(customLabel,BorderLayout.NORTH);
 		southPanel.add(customLevelPanel,BorderLayout.SOUTH);
-		//checkPassedLevel(player);
-		//mainPanel.add(levelsPanel,BorderLayout.CENTER);
-		//centralPanel.add(levelsPanel,BorderLayout.NORTH);
+		
 		centralPanel.add(northPanel,BorderLayout.NORTH);
-		//centralPanel.add(customLevelPanel,BorderLayout.SOUTH);
+		
 		centralPanel.add(southPanel,BorderLayout.SOUTH);
-		//centralPanel.add(customLabel,BorderLayout.SOUTH);
+		
 		userPanel.add(usernameLbl);
 		userPanel.add(userBestScore);
 		userPanel.add(tutorial);
@@ -96,7 +103,7 @@ public class GameWindow extends JFrame {
 					
 				}
 		});
-		createCustom.addActionListener(new ActionListener() {
+		/*createCustom.addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -105,7 +112,8 @@ public class GameWindow extends JFrame {
 				StartCustomLevel();
 				
 			}
-		});
+		});*/
+		createCustom.addActionListener(contr.customLevelListener());
 		logOut.addActionListener(new ActionListener() {
 			
 			@Override
@@ -124,9 +132,12 @@ public class GameWindow extends JFrame {
 			}
 		});
 		this.getContentPane().add(mainPanel);
-		//this.setVisible(true);
-		EnableWindow();
-	}
+		this.setEnabled(true);
+		this.setVisible(true);
+		PlumberControllerImpl.centreWindow(this);
+		contr.createMenu(customLevelPanel, customLevelMap,customLevelNumbers,customSolutionsFile,true);
+		//EnableWindow();
+	}/*
 	private void createLevelsButton(JPanel inputPanel,Map<JButton,Integer> inputMap,List<Integer> inputLevelList,File inputFile,boolean isCustom){
 		int i = 1;
 		if(!isCustom){
@@ -164,22 +175,23 @@ public class GameWindow extends JFrame {
 			
 		
 		
-	}
-	void checkPassedLevel(final PlayerImpl pl){
+	}*/
+	/*
+	void checkPassedLevel(final Player p12){
 		//for(Map.Entry<Pair<JButton,Integer>, Pair<Integer,Integer>> entry : levelMap.entrySet()){
 		for(Map.Entry<JButton,Integer> entry : levelMap.entrySet()){
-			if(entry.getValue() > pl.getLevel()){
+			if(entry.getValue() > p12.getLevel()){
 				entry.getKey().setEnabled(false);
 			}else{
 				entry.getKey().setEnabled(true);
 			}
 			
 		}
-	}
+	}*/
 	void BlockWindow(){
 		this.setEnabled(false);
 	}
-	public void EnableWindow(){
+	/*public void EnableWindow(){
 		this.setEnabled(true);
 		this.setVisible(true);
 		PlumberControllerImpl.centreWindow(this);
@@ -190,25 +202,25 @@ public class GameWindow extends JFrame {
 		SwingUtilities.updateComponentTreeUI(this);
 			
 		
-	}
+	}*/
 	public void closeWindow(){
 		this.dispose();
 		new LogInWindow();
-	}
+	}/*
 	public void StartGameLevel(final int lvl,final boolean custom){
 		new StandardGameLevel(p1, this,lvl,custom);
 	}
 	public void StartCustomLevel(){
 		customCounter++;
 		new CustomGameLevelCreator(this,customCounter);
-	}
+	}*/
 	public void tutorialWindow(){
 		this.setEnabled(false);
 		new TutorialWindow(this);
 	}
 	
 	
-	public List<Integer> readLevels(final File inputFile){
+	/*public List<Integer> readLevels(final File inputFile){
 		List<Integer> tempL = new ArrayList<>();
 		String readedString="";
 		int levelNumber = 0;
@@ -238,7 +250,7 @@ public class GameWindow extends JFrame {
 		}
 		return tempL;
 		
-	}
+	}*/
 	public File getCustomFile(){
 		return this.customSolutionsFile;
 	}
@@ -252,6 +264,15 @@ public class GameWindow extends JFrame {
 			return this.customLevelNumbers.size();
 		}
 		
+	}
+	public void updateCustomPanel(){
+		contr.createMenu(customLevelPanel, customLevelMap,customLevelNumbers,customSolutionsFile,true);
+	}
+	@Override
+	public void update(Observable o, Object arg) {
+		// TODO Auto-generated method stub
+		userBestScore.setText("     Best score:  "+p1.getBestScore());
+		SwingUtilities.updateComponentTreeUI(this);
 	}
 	
 

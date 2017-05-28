@@ -22,6 +22,9 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Observable;
+import java.util.Observer;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -32,7 +35,11 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
 
-public class LogInWindow extends JFrame {
+public class LogInWindow extends JFrame implements Observer {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 2310048579636825382L;
 	File f = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	private JTextField tfUsername;
     private JPasswordField tfPassword;
@@ -42,7 +49,8 @@ public class LogInWindow extends JFrame {
     private JButton btnLogin;
     private JButton btnRegister;
     private int playerScore=0;
-   
+    private Player currentPlayer;
+    private LogInControllerImpl controller;
     
 	
 	public LogInWindow(){
@@ -54,7 +62,7 @@ public class LogInWindow extends JFrame {
 		niubPlumberLogo.setIcon(new ImageIcon("tubi/PlumberLogo.jpeg"));
         GridBagConstraints cs = new GridBagConstraints();
         mainPanel.add(niubPlumberLogo,BorderLayout.NORTH);
-        
+         
        
        
         lbUsername = new JLabel("Username: ");
@@ -97,6 +105,7 @@ public class LogInWindow extends JFrame {
         setResizable(false);
         this.getRootPane().setDefaultButton(btnLogin);
 		this.setVisible(true);
+		controller = LogInControllerImpl.getLICController();
 		PlumberControllerImpl.centreWindow(this);
 		btnLogin.addActionListener(new ActionListener() {
 			
@@ -105,11 +114,15 @@ public class LogInWindow extends JFrame {
 				
 				String inputName=tfUsername.getText(),inputPw=getPassword(tfPassword.getPassword());
 				
+				currentPlayer = new PlayerImpl(inputName, inputPw, 1,playerScore);
 				
-				
-				if(PlumberControllerImpl.getControllerInstance().checkInput(new PlayerImpl(inputName, inputPw, 1,playerScore)))
+				/*if(PlumberControllerImpl.getControllerInstance().checkInput(new PlayerImpl(inputName, inputPw, 1,playerScore)))
 					
-					PlumberControllerImpl.getControllerInstance().readPlayerData(inputName, inputPw, false, f);
+					PlumberControllerImpl.getControllerInstance().readPlayerData(inputName, inputPw, false, f);*/
+				if(controller.check(currentPlayer)==0){
+					
+					LogInControllerImpl.getLICController().readData(currentPlayer, false, f);
+				}
 				
 			}
 		});
@@ -119,9 +132,10 @@ public class LogInWindow extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				String inputName=tfUsername.getText(),inputPw=getPassword(tfPassword.getPassword());
 				// TODO Auto-generated method stub
+				currentPlayer = new PlayerImpl(inputName, inputPw, 1,playerScore);
 				
-				if(PlumberControllerImpl.getControllerInstance().registerPlayerData(new PlayerImpl(inputName, inputPw,1,playerScore))){
-					displayMessage("Utente " + inputName + " registrato con successo");
+				if(controller.check(currentPlayer)==0 && controller.registerPlayerData(currentPlayer,f)==3){
+					//displayMessage("Utente " + inputName + " registrato con successo");
 					btnLogin.setEnabled(true);
 				}
 					
@@ -139,6 +153,43 @@ public class LogInWindow extends JFrame {
 	}
 	public void displayMessage(final String message){
 		JOptionPane.showMessageDialog(this, message);
+	}
+	@Override
+	public void update(Observable o, Object arg) {
+		
+		
+		switch((int)arg){
+		
+		case 0:{
+			displayMessage("Accesso effettuato con successo...Benvenuto: " +currentPlayer.getName());
+			clearInputFields();
+			
+			new GameWindow(currentPlayer);
+			
+			this.dispose();
+			break;
+			
+		}
+		case 1:{
+			displayMessage("Utente già presente con lo stesso nome, cambia username");
+			clearInputFields();
+			break;
+			
+		}
+		case 2:{
+			displayMessage("Utente non presente, registrati prima di fare il login");
+			
+			break;
+		}
+		case 3:{
+				displayMessage("Utente registrato con successo");
+			
+				break;
+		}
+		
+		}
+		
+		
 	}
 	
 	

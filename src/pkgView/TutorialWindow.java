@@ -33,10 +33,7 @@ public class TutorialWindow extends UtilityClass{
 		
 		if(o instanceof GameWindow)
 		    g=(GameWindow) o;
-		//readGameRules();
-		//PlumberControllerImpl.getControllerInstance().readGameRules(super.readString);
 		
-		//this.addWindowListener(w);
 		super.utilityLabel.setText(PlumberControllerImpl.getControllerInstance().readGameRules(super.readString));
 		SwingUtilities.updateComponentTreeUI(this);
 		
@@ -82,31 +79,7 @@ public class TutorialWindow extends UtilityClass{
 		g.setEnabled(true);
 		g.setVisible(true);
 	}
-	/*String readString="<html>";
-	public TutorialWindow(final GameWindow gm){
-		this.setSize(800, 600);
-		JLabel txtTutorial = new JLabel();
-		JPanel southPanel = new JPanel(new FlowLayout());
-		JButton btnClose = new JButton("OK, I got it :)");
-		southPanel.add(btnClose);
-		readGameRules();
-		txtTutorial.setText(readString);
-		JScrollPane scrollPane = new JScrollPane(txtTutorial); 
-		
-		scrollPane.setVerticalScrollBarPolicy(
-                JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-		scrollPane.setPreferredSize(new Dimension(250, 250));
-		ActionListener al = e-> {
-			this.dispose();
-			gm.setEnabled(true);
-			gm.setVisible(true);
-			
-		};
-		btnClose.addActionListener(al);
-		this.getContentPane().add(scrollPane,BorderLayout.CENTER);
-		this.getContentPane().add(southPanel,BorderLayout.SOUTH);
-		this.setVisible(true);
-	}*/
+	
 	
 
 }

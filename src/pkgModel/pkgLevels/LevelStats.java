@@ -26,7 +26,7 @@ import javax.swing.SwingUtilities;
 
 public class LevelStats extends UtilityClass {
 
-	GameLevel gl = PlumberControllerImpl.getControllerInstance().getLevel();
+	GameLevelImpl gl = (GameLevelImpl) PlumberControllerImpl.getControllerInstance().getLevel();
 	String levelToRead = "";
 	String message,title;
 	List<Pair<String,Integer>> levelsStatsList = new ArrayList<>();
@@ -34,8 +34,8 @@ public class LevelStats extends UtilityClass {
 		
 		super(o, "Exit Stats Window");
 		
-		if(o instanceof GameLevel)
-			gl=(GameLevel) o;
+		if(o instanceof GameLevelImpl)
+			gl=(GameLevelImpl) o;
 		if(custom){
 			levelToRead = "C"+level;
 		}else{
@@ -126,7 +126,7 @@ public class LevelStats extends UtilityClass {
 					Pair<String,Integer> p = new Pair<String, Integer>(levelsStatsList.get(foundIndex).getX(), maxScore);
 					tempList.add(p);
 					copied++;
-					super.readString+= j+")  "+p.getX() + " " + p.getY() + "<br>";
+					super.readString+= j+")  "+p.getX() + " " + p.getY() + "<br><br>";
 					j++;
 					levelsStatsList.remove(foundIndex);
 				

@@ -15,6 +15,7 @@ import java.io.IOException;
 import javax.swing.JOptionPane;
 
 import src.pkgModel.pkgLevels.GameLevel;
+import src.pkgModel.pkgLevels.GameLevelImpl;
 import src.pkgModel.pkgLevels.ImageLoader;
 import src.pkgModel.pkgLevels.PlumberModel;
 import src.pkgModel.pkgLevels.PlumberModelImpl;
@@ -28,21 +29,22 @@ public final class PlumberControllerImpl implements PlumberController {
 	private static final PlumberControllerImpl SINGLETON = new PlumberControllerImpl();
 	private LogInWindow lw;
 	private int playerScore = 0;
-	//public PlumberModelImpl pl ;
 	private PlumberModelImpl pl;
+	private GameWindow g = GameWindowControllerImpl.getSingleton().getView();
+	
 	File f = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	private  PlumberControllerImpl() {
 		// TODO Auto-generated constructor stub
-		lw = new LogInWindow();
-		ImageLoader.getLoaderInstance().loadImages();
+		//lw = new LogInWindow();
+		//ImageLoader.getLoaderInstance().loadImages();
 	}
 	public static PlumberControllerImpl getControllerInstance(){
 			return PlumberControllerImpl.SINGLETON;
 	}
 	
 
-	
-	boolean notifyAction(boolean status, boolean alreadyRegistered,final PlayerImpl player){
+	/*@Override
+	public boolean notifyAction(boolean status, boolean alreadyRegistered,final PlayerImpl player){
 		if(status && !alreadyRegistered){
 			
 			lw.displayMessage("Accesso effettuato con successo...Benvenuto: " + player.getName());
@@ -117,13 +119,13 @@ public final class PlumberControllerImpl implements PlumberController {
 		}
 	}
 	@Override
-	public boolean registerPlayerData(PlayerImpl registerPlayer) {
-		if(readPlayerData(registerPlayer.getName(), registerPlayer.getPass(), true,f)){
+	public boolean registerPlayerData(Player currentPlayer) {
+		if(readPlayerData(currentPlayer.getName(), currentPlayer.getPass(), true,f)){
 			//todo se c'è già un utente con lo stesso username
 			try( 	FileWriter fr = new FileWriter(f,true);
 					BufferedWriter bfw = new BufferedWriter(fr)){
 				//bfw.newLine();
-				bfw.write(registerPlayer.getLevel()+ " " +registerPlayer.getName()+" "+registerPlayer.getPass()+" " + 0);
+				bfw.write(currentPlayer.getLevel()+ " " +currentPlayer.getName()+" "+currentPlayer.getPass()+" " + 0);
 				bfw.newLine();
 				
 				lw.clearInputFields();
@@ -138,7 +140,8 @@ public final class PlumberControllerImpl implements PlumberController {
 				return false;
 			}
 			
-	}
+	}*/
+	@Override
 	public String readGameRules(String readString){
 		File gameplay = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "gameplayInfo.txt");
 		String readed="";
@@ -164,21 +167,33 @@ public final class PlumberControllerImpl implements PlumberController {
 				}
 		return readString;
 	}
-	public ActionListener ModelSolutionListener(){
+	@Override
+	public ActionListener modelSolutionListener(){
 		return pl.solutionListener();
 	}
-	public void addModel(PlumberModelImpl model){
-		this.pl = model;
+	@Override
+	public void addModel(PlumberModel model){
+		this.pl = (PlumberModelImpl) model;
 	}
+	@Override
 	public Player setPlayer(Player p){
 		return this.pl.pl=p;
 	}
-	public PlumberModelImpl getModel(){
+	@Override
+	public PlumberModel getModel(){
 		return this.pl;
 	}
+	public GameWindow getView(){
+		return GameWindowControllerImpl.getSingleton().getView();
+	}
+	public void enableView(){
+		GameWindowControllerImpl.getSingleton().enableWindow();
+	}
+	@Override
 	public GameLevel getLevel(){
 		return this.pl.gameLev;
 	}
+	
 	public static void centreWindow(Window frame) {
 	    Dimension dimension = Toolkit.getDefaultToolkit().getScreenSize();
 	    int x = (int) ((dimension.getWidth() - frame.getWidth()) / 2);
