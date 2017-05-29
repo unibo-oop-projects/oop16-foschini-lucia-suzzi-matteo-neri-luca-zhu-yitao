@@ -759,7 +759,7 @@ public class PlumberModelImpl extends  java.util.Observable implements PlumberMo
 
 	@Override
 	public void accessNextLevel(String title, String message) {
-		if(this.curr==gameLev.gm.getMaxLevel(gameLev.isACustomLevel)/*|| isACustomLevel*/){
+		if(this.curr==controller.getGameWindowModel().getMaxLevel(gameLev.isACustomLevel)/*|| isACustomLevel*/){
 			//JOptionPane.showMessageDialog(gameLev, "Hai raggiunto il massimo dei livelli, torna al menù");
 			if(!scoreSaved){
 				currentLevel=this.curr;

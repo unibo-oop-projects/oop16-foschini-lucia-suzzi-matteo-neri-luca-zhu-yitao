@@ -37,6 +37,9 @@ public class GameWindowControllerImpl {
 	public void enableWindow(){
 		model.EnableWindow();
 	}
+	public GameWindowModelImpl getModel(){
+		return this.model;
+	}
 	
 
 }

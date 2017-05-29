@@ -16,6 +16,7 @@ import javax.swing.JOptionPane;
 
 import src.pkgModel.pkgLevels.GameLevel;
 import src.pkgModel.pkgLevels.GameLevelImpl;
+import src.pkgModel.pkgLevels.GameWindowModelImpl;
 import src.pkgModel.pkgLevels.ImageLoader;
 import src.pkgModel.pkgLevels.PlumberModel;
 import src.pkgModel.pkgLevels.PlumberModelImpl;
@@ -30,10 +31,13 @@ public final class PlumberControllerImpl implements PlumberController {
 	private LogInWindow lw;
 	private int playerScore = 0;
 	private PlumberModelImpl pl;
-	private GameWindow g = GameWindowControllerImpl.getSingleton().getView();
-	
+	private GameWindow g;
+	private GameWindowModelImpl gModel ;//= GameWindowControllerImpl.getSingleton().getModel();
+	private GameWindowControllerImpl contr = GameWindowControllerImpl.getSingleton();
 	File f = new File(System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
 	private  PlumberControllerImpl() {
+		g = GameWindowControllerImpl.getSingleton().getView();
+		gModel = GameWindowControllerImpl.getSingleton().getModel();
 		// TODO Auto-generated constructor stub
 		//lw = new LogInWindow();
 		//ImageLoader.getLoaderInstance().loadImages();
@@ -193,7 +197,9 @@ public final class PlumberControllerImpl implements PlumberController {
 	public GameLevel getLevel(){
 		return this.pl.gameLev;
 	}
-	
+	public GameWindowModelImpl getGameWindowModel(){
+		return contr.getModel();
+	}
 	public static void centreWindow(Window frame) {
 	    Dimension dimension = Toolkit.getDefaultToolkit().getScreenSize();
 	    int x = (int) ((dimension.getWidth() - frame.getWidth()) / 2);

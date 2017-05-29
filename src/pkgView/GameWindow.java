@@ -257,14 +257,7 @@ public class GameWindow extends JFrame implements Observer{
 	public File getFixedFile(){
 		return this.solutionsFile;
 	}
-	public int getMaxLevel(boolean custom){
-		if(!custom){
-			return this.fixedLevelNumbers.size();
-		}else{
-			return this.customLevelNumbers.size();
-		}
-		
-	}
+	
 	public void updateCustomPanel(){
 		contr.createMenu(customLevelPanel, customLevelMap,customLevelNumbers,customSolutionsFile,true);
 	}
