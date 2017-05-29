@@ -22,52 +22,108 @@ import javax.swing.JTextArea;
 
 import src.pkgController.PlumberControllerImpl;
 
+/**
+ * Utility class used to set up JScrollPane and frame layout.
+ *
+ */
 public class UtilityClass extends JFrame {
-	
-	protected String readString="<html>";
-	
-	protected JLabel utilityLabel;
-	JScrollPane scrollPane;
-	
-	public UtilityClass(Object o, final String buttonMessage){
-		this.setSize(800, 600);
-		//this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		 utilityLabel = new JLabel();
-		 utilityLabel.setVerticalAlignment(JLabel.TOP);
-		 
-		JPanel southPanel = new JPanel(new FlowLayout());
-		JButton btnClose = new JButton(buttonMessage);
-		southPanel.add(btnClose);
-		//readGameRules();
-		
-		scrollPane = new JScrollPane(utilityLabel); 
-		
-		
-		scrollPane.setVerticalScrollBarPolicy(
-                JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-		WindowListener w = new WindowAdapter() {
-			@Override
-			public void windowClosing(WindowEvent e) {
-				// TODO Auto-generated method stub
-				closeWindow();
-				
-			}
-		};
 
-		this.addWindowListener(w);
-		btnClose.addActionListener(buttonListener());
-		this.getContentPane().add(scrollPane,BorderLayout.CENTER);
-		this.getContentPane().add(southPanel,BorderLayout.SOUTH);
-		PlumberControllerImpl.centreWindow(this);
-		this.setVisible(true);
-	}
-	
-	protected ActionListener buttonListener(){
-		return e-> {};
-	}
-	protected void closeWindow(){
-		
-	}
-	
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -9085241374408742269L;
+
+    private String readString = "<html>"; // string used to show gameRules or
+                                            // levelStats
+
+    private  JLabel utilityLabel;
+    private JScrollPane scrollPane;
+    /**Set the string to the new value.
+     * 
+     * @param value new value to set
+     */
+    public void setReadString(final String value) {
+        this.readString = value;
+    }
+    /**Get the string.
+     * 
+     * @return the readesString
+     */
+    public String getReadedString() {
+        return this.readString;
+    }
+    /**Get the scrollPane.
+     * 
+     * @return the current scroll pane
+     */
+    public JScrollPane getPane() {
+        return this.scrollPane;
+    }
+    /**get the label.
+     * 
+     * @return the label
+     */
+    public JLabel getLabel() {
+        return this.utilityLabel;
+    }
+
+    /**
+     * Constructor of the class.
+     * 
+     * @param o
+     * @param buttonMessage
+     *            text to show on the button
+     */
+    public UtilityClass(final String buttonMessage) {
+        this.setSize(800, 600);
+        this.setJMenuBar(null);
+        utilityLabel = new JLabel();
+        utilityLabel.setVerticalAlignment(JLabel.TOP);
+
+        final JPanel southPanel = new JPanel(new FlowLayout());
+        final JButton btnClose = new JButton(buttonMessage);
+        southPanel.add(btnClose);
+        // readGameRules();
+
+        // set the label inside the scroll panel
+        scrollPane = new JScrollPane(utilityLabel);
+
+        // always show the vertical scroll bar
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+
+        // window lister to set the default behaviour when the user close the
+        // frame
+        final WindowListener w = new WindowAdapter() {
+            @Override
+            public void windowClosing(final WindowEvent e) {
+                // TODO Auto-generated method stub
+                closeWindow();
+
+            }
+        };
+
+        this.addWindowListener(w); // add the window listener to this frame
+        btnClose.addActionListener(buttonListener());
+        this.getContentPane().add(scrollPane, BorderLayout.CENTER);
+        this.getContentPane().add(southPanel, BorderLayout.SOUTH);
+        PlumberControllerImpl.centreWindow(this); // ask the controller method to
+                                                 // center the window
+        this.setVisible(true); // show the frame
+    }
+    /**Method used for obtaining the listener.
+     * 
+     * @return the button behaviour
+     */
+    protected ActionListener buttonListener() {
+        return e -> {
+        };
+    }
+
+    /**Method that closes the window.
+     * 
+     */
+    protected void closeWindow() {
+
+    }
 
 }

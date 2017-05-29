@@ -183,7 +183,9 @@ public class LogInWindow extends JFrame implements Observer {
 		}
 		case 3:{
 				displayMessage("Utente registrato con successo");
-			
+				clearInputFields();
+				new GameWindow(currentPlayer);
+				this.dispose();
 				break;
 		}
 		

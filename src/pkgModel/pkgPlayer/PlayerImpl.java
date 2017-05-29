@@ -1,11 +1,23 @@
 package src.pkgModel.pkgPlayer;
 
+/**
+ * 
+ * Player class that implements the interface
+ *
+ */
 public class PlayerImpl implements Player {
-	private String name;
-	private String pass;
-	private int level;
-	private int bestScore=0;
+	private String name; //username
+	private String pass; //password
+	private int level;   //reached level
+	private int bestScore=0; //best score
 	
+	/**
+	 * Constructor of the class
+	 * @param user username
+	 * @param pw password
+	 * @param lvl reached level
+	 * @param score best score
+	 */
 	public PlayerImpl(final String user, final String pw, final int lvl,final int score){
 		this.name=user;
 		this.pass=pw;
@@ -14,19 +26,19 @@ public class PlayerImpl implements Player {
 	}
 	@Override
 	public String getName() {
-		// TODO Auto-generated method stub
+		
 		return this.name;
 	}
 
 	@Override
 	public String getPass() {
-		// TODO Auto-generated method stub
+		
 		return this.pass;
 	}
 
 	@Override
 	public int getLevel() {
-		// TODO Auto-generated method stub
+		
 		return this.level;
 	}
 	@Override

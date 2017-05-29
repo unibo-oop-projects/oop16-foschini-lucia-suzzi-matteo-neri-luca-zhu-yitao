@@ -37,7 +37,7 @@ public class GameWindowModelImpl extends Observable {
 		this.p=p1;
 	}
 	
-	public void StartGameLevel(final int lvl,final boolean custom){
+	public void startGameLevel(final int lvl,final boolean custom){
 		new StandardGameLevel(p, controller.getView(),lvl,custom);
 		
 	}
@@ -74,18 +74,18 @@ public class GameWindowModelImpl extends Observable {
 		new LogInWindow();
 	}
 	
-	public void StartCustomLevel(){
+	public void startCustomLevel(){
 		customCounter++;
 		new CustomGameLevelCreator(controller.getView(),customCounter);
 	}
 	public void tutorialWindow(){
 		controller.getView().setEnabled(false);
-		new TutorialWindow(this);
+		new TutorialWindow();
 	}
 	public ActionListener customLevelClicked(){
 		return e->{
 			controller.getView().setEnabled(false);
-			StartCustomLevel();
+			startCustomLevel();
 		};
 	}
 	public void createLevelsButton(JPanel inputPanel,Map<JButton,Integer> inputMap,List<Integer> inputLevelList,File inputFile,boolean isCustom){
@@ -114,7 +114,7 @@ public class GameWindowModelImpl extends Observable {
 							controller.getView().setEnabled(false);
 							 final JButton bt1 = (JButton)e.getSource();
 							 
-								StartGameLevel(Integer.parseInt(bt1.getText()),isCustom);
+								startGameLevel(Integer.parseInt(bt1.getText()),isCustom);
 						};
 						bt.addActionListener(al);
 					}
@@ -159,13 +159,13 @@ public class GameWindowModelImpl extends Observable {
 		return tempL;
 		
 	}
-	public void EnableWindow(){
+	public void enableWindow(){
 		checkPassedLevel(p);
 		controller.getView().updateCustomPanel();
 		
 		//PlumberControllerImpl.centreWindow(controller.getView());
-		setChanged();
-		notifyObservers();
+		/*setChanged();
+		notifyObservers();*/
 		controller.getView().setEnabled(true);
 		controller.getView().setVisible(true);
 	

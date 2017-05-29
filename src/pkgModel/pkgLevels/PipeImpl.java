@@ -60,12 +60,7 @@ public class PipeImpl implements Pipe{
 		
 		return this.style;
 	}
-	@Override
-	public ImageIcon getNextImg(int n){
-		
-		
-		return nextTube.getImg();
-	}
+	
 	@Override
 	public ImageIcon getEmptyPipe(){
 		this.style=emptyPipe;

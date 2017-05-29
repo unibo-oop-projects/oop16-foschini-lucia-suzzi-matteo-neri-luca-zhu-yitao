@@ -42,8 +42,6 @@ public class GameWindow extends JFrame implements Observer{
 	private Player p1;
 	private List<Integer> fixedLevelNumbers = new ArrayList<>();
 	private List<Integer> customLevelNumbers = new ArrayList<>();
-	private int customCounter=0;
-	
 	JPanel customP;
 	JPanel customLevelPanel;
 	JLabel userBestScore;
@@ -216,7 +214,7 @@ public class GameWindow extends JFrame implements Observer{
 	}*/
 	public void tutorialWindow(){
 		this.setEnabled(false);
-		new TutorialWindow(this);
+		new TutorialWindow();
 	}
 	
 	

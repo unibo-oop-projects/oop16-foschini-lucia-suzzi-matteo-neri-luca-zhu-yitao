@@ -19,7 +19,7 @@ public class ImageLoader {
 	ImageIcon HO_L1, HO_L2, HO_R1,HO_R2;
 	ImageIcon VE_T1, VE_T2, VE_D1,VE_D2;
 	PipeImpl t0,t1,t2,t3,t4,t5,t6;
-	public static ImageLoader SINGLETON = new ImageLoader();
+	public static final ImageLoader SINGLETON = new ImageLoader();
 	
 	public static ImageLoader getLoaderInstance(){
 		return SINGLETON;
