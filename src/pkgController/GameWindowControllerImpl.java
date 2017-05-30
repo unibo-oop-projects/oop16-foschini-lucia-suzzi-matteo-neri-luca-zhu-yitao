@@ -14,7 +14,7 @@ import src.pkgView.GameWindow;
 /**
  * GameWindow controller class.
  */
-public class GameWindowControllerImpl {
+public class GameWindowControllerImpl implements GameWindowController {
     private GameWindow gw;
     private GameWindowModelImpl model;
     private static final GameWindowControllerImpl SINGLETON = new GameWindowControllerImpl();
@@ -28,78 +28,48 @@ public class GameWindowControllerImpl {
         return SINGLETON;
     }
 
-    /**
-     * Method that adds model&view to the controller.
-     * 
-     * 
-     * @param m
-     *            gameWindow model
-     * @param g
-     *            view
-     */
+    @Override
     public void addItems(final GameWindowModelImpl m, final GameWindow g) {
         this.model = m;
         this.gw = g;
         model.addObserver(gw);
     }
 
-    /**
-     * Method that returns the current view.
-     * 
-     * 
-     * @return the gameWindow view
-     */
+    @Override
     public GameWindow getView() {
         return this.gw;
     }
 
-    /**
-     * Method that obtains the button behaviour.
-     * 
-     * 
-     * @return the action listener of the button
-     */
+    @Override
     public ActionListener customLevelListener() {
         return model.customLevelClicked();
     }
 
-    /**
-     * This method use the model method to build the menu layout.
-     * 
-     * 
-     * @param inputPanel
-     *            panel that contains the buttons
-     * @param inputMap
-     *            map of buttons and values
-     * @param inputLevelList
-     *            buttonList
-     * @param inputFile
-     *            file from which the program reads the levels
-     * @param isCustom
-     *            bool that specify if is creating the customLevel menu
-     */
+    @Override
     public void createMenu(final JPanel inputPanel, final Map<JButton, Integer> inputMap,
             final List<Integer> inputLevelList, final File inputFile, final boolean isCustom) {
         model.createLevelsButton(inputPanel, inputMap, inputLevelList, inputFile, isCustom);
 
     }
 
-    /**
-     * Method that enables the current view.
-     * 
-     */
+    @Override
     public void enableWindow() {
         model.enableWindow();
     }
 
-    /**
-     * Method that returns the current model.
-     * 
-     * 
-     * @return GameWindow model instance
-     */
+    @Override
     public GameWindowModelImpl getModel() {
         return this.model;
+    }
+
+    @Override
+    public void closeWindow() {
+        this.model.closeWindow();
+    }
+
+    @Override
+    public void openTutorialWin() {
+        this.model.tutorialWindow();
     }
 
 }

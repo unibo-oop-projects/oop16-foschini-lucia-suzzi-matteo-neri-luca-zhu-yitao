@@ -11,7 +11,8 @@ import javax.swing.SwingUtilities;
 
 import src.pkgController.PlumberControllerImpl;
 
-/**GUI that shows the gameRules.
+/**
+ * GUI that shows the gameRules.
  * 
  * 
  *
@@ -24,20 +25,22 @@ public class TutorialWindow extends UtilityClass {
     private static final long serialVersionUID = -6871289676120776316L;
     private final GameWindow g;
 
-    /**Class constructor.
+    /**
+     * Class constructor.
      * 
      */
     public TutorialWindow() {
         super("OK, I got it :)");
 
-        
         g = PlumberControllerImpl.getControllerInstance().getView();
         readGameRules();
         super.getLabel().setText(super.getReadedString());
         SwingUtilities.updateComponentTreeUI(this);
 
     }
-    /**Read the game rules from file.
+
+    /**
+     * Read the game rules from file.
      * 
      */
     protected void readGameRules() {

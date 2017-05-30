@@ -153,10 +153,12 @@ public class GameLevelImpl extends JFrame implements GameLevel {
         loadImages();
         if (!isACustomLevel) {
 
-            controller.getModel().readSolutions(gm.getFixedFile());
+            //controller.getModel().readSolutions(gm.getFixedFile());
+            controller.getModel().readSolutions(GameWindowControllerImpl.getSingleton().getModel().getFixedFile());
         } else {
 
-            controller.getModel().readSolutions(gm.getCustomFile());
+            //controller.getModel().readSolutions(gm.getCustomFile());
+            controller.getModel().readSolutions(GameWindowControllerImpl.getSingleton().getModel().getCustomFile());
         }
 
         final int righe = controller.getModel().getLines();
@@ -194,9 +196,9 @@ public class GameLevelImpl extends JFrame implements GameLevel {
         timer.start();
         final GridBagConstraints c = new GridBagConstraints();
         final JButton jb = new JButton();
-        setStartAndFinish(jb, ImageLoader.getLoaderInstance().START, 0, 0, c, gameGrid, updatedWidth, updatedHeight);
+        setStartAndFinish(jb, ImageLoaderImpl.getLoaderInstance().getStartImage(), 0, 0, c, gameGrid, updatedWidth, updatedHeight);
         btn1 = new JButton();
-        setStartAndFinish(btn1, ImageLoader.getLoaderInstance().EMPTY, colonne - 1, righe + 1, c, gameGrid,
+        setStartAndFinish(btn1, ImageLoaderImpl.getLoaderInstance().getEmptyImage(), colonne - 1, righe + 1, c, gameGrid,
                 updatedWidth, updatedHeight);
 
         jb.addActionListener(controller.modelSolutionListener());
@@ -222,7 +224,7 @@ public class GameLevelImpl extends JFrame implements GameLevel {
     public void setStartAndFinish(final JButton button, final ImageIcon img, final int lines, final int columns,
             final GridBagConstraints gbc, final JPanel p, final int newX, final int newY) {
 
-        button.setIcon(ImageLoader.resizeIcon(img, newX, newY));
+        button.setIcon(ImageLoaderImpl.resizeIcon(img, newX, newY));
 
         gbc.fill = GridBagConstraints.HORIZONTAL;
         button.setPreferredSize(new Dimension(newX, newY));
@@ -247,7 +249,7 @@ public class GameLevelImpl extends JFrame implements GameLevel {
     @Override
     public void loadImages() {
 
-        this.allTubes = ImageLoader.getLoaderInstance().allTubes;
+        this.allTubes = ImageLoaderImpl.getLoaderInstance().getAllTubes();
 
     }
 
@@ -293,7 +295,7 @@ public class GameLevelImpl extends JFrame implements GameLevel {
     public Pipe getTube(final String tubeType) {
         // TODO Auto-generated method stub
 
-        return ImageLoader.getLoaderInstance().getTube(tubeType);
+        return ImageLoaderImpl.getLoaderInstance().getTube(tubeType);
     }
 
     /**
@@ -318,7 +320,7 @@ public class GameLevelImpl extends JFrame implements GameLevel {
             // updatedHeight = (int) (j.getHeight()/columns+2)-14;
             // System.out.println(updatedHeight);
 
-            ImageLoader.getLoaderInstance().resizeAllImages(updatedWidth, updatedHeight);
+            ImageLoaderImpl.getLoaderInstance().loadImages(updatedWidth, updatedHeight);
             this.loadImages();
             // System.out.println(newX+" " + newY);
         }

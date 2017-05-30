@@ -422,7 +422,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
      */
     public void setLevelStartConfig(final int index, final JButton btnToset, final GridBagConstraints gb,
             final JPanel p, final int setX, final int setY, final int newX, final int newY) {
-        final ImageIcon i = ImageLoader.resizeIcon(gameLev.getAllTubes().get(index).getEmptyPipe(), newX, newY);
+        final ImageIcon i = ImageLoaderImpl.resizeIcon(gameLev.getAllTubes().get(index).getEmptyPipe(), newX, newY);
         // btnToset.setIcon(gameLev.allTubes.get(index).getEmptyPipe());
         btnToset.setIcon(i);
         test.put(btnToset, gameLev.getAllTubes().get(index));
@@ -534,7 +534,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                     if ((nextLine == righe && nextColumn == colonne - 1)) {
 
                         if (!isACustomLevel) {
-                            gameLev.getFinish().setIcon(ImageLoader.getLoaderInstance().FINISH);
+                            gameLev.getFinish().setIcon(ImageLoaderImpl.getLoaderInstance().getFinishImage());
                             while (contDefaultTube < testRead.size()) {
                                 contDefaultTube++;
                                 nMosse++;
@@ -546,7 +546,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                                     "Congratulazioni hai vinto, puoi passare oltre......Punteggio: "
                                             + this.currentLevelScore);
                         } else {
-                            customG.getFinish().setIcon(ImageLoader.getLoaderInstance().FINISH);
+                            customG.getFinish().setIcon(ImageLoaderImpl.getLoaderInstance().getFinishImage());
                             JOptionPane.showMessageDialog(gameLev, "Livello completato, puoi salvare");
                             customG.getSaveButt().setEnabled(true);
 
@@ -682,7 +682,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
                 final Pipe t = test.get(bt);
                 // PipeImpl next = (PipeImpl) t.getNextTube();
-                final PipeImpl next = (PipeImpl) ImageLoader.getLoaderInstance().getTube(t.getType()).getNextTube();
+                final PipeImpl next = (PipeImpl) ImageLoaderImpl.getLoaderInstance().getTube(t.getType()).getNextTube();
                 if (!pressedButtons.contains(bt)) {
                     pressedButtons.add(bt);
                     contDefaultTube++;

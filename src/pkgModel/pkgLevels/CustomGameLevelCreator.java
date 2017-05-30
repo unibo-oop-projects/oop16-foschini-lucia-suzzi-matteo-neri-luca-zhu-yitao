@@ -214,15 +214,15 @@ public class CustomGameLevelCreator extends GameLevelImpl {
             newX = (int) (this.getWidth() / (righe + 2));
             newY = (int) (this.getHeight() / colonne + 2) - 20;
 
-            ImageLoader.getLoaderInstance().resizeAllImages(newX, newY);
+            ImageLoaderImpl.getLoaderInstance().loadImages(newX, newY);
             this.loadImages();
             System.out.println(newX + " " + newY);
         }
 
         contatore++;
-        super.setStartAndFinish(jb1, ImageLoader.getLoaderInstance().START, 0, 0, c, gamePanel, newX, newY);
+        super.setStartAndFinish(jb1, ImageLoaderImpl.getLoaderInstance().getStartImage(), 0, 0, c, gamePanel, newX, newY);
         c.fill = GridBagConstraints.REMAINDER;
-        super.setStartAndFinish(btnFinish, ImageLoader.getLoaderInstance().EMPTY, columns - 1, lines + 1, c, gamePanel,
+        super.setStartAndFinish(btnFinish, ImageLoaderImpl.getLoaderInstance().getEmptyImage(), columns - 1, lines + 1, c, gamePanel,
                 newX, newY);
 
         gamePanel.setVisible(true);

@@ -1,25 +1,16 @@
 package src.pkgView;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-
 import src.pkgController.PlumberControllerImpl;
 
 /**
@@ -112,7 +103,7 @@ public class UtilityClass extends JFrame {
     }
     /**Method used for obtaining the listener.
      * 
-     * @return the button behaviour
+     * @return the button behavior
      */
     protected ActionListener buttonListener() {
         return e -> {

@@ -1,22 +1,28 @@
 package src.pkgView;
-import src.pkgController.*;
-import src.pkgModel.pkgLevels.LogInModelImpl;
-public class Main {
 
-	public static void main(String[] args) {
-		
-		
-		
-		
-		LogInControllerImpl c = LogInControllerImpl.getLICController();
-		LogInModelImpl model = new LogInModelImpl();
-		LogInWindow lw = new LogInWindow();
-		
-		c.addModel(model);
-		c.addView(lw);
-		model.addObserver(lw);
-		
-	}
+import src.pkgController.LogInControllerImpl;
+import src.pkgModel.pkgLevels.LogInModelImpl;
+/**Main class, launches the program.
+ * 
+ * 
+ *
+ */
+
+public class Main {
+    /**Main method.
+     * 
+     * @param args parameters passed
+     */
+    public static void main(final String[] args) {
+
+        final LogInControllerImpl c = LogInControllerImpl.getLICController();
+        final LogInModelImpl model = new LogInModelImpl();
+        final LogInWindow lw = new LogInWindow();
+
+        c.addModel(model);
+        c.addView(lw);
+        model.addObserver(lw);
+
+    }
 
 }
-
