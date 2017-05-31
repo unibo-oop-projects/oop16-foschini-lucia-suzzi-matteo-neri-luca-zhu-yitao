@@ -1,7 +1,5 @@
 package pkgmodel.pkglevels;
 
-import pkgcontroller.PlumberControllerImpl;
-
 import pkgview.GameWindow;
 
 import java.awt.BorderLayout;
@@ -27,6 +25,8 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+
+import pkgcontroller.PlumberControllerImpl;
 
 /**
  * Class that realizes the level creation.

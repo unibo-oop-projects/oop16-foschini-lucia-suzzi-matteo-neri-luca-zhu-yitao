@@ -1,9 +1,5 @@
 package pkgmodel.pkglevels;
 
-import pkgcontroller.GameWindowControllerImpl;
-import pkgcontroller.PlumberControllerImpl;
-import pkgmodel.pkgplayer.Player;
-import pkgmodel.pkgplayer.PlayerImpl;
 import pkgview.*;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -29,6 +25,11 @@ import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
+
+import pkgcontroller.GameWindowControllerImpl;
+import pkgcontroller.PlumberControllerImpl;
+import pkgmodel.pkgplayer.Player;
+import pkgmodel.pkgplayer.PlayerImpl;
 
 /**
  * Class that build a normal level.

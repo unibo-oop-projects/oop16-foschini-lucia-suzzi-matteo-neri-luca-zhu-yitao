@@ -1,6 +1,5 @@
 package pkgmodel.pkglevels;
 
-import pkgcontroller.PlumberControllerImpl;
 import pkgview.UtilityClass;
 
 import java.awt.event.ActionListener;
@@ -14,6 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.SwingUtilities;
+
+import pkgcontroller.PlumberControllerImpl;
 
 /**
  * Window that shows the current level statistics.

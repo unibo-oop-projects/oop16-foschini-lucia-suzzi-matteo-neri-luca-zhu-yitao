@@ -1,9 +1,10 @@
 package pkgmodel.pkglevels;
 
-import pkgmodel.pkgplayer.Player;
 import pkgview.GameWindow;
 
 import java.util.Arrays;
+
+import pkgmodel.pkgplayer.Player;
 
 /**
  * Standard game level, this class extends the GameLevelImpl.

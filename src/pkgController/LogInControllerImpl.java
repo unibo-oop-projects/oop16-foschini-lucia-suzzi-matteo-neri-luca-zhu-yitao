@@ -2,7 +2,6 @@ package pkgcontroller;
 
 import java.io.File;
 
-
 import pkgmodel.pkglevels.ImageLoaderImpl;
 import pkgmodel.pkglevels.LogInModelImpl;
 import pkgmodel.pkgplayer.Player;

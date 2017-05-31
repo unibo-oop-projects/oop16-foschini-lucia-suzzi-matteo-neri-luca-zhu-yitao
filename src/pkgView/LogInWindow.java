@@ -1,12 +1,5 @@
 package pkgview;
 
-import pkgcontroller.PlumberControllerImpl;
-
-import pkgmodel.pkgplayer.PlayerImpl;
-import pkgmodel.pkglevels.ImageLoaderImpl;
-import pkgmodel.pkgplayer.Player;
-import pkgcontroller.LogInControllerImpl;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridBagConstraints;
@@ -32,6 +25,12 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
 import javax.swing.text.DefaultEditorKit.CopyAction;
+
+import pkgcontroller.LogInControllerImpl;
+import pkgcontroller.PlumberControllerImpl;
+import pkgmodel.pkglevels.ImageLoaderImpl;
+import pkgmodel.pkgplayer.Player;
+import pkgmodel.pkgplayer.PlayerImpl;
 
 /**
  * Login window, implements observer so it can be notified.

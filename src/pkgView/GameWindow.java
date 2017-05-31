@@ -1,11 +1,5 @@
 package pkgview;
 
-import pkgmodel.pkgplayer.Player;
-
-import pkgcontroller.PlumberControllerImpl;
-import pkgmodel.pkglevels.GameWindowModelImpl;
-import pkgmodel.pkglevels.ImageLoaderImpl;
-
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -21,12 +15,17 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+
+import pkgcontroller.GameWindowControllerImpl;
+import pkgcontroller.PlumberControllerImpl;
+import pkgmodel.pkglevels.GameWindowModelImpl;
+import pkgmodel.pkglevels.ImageLoaderImpl;
+import pkgmodel.pkgplayer.Player;
+
 import javax.swing.JButton;
 import java.util.Map;
 import java.util.Observable;
 import java.util.Observer;
-
-import pkgcontroller.GameWindowControllerImpl;
 
 /**
  * GameWindow View, implements Observer so it can be notified by the model.
