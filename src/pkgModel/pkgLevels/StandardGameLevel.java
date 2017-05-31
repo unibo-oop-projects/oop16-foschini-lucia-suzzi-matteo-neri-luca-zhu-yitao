@@ -1,6 +1,4 @@
-package src.pkgModel.pkgLevels;
-import src.pkgModel.pkgPlayer.*;
-import src.pkgView.*;
+package src.pkgmodel.pkglevels;
 import java.util.Arrays;
 
 import javax.swing.JPanel;

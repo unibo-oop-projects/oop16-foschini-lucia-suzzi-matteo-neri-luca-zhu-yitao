@@ -1,4 +1,4 @@
-package src.pkgController;
+package src.pkgcontroller;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -45,7 +45,7 @@ public final class PlumberControllerImpl implements PlumberController {
 			return true;
 		}else if(status && alreadyRegistered){
 			
-			lw.displayMessage("username: " + player.getName() + " gi� presente");
+			lw.displayMessage("username: " + player.getName() + " gi锟� presente");
 			lw.clearInputFields();
 			return false;
 		}else if(!status && !alreadyRegistered){
@@ -110,7 +110,7 @@ public final class PlumberControllerImpl implements PlumberController {
 	@Override
 	public boolean registerPlayerData(PlayerImpl registerPlayer) {
 		if(readPlayerData(registerPlayer.getName(), registerPlayer.getPass(), true,f)){
-			//todo se c'� gi� un utente con lo stesso username
+			//todo se c'锟� gi锟� un utente con lo stesso username
 			try( 	FileWriter fr = new FileWriter(f,true);
 					BufferedWriter bfw = new BufferedWriter(fr)){
 				//bfw.newLine();

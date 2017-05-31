@@ -1,9 +1,4 @@
-package src.pkgModel.pkgLevels;
-import src.pkgController.PlumberControllerImpl;
-import src.pkgModel.pkgPlayer.*;
-import src.pkgView.*;
-
-import java.awt.Dimension;
+package src.pkgmodel.pkglevels;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
 import java.io.File;
@@ -11,13 +6,13 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-import javax.swing.JLabel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
+
+import src.pkgcontroller.PlumberControllerImpl;
+import src.pkgmodel.pkgPlayer.*;
+import src.pkgview.*;
 
 
 

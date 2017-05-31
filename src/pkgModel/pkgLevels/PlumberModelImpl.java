@@ -1,4 +1,4 @@
-package src.pkgModel.pkgLevels;
+package src.pkgmodel.pkglevels;
 
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
@@ -23,8 +23,8 @@ import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.Timer;
 
-import src.pkgModel.pkgPlayer.PlayerImpl;
-import src.pkgView.GameWindow;
+import src.pkgmodel.pkgplayer.PlayerImpl;
+import src.pkgview.GameWindow;
 
 public class PlumberModelImpl implements PlumberModel {
 	private static final long serialVersionUID = 1L;
@@ -712,7 +712,7 @@ public class PlumberModelImpl implements PlumberModel {
 	@Override
 	public void accessNextLevel(String title, String message) {
 		if(this.curr==gameLev.gm.getMaxLevel(gameLev.isACustomLevel)/*|| isACustomLevel*/){
-			JOptionPane.showMessageDialog(gameLev, "Hai raggiunto il massimo dei livelli, torna al menù");
+			JOptionPane.showMessageDialog(gameLev, "Hai raggiunto il massimo dei livelli, torna al menï¿½");
 			
 				//checkIncreaseLevel(pl);
 			if(!scoreSaved){
@@ -791,6 +791,16 @@ joptionResult=JOptionPane.showOptionDialog(gameLev, message, title, JOptionPane.
 		}
 		
 		}
+		
+	}
+	@Override
+	public void checkIncreaseLevel(src.pkgmodel.pkglevels.PlayerImpl p) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void checkIncreaseLevel(src.pkgmodel.pkglevels.PlayerImpl p) {
+		// TODO Auto-generated method stub
 		
 	}
 

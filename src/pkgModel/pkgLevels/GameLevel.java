@@ -1,7 +1,6 @@
-package src.pkgModel.pkgLevels;
-import src.pkgController.PlumberControllerImpl;
-import src.pkgModel.pkgPlayer.*;
-import src.pkgView.*;
+package src.pkgmodel.pkglevels;
+import src.pkgmodel.pkgplayer.*;
+import src.pkgview.*;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
