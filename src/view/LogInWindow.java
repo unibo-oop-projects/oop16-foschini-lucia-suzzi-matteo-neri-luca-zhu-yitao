@@ -4,17 +4,8 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.CopyOption;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
-import java.util.Observable;
-import java.util.Observer;
-
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -24,8 +15,6 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
-import javax.swing.text.DefaultEditorKit.CopyAction;
-
 import controller.LogInControllerImpl;
 import controller.PlumberControllerImpl;
 import model.pkglevels.ImageLoaderImpl;
@@ -38,16 +27,12 @@ import model.pkgplayer.PlayerImpl;
  * 
  *
  */
-public class LogInWindow extends JFrame /*implements Observer*/ {
+public class LogInWindow extends JFrame {
     /**
      * 
      */
     private static final long serialVersionUID = 2310048579636825382L;
 
-   
-
-    // private final File f = new
-    // File(this.getClass().getClassLoader().getResource("logInFile.txt").getFile());
     private final JTextField tfUsername;
     private final JPasswordField tfPassword;
     private final JLabel niubPlumberLogo = new JLabel();
@@ -56,9 +41,8 @@ public class LogInWindow extends JFrame /*implements Observer*/ {
 
     private final int playerScore = 0;
     private Player currP;
-    private Player p;
+
     private final LogInControllerImpl controller;
-   
 
     /**
      * Class constructor.
@@ -121,12 +105,12 @@ public class LogInWindow extends JFrame /*implements Observer*/ {
             public void actionPerformed(final ActionEvent e) {
 
                 obtainInputs();
-                p= currP;
+
                 if (controller.check(currP) == 0) {
 
                     update(LogInControllerImpl.getLICController().readData(currP, false,
                             ImageLoaderImpl.getLoaderInstance().getLoginFile()));
-                    
+
                 }
 
             }
@@ -135,22 +119,26 @@ public class LogInWindow extends JFrame /*implements Observer*/ {
 
             @Override
             public void actionPerformed(final ActionEvent e) {
-               obtainInputs();
+                obtainInputs();
 
                 if (controller.check(currP) == 0 && controller.registerPlayerData(currP,
                         ImageLoaderImpl.getLoaderInstance().getLoginFile()) == 3) {
-                        update(3);
+                    update(3);
                     btnLogin.setEnabled(true);
+                } else {
+                    update(1);
                 }
 
             }
         });
     }
-    private void obtainInputs(){
+
+    private void obtainInputs() {
         final String inputName = tfUsername.getText(), inputPw = getPassword(tfPassword.getPassword());
 
         this.currP = new PlayerImpl(inputName, inputPw, 1, playerScore);
     }
+
     /**
      * Method used to retrieve the user password.
      * 
@@ -182,14 +170,19 @@ public class LogInWindow extends JFrame /*implements Observer*/ {
         JOptionPane.showMessageDialog(this, message);
     }
 
-   
-    public void update(int input) {
+    /**
+     * Method used to update the GUI.
+     * 
+     * @param input
+     *            chooser value
+     */
+    public void update(final int input) {
 
-        switch ( input) {
+        switch (input) {
 
         case 0: {
-            
-            displayMessage("Accesso effettuato con successo...Benvenuto: "+currP.getName());
+
+            displayMessage("Accesso effettuato con successo...Benvenuto: " + currP.getName());
             clearInputFields();
 
             new GameWindow(currP);
@@ -213,7 +206,7 @@ public class LogInWindow extends JFrame /*implements Observer*/ {
             displayMessage("Utente registrato con successo");
             clearInputFields();
             new GameWindow(currP);
-           this.dispose();
+            this.dispose();
             break;
         }
         default:

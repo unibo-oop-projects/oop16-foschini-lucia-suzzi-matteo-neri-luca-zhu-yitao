@@ -419,7 +419,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
             }
 
         } catch (final IOException e) {
-            
+
             e.printStackTrace();
         }
         foundLevel = false;
@@ -514,8 +514,8 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
     @Override
     public ActionListener solutionListener() {
-        
-        return (s) -> {
+
+        ActionListener a = (s) -> {
             if (!isACustomLevel && !(gameLev instanceof CustomGameLevelCreator)) {
                 gameLev.getTimer().stop();
             }
@@ -587,7 +587,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                                             + this.currentLevelScore);
                         } else {
                             customG.getFinish().setIcon(ImageLoaderImpl.getLoaderInstance().getFinishImage());
-                            JOptionPane.showMessageDialog(gameLev, "Livello completato, puoi salvare");
+
                             customG.getSaveButt().setEnabled(true);
 
                         }
@@ -627,6 +627,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
             correctT = true;
 
         };
+        return a;
 
     }
 
@@ -780,6 +781,9 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
     @Override
     public void accessNextLevel(final String title, final String message) {
+        if (isACustomLevel) {
+
+        }
         // last level reached, can't progress
         if (this.levelBeforeUpdate == controller.getGameWindowModel().getMaxLevel(gameLev.isCustom()) - 1
                 && this.curr == controller.getGameWindowModel().getMaxLevel(gameLev.isCustom())) {
@@ -791,7 +795,8 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 saveLevelsScores();
             }
             // the view shows the message and returns the selected option
-            joptionResult = gameLev.getJOptionResult(title, "Hai raggiunto il massimo dei livelli, torna al menù. Punteggio livello:"+currentLevelScore,
+            joptionResult = gameLev.getJOptionResult(title,
+                    "Hai raggiunto il massimo dei livelli, torna al menù. Punteggio livello:" + currentLevelScore,
                     new String[] { "Quit to menu", "Show Level Stats" });
 
             switch (joptionResult) {

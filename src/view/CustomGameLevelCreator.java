@@ -60,7 +60,7 @@ public class CustomGameLevelCreator extends GameLevelImpl {
     
 
     /**
-     * Returns the customMap used for the save fase.
+     * Returns the customMap used for the save phase.
      * 
      * @return custom map
      */
@@ -145,11 +145,13 @@ public class CustomGameLevelCreator extends GameLevelImpl {
                 righe = Integer.parseInt(txtRows.getText());
                 colonne = Integer.parseInt(txtColumns.getText());
                 instantiateModel();
-
+               /* submitChoise.setEnabled(false);
+                txtRows.setFocusable(false);
+                txtColumns.setFocusable(false);*/
                 txtRows.setText("Insert rows");
                 txtColumns.setText("Insert columns");
                 createLayout(righe, colonne);
-
+                
                 testRun.setEnabled(true);
 
             }
@@ -177,6 +179,7 @@ public class CustomGameLevelCreator extends GameLevelImpl {
     private void instantiateModel() {
 
         controller.addModel(new PlumberModelImpl(this, counter, righe, colonne));
+        
         testRun.addActionListener(controller.getModel().solutionListener());
     }
 

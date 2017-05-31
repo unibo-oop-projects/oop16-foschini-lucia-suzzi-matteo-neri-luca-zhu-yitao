@@ -42,7 +42,7 @@ public final class ImageLoaderImpl implements ImageLoader {
     private ImageLoaderImpl() {
 
         newPath = System.getProperty("user.home") + System.getProperty("file.separator") + ".PlumberSupportFolder";
-        String cmd="attrib +h "+newPath;
+        String cmd = "attrib +h " + newPath;
         newSolutionDest = new File(
                 ImageLoaderImpl.getNewPath() + System.getProperty("file.separator") + "plumberSolutionsFile.txt");
 
@@ -65,10 +65,9 @@ public final class ImageLoaderImpl implements ImageLoader {
         b = (new File(ImageLoaderImpl.getNewPath())).mkdir(); // create new
                                                               // directory in
                                                               // user desktop
-                                                                // folder
-          
-        
-        //make the created directory hidden                
+                                                              // folder
+
+        // make the created directory hidden
         try {
             Runtime.getRuntime().exec(cmd);
         } catch (IOException e1) {
@@ -80,18 +79,16 @@ public final class ImageLoaderImpl implements ImageLoader {
 
         /* file creation in the new folder */
         try {
-            //b = newLogInDest.createNewFile();
+            // b = newLogInDest.createNewFile();
             b = newScoreDest.createNewFile();
             b = newCustomDest.createNewFile();
         } catch (IOException e) {
 
             e.printStackTrace();
         }
-        readAndSave("login.txt",newLogInDest);
+        readAndSave("login.txt", newLogInDest);
         readAndSave("plumberSolutions.txt", newSolutionDest);
-        // copyFiles(solutionsFile, newSolutionDest);// copy the solution folder
-        // to
-        // the new folder
+        // readAndSave("customSolutions.txt", newCustomDest);
 
     }
 
@@ -325,15 +322,15 @@ public final class ImageLoaderImpl implements ImageLoader {
         return this.EMPTY;
     }
 
-    /*private void copyFiles(final File source, final File dest) {
-        try {
-            Files.copy(source.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e1) {
-
-            e1.printStackTrace();
-        }
-
-    }*/
+    /*
+     * private void copyFiles(final File source, final File dest) { try {
+     * Files.copy(source.toPath(), dest.toPath(),
+     * StandardCopyOption.REPLACE_EXISTING); } catch (IOException e1) {
+     * 
+     * e1.printStackTrace(); }
+     * 
+     * }
+     */
 
     @Override
     public File getFixedFile() {
@@ -359,7 +356,7 @@ public final class ImageLoaderImpl implements ImageLoader {
         return newScoreDest;
     }
 
-    private void readAndSave(String name,File f) {
+    private void readAndSave(String name, File f) {
         String s = "";
         try (BufferedReader bfw = new BufferedReader(
                 new InputStreamReader(this.getClass().getClassLoader().getResourceAsStream(name)))) {
