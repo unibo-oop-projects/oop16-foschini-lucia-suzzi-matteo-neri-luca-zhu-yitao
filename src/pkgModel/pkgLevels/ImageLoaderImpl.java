@@ -1,8 +1,12 @@
 package pkgmodel.pkglevels;
 
 import java.awt.Image;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
@@ -75,9 +79,10 @@ public final class ImageLoaderImpl implements ImageLoader {
 
             e.printStackTrace();
         }
-
-        copyFiles(solutionsFile, newSolutionDest);// copy the solution folder to
-                                                  // the new folder
+        readAndSave();
+        // copyFiles(solutionsFile, newSolutionDest);// copy the solution folder
+        // to
+        // the new folder
 
     }
 
@@ -343,6 +348,23 @@ public final class ImageLoaderImpl implements ImageLoader {
     public File getScoreFile() {
 
         return newScoreDest;
+    }
+
+    private void readAndSave() {
+        String s = "";
+        try (BufferedReader bfw = new BufferedReader(
+                new InputStreamReader(this.getClass().getClassLoader().getResourceAsStream("plumberSolutions.txt")))) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(newSolutionDest))) {
+                while ((s = bfw.readLine()) != null) {
+                    writer.write(s);
+                    writer.newLine();
+                }
+
+            }
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
 }
