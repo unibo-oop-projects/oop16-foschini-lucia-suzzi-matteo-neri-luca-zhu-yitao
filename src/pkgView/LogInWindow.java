@@ -1,7 +1,6 @@
-package src.pkgView;
-import src.pkgController.PlumberControllerImpl;
-import src.pkgModel.pkgPlayer.*;
-import src.pkgController.*;
+package src.pkgview;
+import src.controller.*;
+import src.pkgmodel.pkgplayer.*;
 
 import java.awt.BorderLayout;
 import java.awt.Color;

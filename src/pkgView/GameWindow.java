@@ -1,8 +1,4 @@
-package src.pkgView;
-import src.pkgModel.pkgPlayer.*;
-import src.pkgController.PlumberControllerImpl;
-import src.pkgModel.pkgLevels.*;
-
+package src.pkgview;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -15,14 +11,17 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-import javax.swing.JButton;
-import java.util.Map;
-import src.pkgController.*;
+
+import src.controller.*;
+import src.pkgmodel.pkglevels.*;
+import src.pkgmodel.pkgplayer.*;
 
 public class GameWindow extends JFrame {
 	/**

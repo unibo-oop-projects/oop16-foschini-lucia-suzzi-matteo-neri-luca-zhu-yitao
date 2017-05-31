@@ -1,5 +1,5 @@
 package src.pkgmodel.pkglevels;
-import src.pkgcontroller.PlumberControllerImpl;
+import src.controller.PlumberControllerImpl;
 import src.pkgmodel.pkgPlayer.*;
 import src.pkgview.*;
 

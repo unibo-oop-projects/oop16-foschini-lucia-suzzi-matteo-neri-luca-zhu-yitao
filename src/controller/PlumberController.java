@@ -1,4 +1,4 @@
-package src.pkgController;
+package src.controller;
 
 import java.io.File;
 

@@ -10,7 +10,7 @@ import java.util.List;
 
 import javax.swing.SwingUtilities;
 
-import src.pkgcontroller.PlumberControllerImpl;
+import src.controller.PlumberControllerImpl;
 import src.pkgmodel.pkgPlayer.*;
 import src.pkgview.*;
 

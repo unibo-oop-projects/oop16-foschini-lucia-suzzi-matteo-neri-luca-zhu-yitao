@@ -803,5 +803,10 @@ joptionResult=JOptionPane.showOptionDialog(gameLev, message, title, JOptionPane.
 		// TODO Auto-generated method stub
 		
 	}
+	@Override
+	public void checkIncreaseLevel(src.pkgmodel.pkglevels.PlayerImpl p) {
+		// TODO Auto-generated method stub
+		
+	}
 
 }
