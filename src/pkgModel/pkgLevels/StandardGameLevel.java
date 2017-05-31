@@ -1,7 +1,7 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
-import src.pkgModel.pkgPlayer.Player;
-import src.pkgView.GameWindow;
+import pkgmodel.pkgplayer.Player;
+import pkgview.GameWindow;
 
 import java.util.Arrays;
 
@@ -17,7 +17,6 @@ public class StandardGameLevel extends GameLevelImpl {
      */
     private static final long serialVersionUID = 1L;
 
-    // JPanel gameGrid = new JPanel();
     /**
      * Constructor.
      * 
@@ -38,10 +37,9 @@ public class StandardGameLevel extends GameLevelImpl {
     @Override
     public void loadImages() {
         super.loadImages();
-       final Pipe t5 = super.getTube("SV");
+        final Pipe t5 = super.getTube("SV");
         final Pipe t6 = super.getTube("SO");
-        super.getTube("CD").addPipes(super.getTube("CL"));
-        // super.t4.addTubes(super.t1);
+        super.getTube("CD").addPipes(super.getTube("CL")); //calls the superclass method to obtain teh pipe
         t5.addPipes(t6);
         t6.addPipes(t5);
         super.getAllTubes().addAll(Arrays.asList(t5, t6));

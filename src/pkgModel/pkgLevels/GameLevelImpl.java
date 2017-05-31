@@ -1,10 +1,10 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
-import src.pkgController.GameWindowControllerImpl;
-import src.pkgController.PlumberControllerImpl;
-import src.pkgModel.pkgPlayer.Player;
-import src.pkgModel.pkgPlayer.PlayerImpl;
-import src.pkgView.*;
+import pkgcontroller.GameWindowControllerImpl;
+import pkgcontroller.PlumberControllerImpl;
+import pkgmodel.pkgplayer.Player;
+import pkgmodel.pkgplayer.PlayerImpl;
+import pkgview.*;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -24,6 +24,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.SwingUtilities;
@@ -40,7 +41,9 @@ public class GameLevelImpl extends JFrame implements GameLevel {
     private boolean isACustomLevel = false;
     private int updatedWidth = 67, updatedHeight = 64;
     private JButton btn1;
-    private Timer timer;
+    private Timer timer = null;
+    private int righe, colonne;
+    private JPanel gameGrid;
 
     private final PlumberControllerImpl controller = PlumberControllerImpl.getControllerInstance();
 
@@ -153,27 +156,27 @@ public class GameLevelImpl extends JFrame implements GameLevel {
         loadImages();
         if (!isACustomLevel) {
 
-            //controller.getModel().readSolutions(gm.getFixedFile());
-            controller.getModel().readSolutions(GameWindowControllerImpl.getSingleton().getModel().getFixedFile());
+            
+            controller.readSolutionsFromFile(ImageLoaderImpl.getLoaderInstance().getFixedFile());
         } else {
 
-            //controller.getModel().readSolutions(gm.getCustomFile());
-            controller.getModel().readSolutions(GameWindowControllerImpl.getSingleton().getModel().getCustomFile());
+            
+            controller.readSolutionsFromFile(ImageLoaderImpl.getLoaderInstance().getCustomFIle());
         }
 
-        final int righe = controller.getModel().getLines();
+        righe = controller.getLines();
 
-        final int colonne = controller.getModel().getColumns();
+        colonne = controller.getColumns();
 
         adaptWindowSize(righe, colonne);
 
-       final  JPanel mainPanel = new JPanel(new BorderLayout());
+        final JPanel mainPanel = new JPanel(new BorderLayout());
 
-        final JPanel gameGrid = new JPanel(new GridBagLayout());
+        gameGrid = new JPanel(new GridBagLayout());
         final JPanel north = new JPanel(new BorderLayout());
         final JPanel south = new JPanel(new BorderLayout());
         final JPanel labelPanel = new JPanel(new FlowLayout());
-         lblContMosse = new JLabel();
+        lblContMosse = new JLabel();
         final JLabel lblMosse = new JLabel("N° mosse eseguite: ");
         progress = new JProgressBar();
         progress.setStringPainted(true);
@@ -182,13 +185,14 @@ public class GameLevelImpl extends JFrame implements GameLevel {
         updateImages(this, righe, colonne);
 
         final ActionListener progressBarListener = (pb) -> {
+            //updates the value of the progress bar
             if (progress.getValue() < 100) {
                 progress.setValue(progress.getValue() + 1);
 
             } else {
 
-                controller.getModel().showFailureOptions("Time has expired",
-                        "Il tempo è scaduto e non hai trovato la soluzione");
+               //timeout reached
+                controller.getFailure("Time has expired", "Il tempo è scaduto e non hai trovato la soluzione");
             }
         };
         timer = new Timer((1000 * this.curr) / righe, progressBarListener);
@@ -196,10 +200,11 @@ public class GameLevelImpl extends JFrame implements GameLevel {
         timer.start();
         final GridBagConstraints c = new GridBagConstraints();
         final JButton jb = new JButton();
-        setStartAndFinish(jb, ImageLoaderImpl.getLoaderInstance().getStartImage(), 0, 0, c, gameGrid, updatedWidth, updatedHeight);
+        setStartAndFinish(jb, ImageLoaderImpl.getLoaderInstance().getStartImage(), 0, 0, c, gameGrid, updatedWidth,
+                updatedHeight);
         btn1 = new JButton();
-        setStartAndFinish(btn1, ImageLoaderImpl.getLoaderInstance().getEmptyImage(), colonne - 1, righe + 1, c, gameGrid,
-                updatedWidth, updatedHeight);
+        setStartAndFinish(btn1, ImageLoaderImpl.getLoaderInstance().getEmptyImage(), colonne - 1, righe + 1, c,
+                gameGrid, updatedWidth, updatedHeight);
 
         jb.addActionListener(controller.modelSolutionListener());
         labelPanel.add(lblMosse);
@@ -207,12 +212,12 @@ public class GameLevelImpl extends JFrame implements GameLevel {
         labelPanel.add(progress);
         north.add(labelPanel, BorderLayout.CENTER);
 
-        controller.getModel().createLevelDesign(righe, colonne, gameGrid, updatedWidth, updatedHeight);
+        controller.createLevel(righe, colonne, gameGrid, updatedWidth, updatedHeight);
         mainPanel.add(north, BorderLayout.NORTH);
         mainPanel.add(gameGrid, BorderLayout.CENTER);
         mainPanel.add(south, BorderLayout.SOUTH);
 
-        controller.getModel().inizializeCountersStatistics();
+        controller.initializeLevel();
         this.getContentPane().add(mainPanel);
         setWinListner();
         this.setVisible(true);
@@ -258,7 +263,7 @@ public class GameLevelImpl extends JFrame implements GameLevel {
         this.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(final WindowEvent e) {
-                // TODO Auto-generated method stub
+                
                 closeWindow();
 
             }
@@ -312,18 +317,61 @@ public class GameLevelImpl extends JFrame implements GameLevel {
      */
     public void updateImages(final JFrame j, final int lines, final int columns) {
         if (lines > 7 || columns > 7) {
-            // this.setSize(Toolkit.getDefaultToolkit().getScreenSize());
-            // updatedWidth = (int) (j.getWidth()/(lines+2));
-            // System.out.println(updatedWidth);
-            updatedWidth = 55; // (int) (j.getWidth()/(lines+2));
-            updatedHeight = 47; // (int) (j.getHeight()/columns+2)-20;
+            //55,47
+            updatedWidth = (int) (j.getWidth()/(lines+2));
+            updatedHeight =  (int) (j.getHeight()/columns+2)-20;
             // updatedHeight = (int) (j.getHeight()/columns+2)-14;
             // System.out.println(updatedHeight);
 
             ImageLoaderImpl.getLoaderInstance().loadImages(updatedWidth, updatedHeight);
             this.loadImages();
-            // System.out.println(newX+" " + newY);
+            
         }
+    }
+
+    /*@Override
+    public void update(Observable arg0, Object arg1) {
+        int joptionResult;
+        if ((int) arg1 == 0) {
+
+            joptionResult = JOptionPane.showOptionDialog(this, "Hai raggiunto il massimo dei livelli, torna al menù",
+                    "max level", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null,
+                    new Object[] { "Quit to menu", "Show Level Stats" }, null);
+            switch (joptionResult) {
+            case 0:
+                
+                controller.enableView();
+                
+                this.dispose();
+                break;
+            case 1:
+                this.setEnabled(false);
+                new LevelStats(this.curr, this.isCustom(), "", "");
+                break;
+            default:
+                update(arg0, (Object) 0);
+
+            }
+        }
+
+    }*/
+    /**Show the message.
+     * 
+     * @param message to show
+     * @param title of the window
+     * @param buttonMessages button names
+     * @return the chosen option
+     */
+    public int getJOptionResult(final String message, final String title, final String[] buttonMessages) {
+        if (buttonMessages.length == 2) {
+            return JOptionPane.showOptionDialog(this, title, message, JOptionPane.YES_NO_CANCEL_OPTION,
+                    JOptionPane.PLAIN_MESSAGE, null, new Object[] { buttonMessages[0], buttonMessages[1] }, null);
+        } else {
+            return JOptionPane.showOptionDialog(this, title, message, JOptionPane.YES_NO_CANCEL_OPTION,
+                    JOptionPane.PLAIN_MESSAGE, null,
+                    new Object[] { buttonMessages[0], buttonMessages[1], buttonMessages[2] }, null);
+        }
+
     }
 
 }

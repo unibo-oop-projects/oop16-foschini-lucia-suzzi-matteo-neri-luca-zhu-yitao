@@ -1,7 +1,8 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
-import src.pkgController.PlumberControllerImpl;
-import src.pkgView.GameWindow;
+import pkgcontroller.PlumberControllerImpl;
+
+import pkgview.GameWindow;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -40,8 +41,7 @@ public class CustomGameLevelCreator extends GameLevelImpl {
      */
     private static final long serialVersionUID = 2486333993160616491L;
 
-    private final File customSolutionsFile = new File(
-            System.getProperty("user.dir") + System.getProperty("file.separator") + "customSolutions.txt");
+    private final File customSolutionsFile = ImageLoaderImpl.getLoaderInstance().getCustomFIle();
 
     private Map<Pair<JButton, Pipe>, Pair<Integer, Integer>> customMap = new HashMap<>();
     private int contatore, righe, colonne;
@@ -55,7 +55,7 @@ public class CustomGameLevelCreator extends GameLevelImpl {
     private JButton btnFinish;
     private final PlumberControllerImpl controller = PlumberControllerImpl.getControllerInstance();
 
-    // private Component gamePanel;
+    
 
     /**
      * Returns the customMap used for the save fase.
@@ -159,11 +159,11 @@ public class CustomGameLevelCreator extends GameLevelImpl {
 
         save.addActionListener(a);
 
-        // testRun.addActionListener(solutionListener());
+        
 
         this.add(mainP);
         this.getContentPane().add(mainP);
-        // this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        
 
         this.getRootPane().setDefaultButton(submitChoise);
 
@@ -208,7 +208,7 @@ public class CustomGameLevelCreator extends GameLevelImpl {
         }
         int newX = 67;
         int newY = 64;
-
+        //grid to large
         if (righe > 7 || colonne > 7) {
 
             newX = (int) (this.getWidth() / (righe + 2));
@@ -253,7 +253,9 @@ public class CustomGameLevelCreator extends GameLevelImpl {
         }
 
     }
-
+    /**Saves the custom level
+     * 
+     */
     private void saveCustomLevelLayout() {
         try (FileWriter fr = new FileWriter(customSolutionsFile, true); BufferedWriter bfw = new BufferedWriter(fr)) {
 

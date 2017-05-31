@@ -1,4 +1,4 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
 import javax.swing.ImageIcon;
 

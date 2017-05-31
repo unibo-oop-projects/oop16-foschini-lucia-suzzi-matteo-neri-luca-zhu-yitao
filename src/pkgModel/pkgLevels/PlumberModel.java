@@ -1,13 +1,14 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
 import java.awt.GridBagConstraints;
+
 import java.awt.event.ActionListener;
 import java.io.File;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import src.pkgModel.pkgPlayer.Player;
+import pkgmodel.pkgplayer.Player;
 
 /**
  * Model interface.
@@ -154,5 +155,5 @@ public interface PlumberModel {
      */
     void setLevelStartConfig(int index, JButton btnToset, GridBagConstraints gb, JPanel p, int setX, int setY, int newX,
             int newY);
-
+     void resetMaps();
 }

@@ -1,4 +1,4 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
 /**
  * A standard generic Pair<X,Y>, with getters, hashCode, equals, and toString.

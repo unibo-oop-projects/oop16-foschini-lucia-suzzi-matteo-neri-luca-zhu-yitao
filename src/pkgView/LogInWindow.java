@@ -1,17 +1,24 @@
-package src.pkgView;
+package pkgview;
 
-import src.pkgController.PlumberControllerImpl;
-import src.pkgModel.pkgPlayer.PlayerImpl;
-import src.pkgModel.pkgPlayer.Player;
-import src.pkgController.LogInControllerImpl;
+import pkgcontroller.PlumberControllerImpl;
+
+import pkgmodel.pkgplayer.PlayerImpl;
+import pkgmodel.pkglevels.ImageLoaderImpl;
+import pkgmodel.pkgplayer.Player;
+import pkgcontroller.LogInControllerImpl;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.CopyOption;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -24,6 +31,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
+import javax.swing.text.DefaultEditorKit.CopyAction;
 
 /**
  * Login window, implements observer so it can be notified.
@@ -31,13 +39,16 @@ import javax.swing.border.LineBorder;
  * 
  *
  */
-public class LogInWindow extends JFrame implements Observer {
+public class LogInWindow extends JFrame /*implements Observer*/ {
     /**
      * 
      */
     private static final long serialVersionUID = 2310048579636825382L;
-    private final File f = new File(
-            System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
+
+   
+
+    // private final File f = new
+    // File(this.getClass().getClassLoader().getResource("logInFile.txt").getFile());
     private final JTextField tfUsername;
     private final JPasswordField tfPassword;
     private final JLabel niubPlumberLogo = new JLabel();
@@ -45,8 +56,10 @@ public class LogInWindow extends JFrame implements Observer {
     private final JButton btnLogin;
 
     private final int playerScore = 0;
-    private Player currentPlayer;
+    private Player currP;
+    private Player p;
     private final LogInControllerImpl controller;
+    private final PlumberControllerImpl c = PlumberControllerImpl.getControllerInstance();
 
     /**
      * Class constructor.
@@ -57,7 +70,7 @@ public class LogInWindow extends JFrame implements Observer {
         final JPanel loginPanel = new JPanel(new GridBagLayout());
         final JPanel mainPanel = new JPanel(new BorderLayout());
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        niubPlumberLogo.setIcon(new ImageIcon("tubi/PlumberLogo.jpeg"));
+        niubPlumberLogo.setIcon(new ImageIcon(this.getClass().getClassLoader().getResource("PlumberLogo.jpeg")));
         final GridBagConstraints cs = new GridBagConstraints();
         mainPanel.add(niubPlumberLogo, BorderLayout.NORTH);
 
@@ -108,13 +121,13 @@ public class LogInWindow extends JFrame implements Observer {
             @Override
             public void actionPerformed(final ActionEvent e) {
 
-                final String inputName = tfUsername.getText(), inputPw = getPassword(tfPassword.getPassword());
+                obtainInputs();
+                p= currP;
+                if (controller.check(currP) == 0) {
 
-                currentPlayer = new PlayerImpl(inputName, inputPw, 1, playerScore);
-
-                if (controller.check(currentPlayer) == 0) {
-
-                    LogInControllerImpl.getLICController().readData(currentPlayer, false, f);
+                    update(LogInControllerImpl.getLICController().readData(currP, false,
+                            ImageLoaderImpl.getLoaderInstance().getLoginFile()));
+                    
                 }
 
             }
@@ -123,19 +136,22 @@ public class LogInWindow extends JFrame implements Observer {
 
             @Override
             public void actionPerformed(final ActionEvent e) {
-                final String inputName = tfUsername.getText(), inputPw = getPassword(tfPassword.getPassword());
+               obtainInputs();
 
-                currentPlayer = new PlayerImpl(inputName, inputPw, 1, playerScore);
-
-                if (controller.check(currentPlayer) == 0 && controller.registerPlayerData(currentPlayer, f) == 3) {
-
+                if (controller.check(currP) == 0 && controller.registerPlayerData(currP,
+                        ImageLoaderImpl.getLoaderInstance().getLoginFile()) == 3) {
+                        update(3);
                     btnLogin.setEnabled(true);
                 }
 
             }
         });
     }
+    private void obtainInputs(){
+        final String inputName = tfUsername.getText(), inputPw = getPassword(tfPassword.getPassword());
 
+        this.currP = new PlayerImpl(inputName, inputPw, 1, playerScore);
+    }
     /**
      * Method used to retrieve the user password.
      * 
@@ -167,16 +183,17 @@ public class LogInWindow extends JFrame implements Observer {
         JOptionPane.showMessageDialog(this, message);
     }
 
-    @Override
-    public void update(final Observable o, final Object arg) {
+   
+    public void update(int input) {
 
-        switch ((int) arg) {
+        switch ( input) {
 
         case 0: {
-            displayMessage("Accesso effettuato con successo...Benvenuto: " + currentPlayer.getName());
+            
+            displayMessage("Accesso effettuato con successo...Benvenuto: "+currP.getName());
             clearInputFields();
 
-            new GameWindow(currentPlayer);
+            new GameWindow(currP);
 
             this.dispose();
             break;
@@ -196,8 +213,8 @@ public class LogInWindow extends JFrame implements Observer {
         case 3: {
             displayMessage("Utente registrato con successo");
             clearInputFields();
-            new GameWindow(currentPlayer);
-            this.dispose();
+            new GameWindow(currP);
+           this.dispose();
             break;
         }
         default:

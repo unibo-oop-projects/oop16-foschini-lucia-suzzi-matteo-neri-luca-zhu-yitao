@@ -1,6 +1,10 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
 import java.awt.Image;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -13,12 +17,69 @@ import javax.swing.ImageIcon;
  * 
  *
  */
-public class ImageLoaderImpl implements ImageLoader {
+public final class ImageLoaderImpl implements ImageLoader {
     private List<Pipe> allTubes;
     private ImageIcon START, FINISH, EMPTY;
 
     private PipeImpl t1, t2, t3, t4, t5, t6;
     private static final ImageLoaderImpl SINGLETON = new ImageLoaderImpl();
+    private static String newPath;
+    private final File solutionsFile;
+
+    private File newSolutionDest;
+
+    private File newCustomDest;
+
+    private File newScoreDest;
+
+    private File newLogInDest;
+    private boolean b;
+
+    private ImageLoaderImpl() {
+
+        newPath = System.getProperty("user.home") + System.getProperty("file.separator") + "Desktop"
+                + System.getProperty("file.separator") + "PlumberSupportFolder";
+        newSolutionDest = new File(
+                ImageLoaderImpl.getNewPath() + System.getProperty("file.separator") + "plumberSolutionsFile.txt");
+
+        newCustomDest = new File(
+                ImageLoaderImpl.getNewPath() + System.getProperty("file.separator") + "customSolutionsFile.txt");
+
+        newScoreDest = new File(
+                ImageLoaderImpl.getNewPath() + System.getProperty("file.separator") + "levelsScoreFile.txt");
+
+        newLogInDest = new File(ImageLoaderImpl.getNewPath() + System.getProperty("file.separator") + "login.txt");
+        File dir = new File(ImageLoaderImpl.getNewPath());
+        if (dir.exists()) {
+            newLogInDest.delete();
+            newSolutionDest.delete();
+            newLogInDest.delete();
+            newScoreDest.delete();
+            newCustomDest.delete();
+            dir.delete();
+        }
+        b = (new File(ImageLoaderImpl.getNewPath())).mkdir(); // create new
+                                                              // directory in
+                                                              // user desktop
+                                                              // folder
+
+        solutionsFile = new File(
+                System.getProperty("user.dir") + System.getProperty("file.separator") + "tubi/plumberSolutions.txt");
+
+        /* file creation in the new folder */
+        try {
+            b = newLogInDest.createNewFile();
+            b = newScoreDest.createNewFile();
+            b = newCustomDest.createNewFile();
+        } catch (IOException e) {
+
+            e.printStackTrace();
+        }
+
+        copyFiles(solutionsFile, newSolutionDest);// copy the solution folder to
+                                                  // the new folder
+
+    }
 
     /**
      * Method that returns the unmodifiable instance of the class.
@@ -27,6 +88,15 @@ public class ImageLoaderImpl implements ImageLoader {
      */
     public static ImageLoaderImpl getLoaderInstance() {
         return SINGLETON;
+    }
+
+    /**
+     * Returns the new folder path.
+     * 
+     * @return new path
+     */
+    public static String getNewPath() {
+        return newPath;
     }
 
     @Override
@@ -43,62 +113,102 @@ public class ImageLoaderImpl implements ImageLoader {
         ImageIcon VE_T1, VE_T2, VE_D1, VE_D2;
 
         try {
-            LE = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/LEFT/LE.png"), x, y);
-            LF = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/LEFT/LF.png"), x, y);
-            RE = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/RIGHT/RE.png"), x, y);
-            RF = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/RIGHT/RF.png"), x, y);
-            UE = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/UP/UE.png"), x, y);
-            UF = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/UP/UF.png"), x, y);
-            DE = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/DOWN/DE.png"), x, y);
-            DF = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/DOWN/DF.png"), x, y);
-            VE = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/VERTIC/VE.png"), x, y);
-            VF = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/VERTIC/VF.png"), x, y);
-            OE = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/HORIZ/OE.png"), x, y);
-            OF = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/HORIZ/OF.png"), x, y);
-            START = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/Beginning.png"), x, y);
-            FINISH = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/FINISH.png"), x, y);
-            EMPTY = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/EMPTY.png"), x, y);
 
-            DW_D1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/DOWN/DOWN/DW_D1.png"), x, y);
-            DW_D2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/DOWN/DOWN/DW_D2.png"), x, y);
+            LE = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("LEFT/LE.jpg")),
+                    x, y);
+            LF = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("LEFT/LF.jpg")),
+                    x, y);
+            RE = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("RIGHT/RE.jpg")),
+                    x, y);
+            RF = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("RIGHT/RF.jpg")),
+                    x, y);
+            UE = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("UP/UE.jpg")), x,
+                    y);
+            UF = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("UP/UF.jpg")), x,
+                    y);
+            DE = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("DOWN/DE.jpg")),
+                    x, y);
+            DF = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("DOWN/DF.jpg")),
+                    x, y);
+            VE = ImageLoaderImpl
+                    .resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("VERTIC/VE.jpg")), x, y);
+            VF = ImageLoaderImpl
+                    .resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("VERTIC/VF.jpg")), x, y);
+            OE = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("HORIZ/OE.jpg")),
+                    x, y);
+            OF = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("HORIZ/OF.jpg")),
+                    x, y);
+            START = ImageLoaderImpl
+                    .resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("Beginning.jpg")), x, y);
+            FINISH = ImageLoaderImpl
+                    .resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("FINISH.jpg")), x, y);
+            EMPTY = ImageLoaderImpl.resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("EMPTY.jpg")),
+                    x, y);
 
-            DW_R1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/DOWN/RIGHT/DW_R1.png"), x, y);
-            DW_R2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/DOWN/RIGHT/DW_R2.png"), x, y);
+            DW_D1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("DOWN/DOWN/DW_D1.jpg")), x, y);
+            DW_D2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("DOWN/DOWN/DW_D2.jpg")), x, y);
 
-            RI_R1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/RIGHT/RIGHT/RI_R1.png"), x, y);
-            RI_R2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/RIGHT/RIGHT/RI_R2.png"), x, y);
+            DW_R1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("DOWN/RIGHT/DW_R1.jpg")), x, y);
+            DW_R2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("DOWN/RIGHT/DW_R2.jpg")), x, y);
 
-            RI_T1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/RIGHT/TOP/RI_T1.png"), x, y);
-            RI_T2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/RIGHT/TOP/RI_T2.png"), x, y);
+            RI_R1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("RIGHT/RIGHT/RI_R1.jpg")), x, y);
+            RI_R2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("RIGHT/RIGHT/RI_R2.jpg")), x, y);
 
-            LE_D1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/LEFT/DOWN/LE_D1.png"), x, y);
-            LE_D2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/LEFT/DOWN/LE_D2.png"), x, y);
+            RI_T1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("RIGHT/TOP/RI_T1.jpg")), x, y);
+            RI_T2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("RIGHT/TOP/RI_T2.jpg")), x, y);
 
-            LE_L1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/LEFT/LEFT/LE_L1.png"), x, y);
-            LE_L2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/LEFT/LEFT/LE_L2.png"), x, y);
+            LE_D1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("LEFT/DOWN/LE_D1.jpg")), x, y);
+            LE_D2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("LEFT/DOWN/LE_D2.jpg")), x, y);
 
-            UP_T1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/UP/TOP/UP_T1.png"), x, y);
-            UP_T2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/UP/TOP/UP_T2.png"), x, y);
+            LE_L1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("LEFT/LEFT/LE_L1.jpg")), x, y);
+            LE_L2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("LEFT/LEFT/LE_L2.jpg")), x, y);
 
-            UP_L1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/UP/LEFT/UP_L1.png"), x, y);
-            UP_L2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/UP/LEFT/UP_L2.png"), x, y);
+            UP_T1 = ImageLoaderImpl
+                    .resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("UP/TOP/UP_T1.jpg")), x, y);
+            UP_T2 = ImageLoaderImpl
+                    .resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("UP/TOP/UP_T2.jpg")), x, y);
 
-            HO_L1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/HORIZ/LEFT/HO_L1.png"), x, y);
-            HO_L2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/HORIZ/LEFT/HO_L2.png"), x, y);
+            UP_L1 = ImageLoaderImpl
+                    .resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("UP/LEFT/UP_L1.jpg")), x, y);
+            UP_L2 = ImageLoaderImpl
+                    .resizeIcon(new ImageIcon(this.getClass().getClassLoader().getResource("UP/LEFT/UP_L2.jpg")), x, y);
 
-            HO_R1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/HORIZ/RIGHT/HO_R1.png"), x, y);
-            HO_R2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/HORIZ/RIGHT/HO_R2.png"), x, y);
+            HO_L1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("HORIZ/LEFT/HO_L1.jpg")), x, y);
+            HO_L2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("HORIZ/LEFT/HO_L2.jpg")), x, y);
 
-            VE_D1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/VERTIC/DOWN/VE_D1.png"), x, y);
-            VE_D2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/VERTIC/DOWN/VE_D2.png"), x, y);
+            HO_R1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("HORIZ/RIGHT/HO_R1.jpg")), x, y);
+            HO_R2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("HORIZ/RIGHT/HO_R2.jpg")), x, y);
 
-            VE_T1 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/VERTIC/TOP/VE_T1.png"), x, y);
-            VE_T2 = ImageLoaderImpl.resizeIcon(new ImageIcon("tubi/VERTIC/TOP/VE_T2.png"), x, y);
+            VE_D1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("VERTIC/DOWN/VE_D1.jpg")), x, y);
+            VE_D2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("VERTIC/DOWN/VE_D2.jpg")), x, y);
+
+            VE_T1 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("VERTIC/TOP/VE_T1.jpg")), x, y);
+            VE_T2 = ImageLoaderImpl.resizeIcon(
+                    new ImageIcon(this.getClass().getClassLoader().getResource("VERTIC/TOP/VE_T2.jpg")), x, y);
 
             t1 = new PipeImpl(LE, 0, "CL", 2, -1, Arrays.asList(LE_L1, LE_L2, LF, LF),
                     Arrays.asList(LE_D1, LE_D2, LF, LF));
 
-            t2 = new PipeImpl(UE,1, "CU", 1, 2, Arrays.asList(UP_T1, UP_T2, UF, UF),
+            t2 = new PipeImpl(UE, 1, "CU", 1, 2, Arrays.asList(UP_T1, UP_T2, UF, UF),
                     Arrays.asList(UP_L1, UP_L2, UF, UF));
             t3 = new PipeImpl(RE, 2, "CR", -2, 1, Arrays.asList(RI_T1, RI_T2, RF, RF),
                     Arrays.asList(RI_R1, RI_R2, RF, RF));
@@ -199,6 +309,40 @@ public class ImageLoaderImpl implements ImageLoader {
     public ImageIcon getEmptyImage() {
         //
         return this.EMPTY;
+    }
+
+    private void copyFiles(final File source, final File dest) {
+        try {
+            Files.copy(source.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e1) {
+
+            e1.printStackTrace();
+        }
+
+    }
+
+    @Override
+    public File getFixedFile() {
+
+        return newSolutionDest;
+    }
+
+    @Override
+    public File getCustomFIle() {
+
+        return newCustomDest;
+    }
+
+    @Override
+    public File getLoginFile() {
+
+        return newLogInDest;
+    }
+
+    @Override
+    public File getScoreFile() {
+
+        return newScoreDest;
     }
 
 }

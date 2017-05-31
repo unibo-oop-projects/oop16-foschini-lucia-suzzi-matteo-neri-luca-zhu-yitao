@@ -1,4 +1,4 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
 import java.awt.GridBagConstraints;
 

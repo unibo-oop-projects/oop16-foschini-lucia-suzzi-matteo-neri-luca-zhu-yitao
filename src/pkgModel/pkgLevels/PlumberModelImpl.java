@@ -1,15 +1,21 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
 import java.awt.Dimension;
+
 import java.awt.GridBagConstraints;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -21,8 +27,8 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-import src.pkgController.PlumberControllerImpl;
-import src.pkgModel.pkgPlayer.Player;
+import pkgcontroller.PlumberControllerImpl;
+import pkgmodel.pkgplayer.Player;
 
 /**
  * Model class for the game.
@@ -36,6 +42,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
     private int nMosse, contDefaultTube;
 
     private int currentLevel;
+    private int levelBeforeUpdate;
     private int currentLevelScore;
     private int currentLvlMinScore;
     private boolean isSolutionTesting, scoreSaved;
@@ -48,34 +55,17 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
     private boolean correctT = true;
     private int righe, colonne;
-    private final Map<Pair<JButton, Pipe>, Pair<Integer, Integer>> sol2 = new HashMap<>(); // contiene
-    // tutti
-    // i
-    // bottoni
-    // della
-    // griglia
-
-    private final Map<JButton, Pipe> test = new HashMap<>(); // contiene il bottone
-                                                       // con il
-    // rispettivo tubo
-
-    private final Map<Pair<Pair<String, Integer>, Pair<Integer, Integer>>, Pair<Integer, Integer>> readedSolution = new HashMap<>(); // contiene
-    // le
-    // soluzioni
-    // lette
-    // dal
-    // file
+    // contains all buttons and pipes
+    private Map<Pair<JButton, Pipe>, Pair<Integer, Integer>> sol2 = new HashMap<>();
+    // contains the button and the associated pipe
+    private Map<JButton, Pipe> test = new HashMap<>();
+    // contains the solutions
+    private final Map<Pair<Pair<String, Integer>, Pair<Integer, Integer>>, Pair<Integer, Integer>> readedSolution = new HashMap<>();
 
     private final Map<Pair<Pipe, Integer>, Pair<Integer, Integer>> testRead = new HashMap<>();
 
-    // Map<Pair<JButton,Pipe>, Pair<Integer,Integer>> customMap = new
-    // HashMap<>();
-    // private List<PipeImpl> allTubes = new ArrayList<>();
     private final List<JButton> pressedButtons = new ArrayList<>();
-    private final File logInFile = new File(
-            System.getProperty("user.dir") + System.getProperty("file.separator") + "logInFile.txt");
-    private final File scoreFile = new File(
-            System.getProperty("user.dir") + System.getProperty("file.separator") + "LevelsScore.txt");
+
     private JButton btnToChange;
     private ImageIcon img;
 
@@ -97,10 +87,11 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
      *            current level index
      */
     public PlumberModelImpl(final GameLevelImpl glvl, final int i) {
-        // TODO Auto-generated constructor stub
+
         gameLev = glvl;
         pl = PlumberControllerImpl.getControllerInstance().getPlayer();
         this.curr = i;
+        this.levelBeforeUpdate = i - 1;
 
     }
 
@@ -144,12 +135,11 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
         final String newL = new String("" + pl.getLevel());
         String[] line;
 
-        final File temp = new File(
-                System.getProperty("user.dir") + System.getProperty("file.separator") + "tempLogin.txt");
+        final File temp = new File(ImageLoaderImpl.getNewPath() + "tempLogin.txt");
 
         try (FileWriter fr = new FileWriter(temp); BufferedWriter bfw = new BufferedWriter(fr)) {
 
-            final FileReader read = new FileReader(logInFile);
+            final FileReader read = new FileReader(ImageLoaderImpl.getLoaderInstance().getLoginFile());
             final BufferedReader br = new BufferedReader(read);
             while ((readed = br.readLine()) != null) {
 
@@ -161,12 +151,19 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 index = readed.indexOf(line[0]);
                 if (name.equals(pl.getName())) {
 
-                    if (currentLevelScore > oldScore) {
+                    if (currentLevelScore > oldScore) { // updates the player
+                                                        // score
                         newString = newL + readed.substring(index + 1, readed.length() - line[3].length())
                                 + currentLevelScore;
                     } else {
 
-                        newString = newL + readed.substring(index + 1, readed.length());
+                        newString = newL + readed.substring(index + 1, readed.length()); // no
+                                                                                         // updates
+                                                                                         // needed,
+                                                                                         // rewrites
+                                                                                         // the
+                                                                                         // same
+                                                                                         // string
                     }
 
                     bfw.write(newString);
@@ -178,13 +175,23 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 }
             }
             br.close();
-            logInFile.delete();
+            ImageLoaderImpl.getLoaderInstance().getLoginFile().delete(); // delete
+                                                                         // the
+                                                                         // old
+                                                                         // file
 
         } catch (final IOException e) {
 
             e.printStackTrace();
         }
-        temp.renameTo(logInFile);
+        temp.renameTo(ImageLoaderImpl.getLoaderInstance().getLoginFile()); // renamte
+                                                                           // the
+                                                                           // temp
+                                                                           // file
+                                                                           // to
+                                                                           // the
+                                                                           // old
+                                                                           // file
         scoreSaved = true;
 
     }
@@ -193,7 +200,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
     public boolean isALvlNumber(final String s) {
         boolean isLevel = false;
         final String[] splitted = s.split(" ");
-        if (splitted.length == 1) {
+        if (splitted.length == 1 || splitted.length == 3) {
             isLevel = true;
         }
         return isLevel;
@@ -209,13 +216,15 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
         String levelNumber = lNumber;
         boolean readCompleted = false;
         if (gameLev.isCustom()) {
-            levelNumber = "C" + levelNumber;
+            levelNumber = "C" + levelNumber; // custom level saved with C before
+                                             // level number
         }
-        try (FileReader fr = new FileReader(f); BufferedReader bfw = new BufferedReader(fr)) {
-
+        try (BufferedReader bfw = new BufferedReader(
+                new FileReader(ImageLoaderImpl.getLoaderInstance().getScoreFile()))) {
             while (!readCompleted && (readedString = bfw.readLine()) != null) {
-
+                // checks if it's a level number and match the current level
                 if (isALvlNumber(readedString) && readedString.equals(levelNumber)) {
+                    // must read all user info for the found level
                     while ((readedString = bfw.readLine()) != null && !isALvlNumber(readedString)) {
                         line = readedString.split(" ");
                         tempScore = Integer.parseInt(line[1]);
@@ -248,15 +257,18 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
     @Override
     public void saveLevelsScores() {
 
-        final int numberOfPlayer = readTopTenScores(this.currentLevel + "", scoreFile);
+        final int numberOfPlayer = readTopTenScores(this.currentLevel + "",
+                ImageLoaderImpl.getLoaderInstance().getScoreFile());
         String readed, newString = "";
         String[] line = null;
         boolean insertedScore = false;
-        final File temp = new File(
-                System.getProperty("user.dir") + System.getProperty("file.separator") + "tmpScore.txt");
+        final File temp = new File(ImageLoaderImpl.getNewPath() + "tmpScore.txt");
+        // first time saving this level, need to append the user info, rewrite
+        // not needed
         if (numberOfPlayer == 0) {
 
-            try (FileWriter fr = new FileWriter(scoreFile, true); BufferedWriter bfw = new BufferedWriter(fr)) {
+            try (FileWriter fr = new FileWriter(ImageLoaderImpl.getLoaderInstance().getScoreFile(), true);
+                    BufferedWriter bfw = new BufferedWriter(fr)) {
 
                 if (gameLev.isCustom()) {
                     bfw.write("C" + this.currentLevel);
@@ -276,7 +288,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
             try (FileWriter fr = new FileWriter(temp); BufferedWriter bfw = new BufferedWriter(fr)) {
 
-                final FileReader read = new FileReader(scoreFile);
+                final FileReader read = new FileReader(ImageLoaderImpl.getLoaderInstance().getScoreFile());
                 final BufferedReader br = new BufferedReader(read);
 
                 String level = "", adaptedLevel = "";
@@ -300,7 +312,8 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                         if (readed != null) {
                             line = readed.split(" ");
                         }
-
+                        // Top 10 not completed yet, insert the current player
+                        // result
                         if (numberOfPlayer < 10 && !insertedScore) {
                             newString = pl.getName() + " " + currentLevelScore;
                             bfw.write(newString);
@@ -308,9 +321,11 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                             bfw.write(readed);
                             bfw.newLine();
                             insertedScore = true;
-
+                            // top 10 full, need to find min score and overwrite
+                            // it
                         } else if (numberOfPlayer == 10) {
-                            // cerca il punteggio minimo e sostituisci
+                            // player with minScore found, must replace with the
+                            // current player
                             if (Integer.parseInt(line[1]) == this.currentLvlMinScore
                                     && this.currentLevelScore > currentLvlMinScore) {
                                 newString = pl.getName() + " " + currentLevelScore;
@@ -336,14 +351,14 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 }
 
                 br.close();
-                scoreFile.delete();
+                ImageLoaderImpl.getLoaderInstance().getScoreFile().delete();
 
             } catch (final IOException e) {
                 e.printStackTrace();
 
             }
 
-            temp.renameTo(scoreFile);
+            temp.renameTo(ImageLoaderImpl.getLoaderInstance().getScoreFile());
             scoreSaved = true;
         }
 
@@ -356,15 +371,17 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
         int dir, x, y;
         String[] line = null;
         boolean foundLevel = false;
-        try (FileReader fr = new FileReader(f); BufferedReader bfw = new BufferedReader(fr)) {
 
+        try (BufferedReader bfw = new BufferedReader(new FileReader(f))) {
             while (!foundLevel) {
                 readedString = bfw.readLine();
                 if (readedString != null) {
                     line = readedString.split(" ");
+                } else {
+                    foundLevel = true;
                 }
 
-                if (line.length < 4 && Integer.parseInt(line[0]) == this.curr) {
+                if (isALvlNumber(readedString) && Integer.parseInt(line[0]) == this.curr) {
 
                     righe = Integer.parseInt(line[1]);
                     colonne = Integer.parseInt(line[2]);
@@ -373,27 +390,32 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 }
 
             }
+            //
+            while ((readedString = bfw.readLine()) != null && !(isALvlNumber(readedString))) {
+                // gets the level info
+                style = readedString.substring(2, 4); // pipe name
 
-            while ((readedString = bfw.readLine()) != null && ((line = readedString
-                    .split(" ")).length > 3)/* readedString.length()>6 */) {
-                style = readedString.substring(2, 4);
+                dir = Integer.parseInt(readedString.substring(0, 1)); // pipe
+                                                                      // direction
 
-                dir = Integer.parseInt(readedString.substring(0, 1));
+                x = Integer.parseInt(readedString.substring(5, 6)); // pipe
+                                                                    // position
 
-                x = Integer.parseInt(readedString.substring(5, 6));
-
-                y = Integer.parseInt(readedString.substring(7, 8));
+                y = Integer.parseInt(readedString.substring(7, 8)); // pipe
+                                                                    // position
 
                 final Pair<Integer, Integer> p = new Pair<>(x, y);
                 final Pair<String, Integer> p1 = new Pair<>(style, dir);
+                // Pair with button and internal counter
                 final Pair<Pipe, Integer> tubePair = new Pair<>(gameLev.getTube(style), cont++);
                 testRead.put(tubePair, p);
+                // map that contains the solution, used to build the grid
                 readedSolution.put(new Pair<Pair<String, Integer>, Pair<Integer, Integer>>(p1, p), p);
 
             }
 
         } catch (final IOException e) {
-            // TODO Auto-generated catch block
+            
             e.printStackTrace();
         }
         foundLevel = false;
@@ -423,10 +445,11 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
     public void setLevelStartConfig(final int index, final JButton btnToset, final GridBagConstraints gb,
             final JPanel p, final int setX, final int setY, final int newX, final int newY) {
         final ImageIcon i = ImageLoaderImpl.resizeIcon(gameLev.getAllTubes().get(index).getEmptyPipe(), newX, newY);
-        // btnToset.setIcon(gameLev.allTubes.get(index).getEmptyPipe());
+
         btnToset.setIcon(i);
         test.put(btnToset, gameLev.getAllTubes().get(index));
 
+        // gridmap with the buttons
         sol2.put(new Pair<JButton, Pipe>(btnToset, gameLev.getAllTubes().get(index)),
                 new Pair<Integer, Integer>(setX, setY));
         btnToset.addActionListener(basicButtonListener());
@@ -457,20 +480,24 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 final Random r = new Random();
                 jb = new JButton();
                 if (readedSolution.containsValue(new Pair<Integer, Integer>(x, y))) {
-
+                    // if in the solution, in the (x,y) position there is a pipe
+                    // which name begins with..
+                    // "C", then obtain a random pipe with the C name
                     if (readedSolution.entrySet().stream().anyMatch(z -> z.getValue().getX() == x
                             && z.getValue().getY() == y && z.getKey().getX().getX().substring(0, 1).equals("C"))) {
                         final int j = r.nextInt(4);
 
                         setLevelStartConfig(j, jb, gb, panel, x, y, newX, newY);
-
+                        // it's a vertical or horizontal pipe
                     } else {
                         final int j = r.nextInt(2);
                         setLevelStartConfig(j + 4, jb, gb, panel, x, y, newX, newY);
 
                     }
+                    // in the position (x,y) in the solutionMap, there is no
+                    // pipe
                 } else {
-
+                    // random choose across all pipes
                     final int i = r.nextInt(6);
                     setLevelStartConfig(i, jb, gb, panel, x, y, newX, newY);
 
@@ -483,7 +510,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
     @Override
     public ActionListener solutionListener() {
-        // TODO Auto-generated method stub
+        
         return (s) -> {
             if (!isACustomLevel && !(gameLev instanceof CustomGameLevelCreator)) {
                 gameLev.getTimer().stop();
@@ -495,15 +522,20 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 while (correctT) {
 
                     for (final Map.Entry<Pair<JButton, Pipe>, Pair<Integer, Integer>> t : sol2.entrySet()) {
-
+                        // correct pipe position, match the current tested
+                        // position
                         if (t.getValue().getX() == nextLine && t.getValue().getY() == nextColumn && correctT) {
 
                             btnToChange = t.getKey().getX();
-
+                            // the water can pass through the pipe
                             if ((lastOutput + t.getKey().getY().getInput() == 0
                                     || lastOutput + t.getKey().getY().getOutput() == 0)) {
 
+                                // dynamic image changing
                                 changeButtonImages(t);
+                                // only if it's building a custom level..if the
+                                // button it's correct must be
+                                // inserted in the map that will be saved later
                                 if (isACustomLevel) {
                                     final int tubeX = t.getValue().getX();
                                     final int tubeY = t.getValue().getY();
@@ -520,7 +552,8 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                                 }
 
                                 lastOutput = t.getKey().getY().getOutput();
-
+                                // determines the next position in the grid to
+                                // test
                                 solutionSwitch();
 
                             } else {
@@ -530,11 +563,14 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                         }
 
                     }
-
+                    // correct solution
                     if ((nextLine == righe && nextColumn == colonne - 1)) {
 
                         if (!isACustomLevel) {
                             gameLev.getFinish().setIcon(ImageLoaderImpl.getLoaderInstance().getFinishImage());
+                            // if some pipe where set to the correct direction
+                            // during the level build phase...
+                            // they must be counted as moves
                             while (contDefaultTube < testRead.size()) {
                                 contDefaultTube++;
                                 nMosse++;
@@ -555,15 +591,18 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                         resetInputs();
 
                     }
-
+                    // solution incorrect, went out of borders, or the pipe was
+                    // incorrect for his position(water won't pass)
                     if ((((nextColumn == this.colonne || nextColumn < 0 || nextLine == this.righe || nextLine < 0))
                             || error) && correctT) {
 
                         if (!isACustomLevel) {
 
                             showFailureOptions("Level failure", "Hai creato una inondazione");
+                            setChanged();
+                            notifyObservers("Hai creato una inondazione");
                         } else {
-                            //customG.getMap() = new HashMap<>();
+
                             customG.setNewMap();
                             JOptionPane.showMessageDialog(gameLev, "Hai creato una inondazione");
                             resetInputs();
@@ -585,7 +624,6 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
         };
 
-        // return fixedLevelSolution;
     }
 
     /**
@@ -601,13 +639,14 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
         btnToChange = t.getKey().getX();
         while (i <= 3) {
 
+            // checks the water direction and choose the next image to show
             t.getKey().getY().changeIconOnSolution(t.getKey().getY().getDir(), nextInput, i);
             img = t.getKey().getY().getImg();
             t.getKey().getX().doClick();
             try {
                 Thread.sleep(100);
             } catch (final InterruptedException e) {
-                // TODO Auto-generated catch block
+
                 e.printStackTrace();
             }
 
@@ -655,7 +694,7 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
     @Override
     public void inizializeCountersStatistics() {
-        // TODO Auto-generated method stub
+
         gameLev.setProgressValue(0);
         isSolutionTesting = false;
         error = false;
@@ -667,10 +706,9 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
     @Override
     public ActionListener basicButtonListener() {
-        // TODO Auto-generated method stub
+
         return (e) -> {
 
-            // if(gameLev.timer.isRunning()){
             if (!isSolutionTesting) {
                 nMosse++;
 
@@ -681,21 +719,24 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 final JButton bt = (JButton) e.getSource();
 
                 final Pipe t = test.get(bt);
-                // PipeImpl next = (PipeImpl) t.getNextTube();
+
                 final PipeImpl next = (PipeImpl) ImageLoaderImpl.getLoaderInstance().getTube(t.getType()).getNextTube();
+                // add the pressed button to the list which contains all the
+                // pressed buttons
                 if (!pressedButtons.contains(bt)) {
                     pressedButtons.add(bt);
                     contDefaultTube++;
 
                 }
 
-                // Pair<Integer,Integer> p = test2.get(bt);
+                // update map with the "new" button cofig
                 final Pair<Integer, Integer> p2 = sol2.get(new Pair<JButton, Pipe>(bt, t));
 
                 try {
 
-                    // bt.setIcon(t.getNextImg(0));
                     bt.setIcon(next.getEmptyPipe());
+                    // must change the current button reference in the map
+                    // because button's image has changed
                     if (test.containsKey(bt)) {
                         test.remove(bt, t);
                         sol2.remove(new Pair<JButton, Pipe>(bt, t), p2);
@@ -718,13 +759,13 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
             }
         };
 
-        // return al;
     }
 
     @Override
     public void checkIncreaseLevel(final Player p) {
-        // TODO Auto-generated method stub
+
         if (curr == p.getLevel() && !isACustomLevel) {
+            levelBeforeUpdate = curr;
             p.setLevel(curr + 1);
             curr++;
         } else {
@@ -735,28 +776,29 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
     @Override
     public void accessNextLevel(final String title, final String message) {
-        if (this.curr == controller.getGameWindowModel()
-                .getMaxLevel(gameLev.isCustom())/* || isACustomLevel */) {
-            // JOptionPane.showMessageDialog(gameLev, "Hai raggiunto il massimo
-            // dei livelli, torna al menù");
+        // last level reached, can't progress
+        if (this.levelBeforeUpdate == controller.getGameWindowModel().getMaxLevel(gameLev.isCustom()) - 1
+                && this.curr == controller.getGameWindowModel().getMaxLevel(gameLev.isCustom())) {
+            // must save the level score only once
             if (!scoreSaved) {
                 currentLevel = this.curr;
                 saveUserInfo();
 
                 saveLevelsScores();
             }
-            joptionResult = JOptionPane.showOptionDialog(gameLev, "Hai raggiunto il massimo dei livelli, torna al menù",
-                    title, JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null,
-                    new Object[] { "Quit to menu", "Show Level Stats" }, null);
+            // the view shows the message and returns the selected option
+            joptionResult = gameLev.getJOptionResult(title, "Hai raggiunto il massimo dei livelli, torna al menù. Punteggio livello:"+currentLevelScore,
+                    new String[] { "Quit to menu", "Show Level Stats" });
 
-            // checkIncreaseLevel(pl);
             switch (joptionResult) {
+            // quit to menu
             case 0:
-                // gameLev.gm.EnableWindow();
+
                 controller.enableView();
-                // controller.getView().dispose();
+
                 gameLev.dispose();
                 break;
+            // show current level stats
             case 1:
                 gameLev.setEnabled(false);
                 new LevelStats(this.currentLevel, gameLev.isCustom(), message, title);
@@ -776,20 +818,20 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
                 saveLevelsScores();
             }
 
-            joptionResult = JOptionPane.showOptionDialog(gameLev, message, title, JOptionPane.YES_NO_CANCEL_OPTION,
-                    JOptionPane.PLAIN_MESSAGE, null, new Object[] { "Next level", "Quit to menu", "Show Level Stats" },
-                    null);
+            joptionResult = gameLev.getJOptionResult(title, message,
+                    new String[] { "Next level", "Quit to menu", "Show Level Stats" });
 
             switch (joptionResult) {
+            // access to next level
             case 0:
                 gameLev.dispose();
                 new StandardGameLevel(this.pl, this.gameLev.getWindow(), curr, gameLev.isCustom());
                 break;
             case 1:
-                /* gameLev.gm.EnableWindow(); */
+
                 gameLev.dispose();
                 controller.enableView();
-                // controller.getView().dispose();
+                ;
                 break;
             case 2:
                 gameLev.setEnabled(false);
@@ -806,13 +848,16 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
 
     @Override
     public void showFailureOptions(final String title, final String message) {
-        joptionResult = JOptionPane.showOptionDialog(gameLev, message, title, JOptionPane.YES_NO_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE, null, new Object[] { "Restart level", "Quit to menu" }, null);
+
+        joptionResult = gameLev.getJOptionResult(title, message, new String[] { "Restart level", "Quit to menu" });
 
         switch (joptionResult) {
+        // restart level
         case 0:
+            gameLev.dispose();
+            gameLev.getTimer().stop();
             inizializeCountersStatistics();
-            gameLev.getTimer().start();
+            new StandardGameLevel(this.pl, controller.getView(), curr, gameLev.isCustom());
             break;
         case 1:
             gameLev.getTimer().stop();
@@ -834,6 +879,12 @@ public class PlumberModelImpl extends java.util.Observable implements PlumberMod
     @Override
     public int getColumns() {
         return this.colonne;
+    }
+
+    @Override
+    public void resetMaps() {
+        this.test = new HashMap<>();
+        this.sol2 = new HashMap<>();
     }
 
 }

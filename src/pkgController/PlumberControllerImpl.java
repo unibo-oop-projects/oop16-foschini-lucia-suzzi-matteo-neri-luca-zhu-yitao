@@ -1,6 +1,7 @@
-package src.pkgController;
+package pkgcontroller;
 
 import java.awt.Dimension;
+
 import java.awt.Toolkit;
 import java.awt.Window;
 import java.awt.event.ActionListener;
@@ -10,12 +11,14 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
-import src.pkgModel.pkgLevels.GameLevel;
-import src.pkgModel.pkgLevels.GameWindowModelImpl;
-import src.pkgModel.pkgLevels.PlumberModel;
-import src.pkgModel.pkgLevels.PlumberModelImpl;
-import src.pkgModel.pkgPlayer.Player;
-import src.pkgView.GameWindow;
+import javax.swing.JPanel;
+
+import pkgmodel.pkglevels.GameLevel;
+import pkgmodel.pkglevels.GameWindowModelImpl;
+import pkgmodel.pkglevels.PlumberModel;
+import pkgmodel.pkglevels.PlumberModelImpl;
+import pkgmodel.pkgplayer.Player;
+import pkgview.GameWindow;
 
 /**
  * PlumberController interface implementation.
@@ -117,6 +120,36 @@ public final class PlumberControllerImpl implements PlumberController {
     @Override
     public GameWindowModelImpl getGameWindowModel() {
         return contr.getModel();
+    }
+
+    @Override
+    public void createLevel(final int lines, final int columns, final JPanel panel, final int newX, final int newY) {
+        this.getModel().createLevelDesign(lines, columns, panel, newX, newY);
+    }
+
+    @Override
+    public void getFailure(final String message, final String title) {
+        this.getModel().showFailureOptions(title, message);
+    }
+
+    @Override
+    public void readSolutionsFromFile(final File f) {
+        this.getModel().readSolutions(f);
+    }
+
+    @Override
+    public void initializeLevel() {
+        this.getModel().inizializeCountersStatistics();
+    }
+
+    @Override
+    public int getLines() {
+        return this.getModel().getLines();
+    }
+
+    @Override
+    public int getColumns() {
+        return this.getModel().getColumns();
     }
 
     /**

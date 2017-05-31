@@ -1,4 +1,4 @@
-package src.pkgController;
+package pkgcontroller;
 
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -8,8 +8,8 @@ import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import src.pkgModel.pkgLevels.GameWindowModelImpl;
-import src.pkgView.GameWindow;
+import pkgmodel.pkglevels.GameWindowModelImpl;
+import pkgview.GameWindow;
 
 /**
  * Basic interface for the GameWindowController.
@@ -80,11 +80,5 @@ public interface GameWindowController {
      * 
      */
     void closeWindow();
-
-    /**
-     * Used to open the tutorial window.
-     * 
-     */
-    void openTutorialWin();
 
 }

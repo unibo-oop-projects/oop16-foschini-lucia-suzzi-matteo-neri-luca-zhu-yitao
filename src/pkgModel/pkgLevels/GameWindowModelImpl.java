@@ -1,6 +1,7 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
 import java.awt.event.ActionListener;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -15,10 +16,9 @@ import java.util.Observable;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import src.pkgController.GameWindowControllerImpl;
-import src.pkgModel.pkgPlayer.Player;
-import src.pkgView.LogInWindow;
-import src.pkgView.TutorialWindow;
+import pkgcontroller.GameWindowControllerImpl;
+import pkgmodel.pkgplayer.Player;
+import pkgview.LogInWindow;
 
 /**
  * Implementation GameWindow interface.
@@ -26,15 +26,10 @@ import src.pkgView.TutorialWindow;
  * 
  *
  */
-public class GameWindowModelImpl extends Observable {
+public class GameWindowModelImpl extends Observable{
     private final GameWindowControllerImpl controller = GameWindowControllerImpl.getSingleton();
     private Map<JButton, Integer> levelMap = new HashMap<>();
-
-    private final File solutionsFile = new File(
-            System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
-    private final File customSolutionsFile = new File(
-            System.getProperty("user.dir") + System.getProperty("file.separator") + "customSolutions.txt");
-
+    // lists of level numbers
     private List<Integer> fixedLevelNumbers = new ArrayList<>();
     private List<Integer> customLevelNumbers = new ArrayList<>();
     private int customCounter;
@@ -48,6 +43,7 @@ public class GameWindowModelImpl extends Observable {
      */
     public GameWindowModelImpl(final Player p1) {
         this.p = p1;
+
     }
 
     /**
@@ -71,6 +67,7 @@ public class GameWindowModelImpl extends Observable {
     private void checkPassedLevel(final Player p12) {
 
         for (final Map.Entry<JButton, Integer> entry : levelMap.entrySet()) {
+            // level number > player reached level
             if (entry.getValue() > p12.getLevel()) {
                 entry.getKey().setEnabled(false);
             } else {
@@ -78,26 +75,7 @@ public class GameWindowModelImpl extends Observable {
             }
 
         }
-        setChanged();
-        notifyObservers();
-    }
 
-    /**
-     * Gets the custom file reference which contains the custom solutions.
-     * 
-     * @return custom file
-     */
-    public File getCustomFile() {
-        return this.customSolutionsFile;
-    }
-
-    /**
-     * Gets the file reference which contains the solutions.
-     * 
-     * @return standard file
-     */
-    public File getFixedFile() {
-        return this.solutionsFile;
     }
 
     /**
@@ -132,15 +110,6 @@ public class GameWindowModelImpl extends Observable {
     public void startCustomLevel() {
         customCounter++;
         new CustomGameLevelCreator(controller.getView(), customCounter);
-    }
-
-    /**
-     * Starts the tutorial GUI.
-     * 
-     */
-    public void tutorialWindow() {
-        controller.getView().setEnabled(false);
-        new TutorialWindow();
     }
 
     /**
@@ -202,8 +171,6 @@ public class GameWindowModelImpl extends Observable {
 
         }
         checkPassedLevel(p);
-        setChanged();
-        notifyObservers();
 
     }
 
@@ -220,8 +187,8 @@ public class GameWindowModelImpl extends Observable {
         int levelNumber = 0;
         String[] readedLine;
 
-        try (FileReader fr = new FileReader(inputFile); BufferedReader bfw = new BufferedReader(fr)) {
-
+        
+        try (BufferedReader bfw = new BufferedReader(new FileReader(inputFile))) {
             while ((readedString = bfw.readLine()) != null && readedString.length() >= 1) {
                 readedLine = readedString.split(" ");
                 if (readedLine.length < 4) {
@@ -251,11 +218,13 @@ public class GameWindowModelImpl extends Observable {
      */
     public void enableWindow() {
         checkPassedLevel(p);
+        setChanged();
+        notifyObservers();
         controller.getView().updateCustomPanel();
-
+        
         controller.getView().setEnabled(true);
         controller.getView().setVisible(true);
-
+        
     }
 
 }

@@ -1,4 +1,4 @@
-package src.pkgController;
+package pkgcontroller;
 
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -8,8 +8,8 @@ import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import src.pkgModel.pkgLevels.GameWindowModelImpl;
-import src.pkgView.GameWindow;
+import pkgmodel.pkglevels.GameWindowModelImpl;
+import pkgview.GameWindow;
 
 /**
  * GameWindow controller class.
@@ -65,11 +65,6 @@ public class GameWindowControllerImpl implements GameWindowController {
     @Override
     public void closeWindow() {
         this.model.closeWindow();
-    }
-
-    @Override
-    public void openTutorialWin() {
-        this.model.tutorialWindow();
     }
 
 }

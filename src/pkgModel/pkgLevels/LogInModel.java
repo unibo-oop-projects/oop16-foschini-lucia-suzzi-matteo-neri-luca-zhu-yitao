@@ -1,8 +1,9 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
 import java.io.File;
 
-import src.pkgModel.pkgPlayer.Player;
+
+import pkgmodel.pkgplayer.Player;
 
 /**
  * Interface for the log in model.

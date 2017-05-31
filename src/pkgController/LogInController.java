@@ -1,10 +1,11 @@
-package src.pkgController;
+package pkgcontroller;
 
 import java.io.File;
 
-import src.pkgModel.pkgLevels.LogInModelImpl;
-import src.pkgModel.pkgPlayer.Player;
-import src.pkgView.LogInWindow;
+
+import pkgmodel.pkglevels.LogInModelImpl;
+import pkgmodel.pkgplayer.Player;
+import pkgview.LogInWindow;
 
 /**
  * Basic interface for the login controller class.
@@ -35,18 +36,12 @@ public interface LogInController {
      * 
      * @param f
      *            File that contains the users
+     * @return operation result
      * 
      */
-    void readData(Player p, boolean status, File f);
+    int readData(Player p, boolean status, File f);
 
-    /**
-     * Method for adding a view to the controller.
-     * 
-     * 
-     * @param w
-     *            logInWindow to add
-     */
-    void addView(LogInWindow w);
+    
 
     /**
      * Method for adding a model.

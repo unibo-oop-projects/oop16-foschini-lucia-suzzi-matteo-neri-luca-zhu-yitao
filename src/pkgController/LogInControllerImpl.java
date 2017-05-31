@@ -1,11 +1,12 @@
-package src.pkgController;
+package pkgcontroller;
 
 import java.io.File;
 
-import src.pkgModel.pkgLevels.ImageLoaderImpl;
-import src.pkgModel.pkgLevels.LogInModelImpl;
-import src.pkgModel.pkgPlayer.Player;
-import src.pkgView.LogInWindow;
+
+import pkgmodel.pkglevels.ImageLoaderImpl;
+import pkgmodel.pkglevels.LogInModelImpl;
+import pkgmodel.pkgplayer.Player;
+import pkgview.LogInWindow;
 
 /**
  * Controller for the LogInWindow class.
@@ -16,8 +17,8 @@ import src.pkgView.LogInWindow;
 public final class LogInControllerImpl implements LogInController {
 
     private static final LogInControllerImpl LIC_SINGLETON = new LogInControllerImpl();
-    private LogInModelImpl model; // = new LogInModelImpl();
-    private LogInWindow lw;
+    private LogInModelImpl model;
+    // private LogInWindow lw;
 
     /**
      * private constructor of the class, only accessible internally
@@ -43,14 +44,12 @@ public final class LogInControllerImpl implements LogInController {
     }
 
     @Override
-    public void readData(final Player p, final boolean status, final File f) {
-        model.readPlayerData(p, status, f);
+    public int readData(final Player p, final boolean status, final File f) {
+        
+       return model.readPlayerData(p, status, f);
     }
 
-    @Override
-    public void addView(final LogInWindow w) {
-        lw = w;
-    }
+    
 
     @Override
     public void addModel(final LogInModelImpl l) {
@@ -61,5 +60,7 @@ public final class LogInControllerImpl implements LogInController {
     public int registerPlayerData(final Player currentPlayer, final File f) {
         return this.model.registerPlayerData(currentPlayer, f);
     }
+   
+   
 
 }

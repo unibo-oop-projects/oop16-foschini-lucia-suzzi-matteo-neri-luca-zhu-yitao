@@ -1,8 +1,10 @@
-package src.pkgView;
+package pkgview;
 
-import src.pkgModel.pkgPlayer.Player;
-import src.pkgController.PlumberControllerImpl;
-import src.pkgModel.pkgLevels.GameWindowModelImpl;
+import pkgmodel.pkgplayer.Player;
+
+import pkgcontroller.PlumberControllerImpl;
+import pkgmodel.pkglevels.GameWindowModelImpl;
+import pkgmodel.pkglevels.ImageLoaderImpl;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -24,7 +26,7 @@ import java.util.Map;
 import java.util.Observable;
 import java.util.Observer;
 
-import src.pkgController.GameWindowControllerImpl;
+import pkgcontroller.GameWindowControllerImpl;
 
 /**
  * GameWindow View, implements Observer so it can be notified by the model.
@@ -40,10 +42,7 @@ public class GameWindow extends JFrame implements Observer {
 
     private final Map<JButton, Integer> levelMap = new HashMap<>();
     private final Map<JButton, Integer> customLevelMap = new HashMap<>();
-    private final File solutionsFile = new File(
-            System.getProperty("user.dir") + System.getProperty("file.separator") + "plumberSolutions.txt");
-    private final File customSolutionsFile = new File(
-            System.getProperty("user.dir") + System.getProperty("file.separator") + "customSolutions.txt");
+
     private final Player p1;
     private final List<Integer> fixedLevelNumbers = new ArrayList<>();
     private final List<Integer> customLevelNumbers = new ArrayList<>();
@@ -76,12 +75,13 @@ public class GameWindow extends JFrame implements Observer {
         customLevelPanel = new JPanel(new FlowLayout());
         final JLabel usernameLbl = new JLabel("User: " + player.getName());
         userBestScore = new JLabel("     Best score:  " + p1.getBestScore());
-        final JButton tutorial = new JButton("How to play");
+
         final JButton createCustom = new JButton("Create custom level");
         logOut = new JButton("logout");
         customP.add(createCustom);
         this.getContentPane().add(mainPanel);
-        contr.createMenu(levelsPanel, levelMap, fixedLevelNumbers, solutionsFile, false);
+        contr.createMenu(levelsPanel, levelMap, fixedLevelNumbers, ImageLoaderImpl.getLoaderInstance().getFixedFile(),
+                false);
         northPanel.add(standardLabel, BorderLayout.NORTH);
         northPanel.add(levelsPanel, BorderLayout.SOUTH);
         southPanel.add(customLabel, BorderLayout.NORTH);
@@ -93,7 +93,7 @@ public class GameWindow extends JFrame implements Observer {
 
         userPanel.add(usernameLbl);
         userPanel.add(userBestScore);
-        userPanel.add(tutorial);
+
         userPanel.add(logOut);
         mainPanel.add(userPanel, BorderLayout.NORTH);
         mainPanel.add(centralPanel, BorderLayout.CENTER);
@@ -116,20 +116,13 @@ public class GameWindow extends JFrame implements Observer {
 
             }
         });
-        tutorial.addActionListener(new ActionListener() {
 
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-
-                contr.openTutorialWin();
-
-            }
-        });
         this.getContentPane().add(mainPanel);
         this.setEnabled(true);
         this.setVisible(true);
         PlumberControllerImpl.centreWindow(this);
-        contr.createMenu(customLevelPanel, customLevelMap, customLevelNumbers, customSolutionsFile, true);
+        contr.createMenu(customLevelPanel, customLevelMap, customLevelNumbers,
+                ImageLoaderImpl.getLoaderInstance().getCustomFIle(), true);
 
     }
 
@@ -138,7 +131,8 @@ public class GameWindow extends JFrame implements Observer {
      * 
      */
     public void updateCustomPanel() {
-        contr.createMenu(customLevelPanel, customLevelMap, customLevelNumbers, customSolutionsFile, true);
+        contr.createMenu(customLevelPanel, customLevelMap, customLevelNumbers,
+                ImageLoaderImpl.getLoaderInstance().getCustomFIle(), true);
     }
 
     @Override

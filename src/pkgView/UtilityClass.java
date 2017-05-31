@@ -1,6 +1,7 @@
-package src.pkgView;
+package pkgview;
 
 import java.awt.BorderLayout;
+
 import java.awt.FlowLayout;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
@@ -11,7 +12,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import src.pkgController.PlumberControllerImpl;
+import pkgcontroller.PlumberControllerImpl;
 
 /**
  * Utility class used to set up JScrollPane and frame layout.

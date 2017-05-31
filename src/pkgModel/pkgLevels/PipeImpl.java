@@ -1,6 +1,5 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.ImageIcon;
@@ -56,7 +55,8 @@ public class PipeImpl implements Pipe {
 
     @Override
     public void changeIconOnSolution(final int nextIn, final int dir, final int numb) {
-
+        //For some pipes we have to choose a different map even if the input is the same
+        //easiest solution
         if (dir == 1) {
             if (nextIn == 3) {
                 this.style = pipesOne.get(numb);

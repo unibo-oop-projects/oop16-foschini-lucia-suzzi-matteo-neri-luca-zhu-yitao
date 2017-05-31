@@ -1,4 +1,6 @@
-package src.pkgModel.pkgLevels;
+package pkgmodel.pkglevels;
+
+import java.io.File;
 
 import javax.swing.ImageIcon;
 
@@ -28,20 +30,56 @@ public interface ImageLoader {
      * @return the selected pipe
      */
     PipeImpl getTube(String tubeType);
-    /**Returns the start icon.
+
+    /**
+     * Returns the start icon.
      * 
      * @return start image
      */
     ImageIcon getStartImage();
-    /**Gets the finish image.
+
+    /**
+     * Gets the finish image.
      * 
      * @return finish image
      */
     ImageIcon getFinishImage();
-    /**Returns the empty final image.
+
+    /**
+     * Returns the empty final image.
      * 
      * @return empty icon
      */
     ImageIcon getEmptyImage();
+
+    /**
+     * gets the solution file.
+     * 
+     * @return fixed solutions file
+     */
+    File getFixedFile();
+
+    /**
+     * gets the solution file for the custom levels.
+     * 
+     * @return custom solutions file
+     */
+    File getCustomFIle();
+
+    /**
+     * gets the login file.
+     * 
+     * @return login file.
+     */
+    File getLoginFile();
+
+    /**
+     * gets the scores file.
+     * 
+     * @return scores file
+     */
+    File getScoreFile();
+
+    //File getTutorialFile();
 
 }
