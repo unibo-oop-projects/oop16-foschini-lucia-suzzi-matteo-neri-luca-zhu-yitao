@@ -1,4 +1,4 @@
-package model.pkglevels;
+package view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -25,7 +25,10 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
 import controller.PlumberControllerImpl;
-import view.GameWindow;
+import model.pkglevels.ImageLoaderImpl;
+import model.pkglevels.Pair;
+import model.pkglevels.Pipe;
+import model.pkglevels.PlumberModelImpl;
 
 /**
  * Class that realizes the level creation.

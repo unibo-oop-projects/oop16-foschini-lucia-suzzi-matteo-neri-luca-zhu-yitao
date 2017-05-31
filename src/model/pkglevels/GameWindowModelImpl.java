@@ -18,6 +18,7 @@ import javax.swing.JPanel;
 
 import controller.GameWindowControllerImpl;
 import model.pkgplayer.Player;
+import view.CustomGameLevelCreator;
 import view.LogInWindow;
 
 /**
@@ -26,7 +27,7 @@ import view.LogInWindow;
  * 
  *
  */
-public class GameWindowModelImpl extends Observable{
+public class GameWindowModelImpl extends Observable implements GameWindowModel {
     private final GameWindowControllerImpl controller = GameWindowControllerImpl.getSingleton();
     private Map<JButton, Integer> levelMap = new HashMap<>();
     // lists of level numbers
@@ -46,29 +47,18 @@ public class GameWindowModelImpl extends Observable{
 
     }
 
-    /**
-     * MEthod that starts a standard level.
-     * 
-     * @param lvl
-     *            level number
-     * @param custom
-     *            state if it's a custom level
-     */
+    @Override
     public void startGameLevel(final int lvl, final boolean custom) {
         new StandardGameLevel(p, controller.getView(), lvl, custom);
 
     }
 
-    /**
-     * Method that checks the playable levels for the current user.
-     * 
-     * @param p12
-     */
-    private void checkPassedLevel(final Player p12) {
+    @Override
+    public void checkPassedLevel(final Player p) {
 
         for (final Map.Entry<JButton, Integer> entry : levelMap.entrySet()) {
             // level number > player reached level
-            if (entry.getValue() > p12.getLevel()) {
+            if (entry.getValue() > p.getLevel()) {
                 entry.getKey().setEnabled(false);
             } else {
                 entry.getKey().setEnabled(true);
@@ -78,13 +68,7 @@ public class GameWindowModelImpl extends Observable{
 
     }
 
-    /**
-     * Return the max level number, used to build the menù panel.
-     * 
-     * @param custom
-     *            is a custom level
-     * @return max level
-     */
+    @Override
     public int getMaxLevel(final boolean custom) {
         if (!custom) {
             return this.fixedLevelNumbers.size();
@@ -94,29 +78,19 @@ public class GameWindowModelImpl extends Observable{
 
     }
 
-    /**
-     * Closes the view associated to this model.
-     * 
-     */
+    @Override
     public void closeWindow() {
         controller.getView().dispose();
         new LogInWindow();
     }
 
-    /**
-     * Starts the custom level creator.
-     * 
-     */
+    @Override
     public void startCustomLevel() {
         customCounter++;
         new CustomGameLevelCreator(controller.getView(), customCounter);
     }
 
-    /**
-     * Action listeners for the customLevel button.
-     * 
-     * @return the action listener
-     */
+    @Override
     public ActionListener customLevelClicked() {
         return e -> {
             controller.getView().setEnabled(false);
@@ -124,20 +98,7 @@ public class GameWindowModelImpl extends Observable{
         };
     }
 
-    /**
-     * MEthod used to create the button level list in the panel given.
-     * 
-     * @param inputPanel
-     *            where to put the buttons
-     * @param inputMap
-     *            which will contains the pair of buttons and values
-     * @param inputLevelList
-     *            list of level numbers
-     * @param inputFile
-     *            file that contains the levels
-     * @param isCustom
-     *            is a custom level
-     */
+    @Override
     public void createLevelsButton(final JPanel inputPanel, final Map<JButton, Integer> inputMap,
             List<Integer> inputLevelList, final File inputFile, final boolean isCustom) {
         int i = 1;
@@ -174,20 +135,13 @@ public class GameWindowModelImpl extends Observable{
 
     }
 
-    /**
-     * Method used to read all level numbers in the file, both custom and fixed.
-     * 
-     * @param inputFile
-     *            file to read
-     * @return the list that contains all level numbers
-     */
+    @Override
     public List<Integer> readLevels(final File inputFile) {
         final List<Integer> tempL = new ArrayList<>();
         String readedString = "";
         int levelNumber = 0;
         String[] readedLine;
 
-        
         try (BufferedReader bfw = new BufferedReader(new FileReader(inputFile))) {
             while ((readedString = bfw.readLine()) != null && readedString.length() >= 1) {
                 readedLine = readedString.split(" ");
@@ -212,19 +166,16 @@ public class GameWindowModelImpl extends Observable{
 
     }
 
-    /**
-     * Enables the view associated.
-     * 
-     */
+    @Override
     public void enableWindow() {
         checkPassedLevel(p);
         setChanged();
         notifyObservers();
         controller.getView().updateCustomPanel();
-        
+
         controller.getView().setEnabled(true);
         controller.getView().setVisible(true);
-        
+
     }
 
 }

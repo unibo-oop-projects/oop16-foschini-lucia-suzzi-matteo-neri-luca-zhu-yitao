@@ -30,6 +30,9 @@ import javax.swing.SwingUtilities;
 
 import controller.PlumberControllerImpl;
 import model.pkgplayer.Player;
+import view.CustomGameLevelCreator;
+import view.GameLevel;
+import view.GameLevelImpl;
 
 /**
  * Model class for the game.

@@ -3,6 +3,7 @@ package model.pkglevels;
 import java.util.Arrays;
 
 import model.pkgplayer.Player;
+import view.GameLevelImpl;
 import view.GameWindow;
 
 /**

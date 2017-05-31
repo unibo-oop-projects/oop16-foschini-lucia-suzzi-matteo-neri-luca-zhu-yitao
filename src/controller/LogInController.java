@@ -2,6 +2,7 @@ package controller;
 
 import java.io.File;
 
+import model.pkglevels.LogInModel;
 import model.pkglevels.LogInModelImpl;
 import model.pkgplayer.Player;
 import view.LogInWindow;
@@ -49,7 +50,7 @@ public interface LogInController {
      * @param l
      *            Model to add
      */
-    void addModel(LogInModelImpl l);
+    void addModel(LogInModel l);
 
     /**
      * Method used in register phase to save a new player.

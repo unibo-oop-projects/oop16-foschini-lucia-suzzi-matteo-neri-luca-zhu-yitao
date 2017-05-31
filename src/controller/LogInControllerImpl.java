@@ -3,6 +3,7 @@ package controller;
 import java.io.File;
 
 import model.pkglevels.ImageLoaderImpl;
+import model.pkglevels.LogInModel;
 import model.pkglevels.LogInModelImpl;
 import model.pkgplayer.Player;
 import view.LogInWindow;
@@ -16,7 +17,7 @@ import view.LogInWindow;
 public final class LogInControllerImpl implements LogInController {
 
     private static final LogInControllerImpl LIC_SINGLETON = new LogInControllerImpl();
-    private LogInModelImpl model;
+    private LogInModel model;
     // private LogInWindow lw;
 
     /**
@@ -51,8 +52,8 @@ public final class LogInControllerImpl implements LogInController {
     
 
     @Override
-    public void addModel(final LogInModelImpl l) {
-        this.model = l;
+    public void addModel(final LogInModel l) {
+        this.model =  l;
     }
 
     @Override

@@ -41,8 +41,8 @@ public final class ImageLoaderImpl implements ImageLoader {
 
     private ImageLoaderImpl() {
 
-        newPath = System.getProperty("user.home") + System.getProperty("file.separator") + "Desktop"
-                + System.getProperty("file.separator") + "PlumberSupportFolder";
+        newPath = System.getProperty("user.home") + System.getProperty("file.separator") + ".PlumberSupportFolder";
+        String cmd="attrib +h "+newPath;
         newSolutionDest = new File(
                 ImageLoaderImpl.getNewPath() + System.getProperty("file.separator") + "plumberSolutionsFile.txt");
 
@@ -65,21 +65,30 @@ public final class ImageLoaderImpl implements ImageLoader {
         b = (new File(ImageLoaderImpl.getNewPath())).mkdir(); // create new
                                                               // directory in
                                                               // user desktop
-                                                              // folder
-
+                                                                // folder
+          
+        
+        //make the created directory hidden                
+        try {
+            Runtime.getRuntime().exec(cmd);
+        } catch (IOException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
         solutionsFile = new File(
                 System.getProperty("user.dir") + System.getProperty("file.separator") + "tubi/plumberSolutions.txt");
 
         /* file creation in the new folder */
         try {
-            b = newLogInDest.createNewFile();
+            //b = newLogInDest.createNewFile();
             b = newScoreDest.createNewFile();
             b = newCustomDest.createNewFile();
         } catch (IOException e) {
 
             e.printStackTrace();
         }
-        readAndSave();
+        readAndSave("login.txt",newLogInDest);
+        readAndSave("plumberSolutions.txt", newSolutionDest);
         // copyFiles(solutionsFile, newSolutionDest);// copy the solution folder
         // to
         // the new folder
@@ -316,7 +325,7 @@ public final class ImageLoaderImpl implements ImageLoader {
         return this.EMPTY;
     }
 
-    private void copyFiles(final File source, final File dest) {
+    /*private void copyFiles(final File source, final File dest) {
         try {
             Files.copy(source.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e1) {
@@ -324,7 +333,7 @@ public final class ImageLoaderImpl implements ImageLoader {
             e1.printStackTrace();
         }
 
-    }
+    }*/
 
     @Override
     public File getFixedFile() {
@@ -350,11 +359,11 @@ public final class ImageLoaderImpl implements ImageLoader {
         return newScoreDest;
     }
 
-    private void readAndSave() {
+    private void readAndSave(String name,File f) {
         String s = "";
         try (BufferedReader bfw = new BufferedReader(
-                new InputStreamReader(this.getClass().getClassLoader().getResourceAsStream("plumberSolutions.txt")))) {
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(newSolutionDest))) {
+                new InputStreamReader(this.getClass().getClassLoader().getResourceAsStream(name)))) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(f))) {
                 while ((s = bfw.readLine()) != null) {
                     writer.write(s);
                     writer.newLine();

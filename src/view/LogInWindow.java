@@ -58,7 +58,7 @@ public class LogInWindow extends JFrame /*implements Observer*/ {
     private Player currP;
     private Player p;
     private final LogInControllerImpl controller;
-    private final PlumberControllerImpl c = PlumberControllerImpl.getControllerInstance();
+   
 
     /**
      * Class constructor.

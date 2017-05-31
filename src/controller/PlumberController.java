@@ -5,10 +5,10 @@ import java.io.File;
 
 import javax.swing.JPanel;
 
-import model.pkglevels.GameLevel;
 import model.pkglevels.GameWindowModelImpl;
 import model.pkglevels.PlumberModel;
 import model.pkgplayer.Player;
+import view.GameLevel;
 import view.GameWindow;
 
 /**
@@ -19,15 +19,7 @@ import view.GameWindow;
  */
 public interface PlumberController {
 
-    /**
-     * Method used to read the game rules.
-     * 
-     * 
-     * @param readString
-     *            string to visualize on screen
-     * @return the complete string that contains the rules
-     */
-    String readGameRules(String readString);
+   
 
     /**
      * Method that call the model code for checking the level solution.

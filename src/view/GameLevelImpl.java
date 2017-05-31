@@ -1,4 +1,4 @@
-package model.pkglevels;
+package view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -27,6 +27,9 @@ import javax.swing.Timer;
 
 import controller.GameWindowControllerImpl;
 import controller.PlumberControllerImpl;
+import model.pkglevels.ImageLoaderImpl;
+import model.pkglevels.Pipe;
+import model.pkglevels.PlumberModelImpl;
 import model.pkgplayer.Player;
 import model.pkgplayer.PlayerImpl;
 import view.*;
@@ -287,7 +290,7 @@ public class GameLevelImpl extends JFrame implements GameLevel {
      * @param s
      *            new string to update
      */
-    protected void update(final String s) {
+    public void update(final String s) {
         lblContMosse.setText(" " + s);
     }
 

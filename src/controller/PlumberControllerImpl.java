@@ -13,11 +13,11 @@ import java.io.IOException;
 
 import javax.swing.JPanel;
 
-import model.pkglevels.GameLevel;
 import model.pkglevels.GameWindowModelImpl;
 import model.pkglevels.PlumberModel;
 import model.pkglevels.PlumberModelImpl;
 import model.pkgplayer.Player;
+import view.GameLevel;
 import view.GameWindow;
 
 /**
@@ -46,34 +46,6 @@ public final class PlumberControllerImpl implements PlumberController {
      */
     public static PlumberControllerImpl getControllerInstance() {
         return PlumberControllerImpl.SINGLETON;
-    }
-
-    @Override
-    public String readGameRules(final String input) {
-        String readString = "";
-        final File gameplay = new File(
-                System.getProperty("user.dir") + System.getProperty("file.separator") + "gameplayInfo.txt");
-        String readed = "";
-        try (FileReader read = new FileReader(gameplay); BufferedReader br = new BufferedReader(read)) {
-
-            while ((readed = br.readLine()) != null) {
-                if (readed.equals("")) { // empty line
-                    readString += "<br>" + " "; // add carriage return
-                } else {
-                    readString += " " + readed;
-                }
-
-            }
-            readString += "</html>"; // close html tag
-
-        } catch (final FileNotFoundException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        } catch (final IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        return readString;
     }
 
     @Override

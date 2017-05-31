@@ -1,10 +1,12 @@
-package model.pkglevels;
+package view;
 
 import java.awt.GridBagConstraints;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
+
+import model.pkglevels.Pipe;
 
 /**
  * Interface for the game level.
