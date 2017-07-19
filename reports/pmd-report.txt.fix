@@ -1,0 +1,286 @@
+Violated encapsulation: 2
+src/model/pkglevels/LevelStats.java:72:	Use explicit scoping instead of the default package private level
+src/view/GameLevelImpl.java:249:	Use explicit scoping instead of the default package private level
+
+Poor design: 20
+src/model/pkglevels/ImageLoaderImpl.java:26:	The field name indicates a constant but its modifiers do not
+src/model/pkglevels/ImageLoaderImpl.java:30:	Possible unsafe assignment to a non-final static field in a constructor.
+src/model/pkglevels/ImageLoaderImpl.java:31:	Avoid unused private fields such as 'solutionsFile'.
+src/model/pkglevels/ImageLoaderImpl.java:31:	Perhaps 'solutionsFile' could be replaced by a local variable.
+src/model/pkglevels/ImageLoaderImpl.java:40:	Avoid unused private fields such as 'b'.
+src/model/pkglevels/ImageLoaderImpl.java:40:	Perhaps 'b' could be replaced by a local variable.
+src/model/pkglevels/ImageLoaderImpl.java:44:	The String literal "file.separator" appears 6 times in this file; the first occurrence is on line 44
+src/model/pkglevels/PlumberModelImpl.java:76:	Perhaps 'x' could be replaced by a local variable.
+src/model/pkglevels/PlumberModelImpl.java:77:	Perhaps 'y' could be replaced by a local variable.
+src/test/LoaderTest.java:21:	Avoid unused private fields such as 'b'.
+src/test/LoaderTest.java:37:	The String literal ".PlumberSupportFolder" appears 5 times in this file; the first occurrence is on line 37
+src/test/LoaderTest.java:37:	The String literal "file.separator" appears 9 times in this file; the first occurrence is on line 37
+src/test/LoaderTest.java:37:	The String literal "user.home" appears 5 times in this file; the first occurrence is on line 37
+src/view/CustomGameLevelCreator.java:52:	Perhaps 'gridSelection' could be replaced by a local variable.
+src/view/GameLevelImpl.java:49:	Perhaps 'colonne' could be replaced by a local variable.
+src/view/GameLevelImpl.java:49:	Perhaps 'righe' could be replaced by a local variable.
+src/view/GameLevelImpl.java:50:	Perhaps 'gameGrid' could be replaced by a local variable.
+src/view/GameLevelImpl.java:60:	Perhaps 'curr' could be replaced by a local variable.
+src/view/LogInWindow.java:42:	This final field could be made static
+src/view/Main.java:14:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+
+Very bad code practices and potential bugs: 12
+src/model/pkglevels/LevelStats.java:61:	Overridable method 'readLevelStats' called during object construction
+src/model/pkglevels/LevelStats.java:62:	Overridable method 'orderScores' called during object construction
+src/model/pkglevels/PlumberModelImpl.java:784:	Avoid empty if statements
+src/model/pkglevels/PlumberModelImpl.java:784:	Avoid empty if statements
+src/view/GameLevelImpl.java:132:	Overridable method 'setWinListner' called during object construction
+src/view/GameLevelImpl.java:134:	Overridable method 'loadImages' called during object construction
+src/view/GameLevelImpl.java:156:	Overridable method 'setWinListner' called during object construction
+src/view/GameLevelImpl.java:160:	Overridable method 'loadImages' called during object construction
+src/view/GameLevelImpl.java:226:	Overridable method 'setWinListner' called during object construction
+src/view/Main.java:23:	Avoid unused local variables such as 'loader'.
+src/view/Main.java:26:	Avoid unused local variables such as 'lw'.
+src/view/UtilityClass.java:99:	Overridable method 'buttonListener' called during object construction
+
+Bad exception handling: 0
+
+Portability issues: 0
+
+Bad naming: 128
+src/model/pkglevels/ImageLoaderImpl.java:26:	Variables should start with a lowercase character, 'EMPTY' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:26:	Variables should start with a lowercase character, 'EMPTY' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:26:	Variables should start with a lowercase character, 'FINISH' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:26:	Variables should start with a lowercase character, 'FINISH' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:26:	Variables should start with a lowercase character, 'START' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:26:	Variables should start with a lowercase character, 'START' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:116:	Variables should start with a lowercase character, 'OE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:116:	Variables should start with a lowercase character, 'OE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:116:	Variables should start with a lowercase character, 'OF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:116:	Variables should start with a lowercase character, 'OF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:116:	Variables should start with a lowercase character, 'VE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:116:	Variables should start with a lowercase character, 'VE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:116:	Variables should start with a lowercase character, 'VF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:116:	Variables should start with a lowercase character, 'VF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'DE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'DE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'DF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'DF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'LE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'LE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'LF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'LF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'RE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'RE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'RF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'RF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'UE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'UE' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'UF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:117:	Variables should start with a lowercase character, 'UF' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'DW_D1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'DW_D1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'DW_D2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'DW_D2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'DW_R1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'DW_R1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'DW_R2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'DW_R2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Variables should start with a lowercase character, 'DW_D1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Variables should start with a lowercase character, 'DW_D1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Variables should start with a lowercase character, 'DW_D2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Variables should start with a lowercase character, 'DW_D2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Variables should start with a lowercase character, 'DW_R1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Variables should start with a lowercase character, 'DW_R1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Variables should start with a lowercase character, 'DW_R2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:119:	Variables should start with a lowercase character, 'DW_R2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'LE_D1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'LE_D1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'LE_D2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'LE_D2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'LE_L1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'LE_L1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'LE_L2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'LE_L2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Variables should start with a lowercase character, 'LE_D1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Variables should start with a lowercase character, 'LE_D1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Variables should start with a lowercase character, 'LE_D2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Variables should start with a lowercase character, 'LE_D2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Variables should start with a lowercase character, 'LE_L1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Variables should start with a lowercase character, 'LE_L1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Variables should start with a lowercase character, 'LE_L2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:120:	Variables should start with a lowercase character, 'LE_L2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'RI_R1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'RI_R1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'RI_R2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'RI_R2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'RI_T1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'RI_T1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'RI_T2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'RI_T2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Variables should start with a lowercase character, 'RI_R1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Variables should start with a lowercase character, 'RI_R1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Variables should start with a lowercase character, 'RI_R2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Variables should start with a lowercase character, 'RI_R2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Variables should start with a lowercase character, 'RI_T1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Variables should start with a lowercase character, 'RI_T1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Variables should start with a lowercase character, 'RI_T2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:121:	Variables should start with a lowercase character, 'RI_T2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'UP_L1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'UP_L1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'UP_L2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'UP_L2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'UP_T1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'UP_T1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'UP_T2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'UP_T2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Variables should start with a lowercase character, 'UP_L1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Variables should start with a lowercase character, 'UP_L1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Variables should start with a lowercase character, 'UP_L2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Variables should start with a lowercase character, 'UP_L2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Variables should start with a lowercase character, 'UP_T1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Variables should start with a lowercase character, 'UP_T1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Variables should start with a lowercase character, 'UP_T2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:122:	Variables should start with a lowercase character, 'UP_T2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'HO_L1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'HO_L1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'HO_L2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'HO_L2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'HO_R1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'HO_R1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'HO_R2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'HO_R2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Variables should start with a lowercase character, 'HO_L1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Variables should start with a lowercase character, 'HO_L1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Variables should start with a lowercase character, 'HO_L2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Variables should start with a lowercase character, 'HO_L2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Variables should start with a lowercase character, 'HO_R1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Variables should start with a lowercase character, 'HO_R1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Variables should start with a lowercase character, 'HO_R2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:123:	Variables should start with a lowercase character, 'HO_R2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'VE_D1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'VE_D1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'VE_D2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'VE_D2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'VE_T1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'VE_T1' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'VE_T2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'VE_T2' is not final.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Variables should start with a lowercase character, 'VE_D1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Variables should start with a lowercase character, 'VE_D1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Variables should start with a lowercase character, 'VE_D2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Variables should start with a lowercase character, 'VE_D2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Variables should start with a lowercase character, 'VE_T1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Variables should start with a lowercase character, 'VE_T1' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Variables should start with a lowercase character, 'VE_T2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:124:	Variables should start with a lowercase character, 'VE_T2' starts with uppercase character.
+src/model/pkglevels/ImageLoaderImpl.java:294:	Unnecessary use of fully qualified name 'java.awt.Image.SCALE_SMOOTH' due to existing import 'java.awt.Image'
+src/test/LoaderTest.java:33:	Unnecessary use of fully qualified name 'model.pkglevels.ImageLoaderImpl.getLoaderInstance' due to existing import 'model.pkglevels.ImageLoaderImpl'
+
+Bad code practices: 30
+src/controller/LogInController.java:6:	Avoid unused imports such as 'model.pkglevels.LogInModelImpl'
+src/controller/LogInController.java:8:	Avoid unused imports such as 'view.LogInWindow'
+src/controller/LogInControllerImpl.java:7:	Avoid unused imports such as 'model.pkglevels.LogInModelImpl'
+src/controller/LogInControllerImpl.java:9:	Avoid unused imports such as 'view.LogInWindow'
+src/controller/PlumberControllerImpl.java:8:	Avoid unused imports such as 'java.io.BufferedReader'
+src/controller/PlumberControllerImpl.java:10:	Avoid unused imports such as 'java.io.FileNotFoundException'
+src/controller/PlumberControllerImpl.java:11:	Avoid unused imports such as 'java.io.FileReader'
+src/controller/PlumberControllerImpl.java:12:	Avoid unused imports such as 'java.io.IOException'
+src/model/pkglevels/ImageLoaderImpl.java:10:	Avoid unused imports such as 'java.nio.file.Files'
+src/model/pkglevels/ImageLoaderImpl.java:11:	Avoid unused imports such as 'java.nio.file.StandardCopyOption'
+src/model/pkglevels/LevelStats.java:9:	Avoid unused imports such as 'java.io.InputStreamReader'
+src/model/pkglevels/LevelStats.java:88:	An empty statement (semicolon) not part of a loop
+src/model/pkglevels/LogInModelImpl.java:11:	Avoid unused imports such as 'java.io.InputStreamReader'
+src/model/pkglevels/LogInModelImpl.java:12:	Avoid unused imports such as 'java.io.Writer'
+src/model/pkglevels/LogInModelImpl.java:13:	Avoid unused imports such as 'java.util.Observable'
+src/model/pkglevels/PlumberModelImpl.java:11:	Avoid unused imports such as 'java.io.FileOutputStream'
+src/model/pkglevels/PlumberModelImpl.java:15:	Avoid unused imports such as 'java.io.InputStreamReader'
+src/model/pkglevels/PlumberModelImpl.java:16:	Avoid unused imports such as 'java.io.OutputStreamWriter'
+src/model/pkglevels/PlumberModelImpl.java:17:	Avoid unused imports such as 'java.nio.file.Files'
+src/model/pkglevels/PlumberModelImpl.java:18:	Avoid unused imports such as 'java.nio.file.StandardCopyOption'
+src/model/pkglevels/PlumberModelImpl.java:843:	An empty statement (semicolon) not part of a loop
+src/view/CustomGameLevelCreator.java:11:	Avoid unused imports such as 'java.awt.event.WindowAdapter'
+src/view/CustomGameLevelCreator.java:12:	Avoid unused imports such as 'java.awt.event.WindowEvent'
+src/view/GameLevelImpl.java:12:	Avoid unused imports such as 'java.awt.event.WindowListener'
+src/view/GameLevelImpl.java:13:	Avoid unused imports such as 'java.io.File'
+src/view/GameLevelImpl.java:16:	Avoid unused imports such as 'java.util.Observable'
+src/view/GameLevelImpl.java:17:	Avoid unused imports such as 'java.util.Observer'
+src/view/GameLevelImpl.java:34:	Avoid unused imports such as 'model.pkgplayer.PlayerImpl'
+src/view/GameLevelImpl.java:35:	No need to import a type that lives in the same package
+src/view/GameWindow.java:9:	Avoid unused imports such as 'java.io.File'
+
+Magic numbers: 0
+
+Use modern Java: 0
+
+Performance and resource waste: 11
+src/model/pkglevels/GameWindowModelImpl.java:119:	Do not add empty strings
+src/model/pkglevels/LevelStats.java:58:	Do not add empty strings
+src/model/pkglevels/LogInModelImpl.java:86:	Consider simply returning the value vs storing it in local variable 'ret'
+src/model/pkglevels/PlumberModelImpl.java:139:	Do not add empty strings
+src/model/pkglevels/PlumberModelImpl.java:264:	Do not add empty strings
+src/model/pkglevels/PlumberModelImpl.java:281:	Do not add empty strings
+src/model/pkglevels/PlumberModelImpl.java:302:	Do not add empty strings
+src/model/pkglevels/PlumberModelImpl.java:721:	Do not add empty strings
+src/model/pkgplayer/PlayerImpl.java:12:	Avoid using redundant field initializer for 'bestScore'
+src/view/GameLevelImpl.java:45:	Avoid using redundant field initializer for 'isACustomLevel'
+src/view/GameLevelImpl.java:48:	Avoid using redundant field initializer for 'timer'
+
+Potentially dangerous side effects: 0
+
+Use final: 21
+src/model/pkglevels/ImageLoaderImpl.java:33:	Private field 'newSolutionDest' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkglevels/ImageLoaderImpl.java:35:	Private field 'newCustomDest' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkglevels/ImageLoaderImpl.java:37:	Private field 'newScoreDest' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkglevels/ImageLoaderImpl.java:39:	Private field 'newLogInDest' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkglevels/ImageLoaderImpl.java:40:	Private field 'b' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkglevels/ImageLoaderImpl.java:45:	Local variable 'cmd' could be declared final
+src/model/pkglevels/ImageLoaderImpl.java:56:	Local variable 'dir' could be declared final
+src/model/pkglevels/ImageLoaderImpl.java:359:	Parameter 'f' is not assigned and could be declared final
+src/model/pkglevels/ImageLoaderImpl.java:359:	Parameter 'name' is not assigned and could be declared final
+src/model/pkglevels/LevelStats.java:31:	Private field 'gl' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkglevels/LevelStats.java:33:	Private field 'message' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkglevels/LevelStats.java:33:	Private field 'title' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkglevels/PlumberModelImpl.java:518:	Local variable 'a' could be declared final
+src/model/pkgplayer/PlayerImpl.java:9:	Private field 'name' could be made final; it is only initialized in the declaration or constructor.
+src/model/pkgplayer/PlayerImpl.java:10:	Private field 'pass' could be made final; it is only initialized in the declaration or constructor.
+src/view/GameLevelImpl.java:45:	Private field 'isACustomLevel' could be made final; it is only initialized in the declaration or constructor.
+src/view/GameLevelImpl.java:58:	Private field 'gm' could be made final; it is only initialized in the declaration or constructor.
+src/view/GameWindow.java:49:	Private field 'customLevelPanel' could be made final; it is only initialized in the declaration or constructor.
+src/view/GameWindow.java:50:	Private field 'userBestScore' could be made final; it is only initialized in the declaration or constructor.
+src/view/UtilityClass.java:32:	Private field 'utilityLabel' could be made final; it is only initialized in the declaration or constructor.
+src/view/UtilityClass.java:33:	Private field 'scrollPane' could be made final; it is only initialized in the declaration or constructor.
+
+Complex code: 0
+
+Concurrency issues: 0
+
+Testing issues: 0
+
+Android-specific issues: 0
+
+Javadoc issues: 0
+
+Bad indentation: 0
+
+Inconsistent spacing: 0
+
+Minor issues: 2
+src/view/GameLevelImpl.java:369:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/view/LogInWindow.java:149:	Consider using varargs for methods or constructors which take an array the last parameter.
+
+Other errors: 18
+src/model/pkglevels/GameWindowModelImpl.java:160:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/GameWindowModelImpl.java:163:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/ImageLoaderImpl.java:75:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/ImageLoaderImpl.java:87:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/ImageLoaderImpl.java:372:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/LevelStats.java:97:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/LevelStats.java:100:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/LogInModelImpl.java:79:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/LogInModelImpl.java:82:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/LogInModelImpl.java:116:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/PlumberModelImpl.java:189:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/PlumberModelImpl.java:251:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/PlumberModelImpl.java:254:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/PlumberModelImpl.java:288:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/PlumberModelImpl.java:361:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/PlumberModelImpl.java:423:	Avoid printStackTrace(); use a logger call instead.
+src/model/pkglevels/PlumberModelImpl.java:655:	Avoid printStackTrace(); use a logger call instead.
+src/view/CustomGameLevelCreator.java:278:	Avoid printStackTrace(); use a logger call instead.
+
